@@ -141,9 +141,9 @@ Some script headers (the `Run:` or `Usage:` lines) show a full path to Python fr
 3. Berman, H.M., Westbrook, J., Feng, Z., Gilliland, G., Bhat, T.N., Weissig, H., Shindyalov, I.N. and Bourne, P.E. (2000). The Protein Data Bank. Nucleic Acids Research, 28(1), pp.235-242. doi:10.1093/nar/28.1.235.
 4. Cock, P.J.A. et al. (2009). Biopython: freely available Python tools for computational molecular biology and bioinformatics. Bioinformatics, 25(11), pp.1422-1423. doi:10.1093/bioinformatics/btp163.
 5. Rego, N. and Koes, D. (2015). 3Dmol.js: molecular visualization with WebGL. Bioinformatics, 31(8), pp.1322-1324. doi:10.1093/bioinformatics/btu829.
-6. Pascal, N., Kollasch, A., Ritter, D., van Niekerk, L., Paul, S., Aviv, S., Rollins, N., Shaw, A., Weitzman, R., Frazer, J., Dias, M., Franceschi, D., Orenbuch, R., Gal, Y. and Marks, D. ProteinGym. Zenodo. doi:10.5281/zenodo.14997691.
-7. ProteinGym paper (benchmark): Notin et al., NeurIPS 2023, Datasets and Benchmarks.
-8. ESMtherm: PLOS Computational Biology (2024), doi:10.1371/journal.pcbi.1012248, "Protein stability prediction by fine-tuning a protein language model on a mega-scale dataset".
+6. Notin, P., Kollasch, A., Ritter, D., van Niekerk, L., Paul, S., Spinner, A., Rollins, N., Shaw, A., Weitzman, R., Frazer, J., Dias, M., Franceschi, D., Orenbuch, R., Gal, Y. and Marks, D. ProteinGym. Zenodo. doi:10.5281/zenodo.14997691.
+7. Notin, P. et al. (2023). ProteinGym: Large-Scale Benchmarks for Protein Fitness Prediction and Design. Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track.
+8. Chu, S.K.S., Narang, K. and Siegel, J.B. (2024). Protein stability prediction by fine-tuning a protein language model on a mega-scale dataset. PLOS Computational Biology, 20(7), e1012248. doi:10.1371/journal.pcbi.1012248.
 
 Used for: [1] the stability data; [6] and [7] the ProteinGym files and reference file that the scripts read; [2] the pretrained ESM-2 35M model behind the M2 features (MIT licence, as recorded in `results/esm2_model_record.csv`); [3] the structure files; [4] Biopython, used for structure handling; [5] 3Dmol.js 3.0.0 (BSD-3-Clause; licence text in `viewer/lib/3Dmol.LICENSE.txt`), the 3D view in the viewer; [8] related work.
 
