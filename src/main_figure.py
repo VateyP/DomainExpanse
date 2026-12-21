@@ -12,11 +12,13 @@ sys.path.insert(0, pathlib.Path(__file__).parent.as_posix())
 from config import RESULTS, TOPK_FRAC
 import no_sealed; no_sealed.install()
 
-REGIMES = {"A": "A\nrandom variants\nheld out", "B": "B\nwhole positions\nheld out", "C_primary": "C\nwhole protein groups\nheld out"}
+REGIMES = {"A": "A\nrandom variants\nheld out", "B": "B\nwhole positions\nheld out", "C_primary": "C\nwhole domain bundles\nheld out"}
 # saved method name -> (label in the figure, colour, marker, sideways offset). Colours run from blue (lowest-scoring baseline) through purple to red (best model), the colours of the viewer theme; each method also has its own marker shape, so colour is never the only cue.
 METHODS = {"B1 BLOSUM62": ("B1: amino-acid similarity", "#0072B2", "s", -0.12), "B2 burial x dHyd": ("B2: burial × hydrophobicity", "#5A55C8", "^", -0.06),
            "B0 pair mean": ("B0: average for this swap", "#7200D5", "D", 0.0), "M1": ("M1: structure features", "#B2338F", "o", 0.06), "M2": ("M2: M1 + ESM-2", "#D9342B", "o", 0.12)}
 PANELS = [("rho_mean", "rho_sd", "Rank agreement (Spearman rho)", 0.0), ("recall_mean", "recall_sd", f"Share of the best {TOPK_FRAC:.0%} found (top-{TOPK_FRAC:.0%} recall)", TOPK_FRAC)]
+
+SUBS = {"rho_mean": "How well each method ranks mutations (0 = chance)", "recall_mean": "How many of the top 10% of mutations are found (0.10 = chance)"}   # short subheading above each chart
 
 def load():
     R = pd.concat([pd.read_csv(RESULTS / f) for f in ("baselines_metrics.csv", "m1_metrics.csv", "m2_metrics.csv")], ignore_index=True)
@@ -38,12 +40,12 @@ def main():
             if model:                                                                    # values written beside the two trained models only
                 for k, (xi, v) in enumerate(zip(x, t[mc])): ax.annotate(f"{v:.2f}", (xi, v), xytext=(7, 4) if m == "M2" else ((-28, -9) if k == 0 else (7, -10)), textcoords="offset points", fontsize=8.5, zorder=5)
         ax.axhline(chance, color="#999999", lw=1, ls="--", zorder=1); ax.annotate("chance", (2.43, chance), xytext=(0, 3), textcoords="offset points", ha="right", fontsize=8.5, color="#555555")
-        ax.set_xlim(-0.35, 2.45); ax.set_xticks(range(len(REGIMES))); ax.set_xticklabels(REGIMES.values(), fontsize=9); ax.set_title(title, fontsize=11, loc="left")
+        ax.set_xlim(-0.35, 2.45); ax.set_xticks(range(len(REGIMES))); ax.set_xticklabels(REGIMES.values(), fontsize=9); ax.set_ylabel(title, fontsize=10, labelpad=8); ax.set_title(SUBS[mc], fontsize=10, color="#444444", pad=10)
         ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", color="#eeeeee", lw=0.8); ax.set_axisbelow(True)
-    fig.suptitle(f"Scores on {n} development domains under three ways of splitting the data (higher is better)", fontsize=13, x=0.012, ha="left", y=0.985)
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.006, 0.945), ncol=5, frameon=False, fontsize=9.5)
-    fig.text(0.012, 0.015, "Points: mean across domains. Vertical bars: ± 1 standard deviation across domains (spread between domains, not a confidence interval). All variants, out-of-fold predictions.\n"
-             "Canary check: M2 did not meet the official limit in regimes A and B; M1 failed its first canary and met one redesigned afterwards. ESM-2 may have been pretrained on these proteins or close relatives.",
+    fig.suptitle(f"Predictive Performance On {n} Development Domains Under Three Regimes Of Data Splitting", fontsize=15, x=0.5, ha="center", y=0.985)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=5, frameon=False, fontsize=9.5)
+    fig.text(0.012, 0.015, "Higher is better in both charts. Points: mean across domains. Vertical bars: ± 1 standard deviation across domains (spread between domains, not a confidence interval). All variants, out-of-fold predictions.\n"
+             "ESM-2 may have been pretrained on these proteins or close relatives.",
              fontsize=8.5, color="#444444", ha="left")
     fig.tight_layout(rect=(0, 0.075, 1, 0.915)); fig.savefig(RESULTS / "figures" / "main_leakage.png")
     out = R[["method", "regime", "domains", "rho_mean", "rho_sd", "recall_mean", "recall_sd"]].sort_values(["method", "regime"]); out.to_csv(RESULTS / "figures" / "main_leakage_values.csv", index=False)

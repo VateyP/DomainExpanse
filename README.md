@@ -21,6 +21,12 @@ Leakage-controlled prediction of mutational stability on unseen protein domains,
 
 Mean per-domain Spearman rank correlation (rho) over 56 development domains. Source: `results/model_comparison.csv`.
 
+**The three regimes:**
+
+- **Regime A: random variants held out.** Random individual mutations are hidden from the model while it trains, so it has seen other mutations of the same protein. This is the easiest test.
+- **Regime B: whole positions held out.** Every mutation at some positions is hidden, so the model has seen the protein but not the positions it is tested on.
+- **Regime C: whole domain bundles held out.** Whole domain bundles, groups of domains that share a Pfam clan or family, or a CATH topology, are hidden, so the model is tested on domains that are not close relatives of any it trained on. This is the hardest test.
+
 | Method | A: random variants | B: held-out positions | C: held-out domain bundles | Leakage gap (A minus C) |
 |---|---|---|---|---|
 | B0 (baseline) | 0.460 | 0.459 | 0.454 | +0.006 |
@@ -46,7 +52,7 @@ Sealed values are not compared with development values, because the sealed C dom
 
 ## Method:
 
-1. **Splits.** A holds out random variants, B holds out whole positions, C (primary) holds out whole bundles of domains that share a Pfam clan or family, or a CATH topology. The 56 development domains form 22 bundles (`results/dev_components.csv`). The split rules are written in `docs/analysis_plan.md`, and the split files are checked against stored SHA-256 hashes by the scripts.
+1. **Splits.** A holds out random variants, B holds out whole positions, C (primary) holds out whole domain bundles, groups of domains that share a Pfam clan or family, or a CATH topology. The 56 development domains form 22 domain bundles (`results/dev_components.csv`). The split rules are written in `docs/analysis_plan.md`, and the split files are checked against stored SHA-256 hashes by the scripts.
 2. **Baselines.** B0 (mean of the same wild-type to mutant pair), B1 (BLOSUM62), B2 (burial times change in hydropathy), RANDOM, and POS_MEAN (a reference score only). B1 and B2 have no fitted parameters, so their gap is 0 by construction.
 3. **Models.** Both are scikit-learn `HistGradientBoostingRegressor` models trained here (squared error, 100 iterations, grid of 8 settings tuned on 4 grouped inner folds). M1 uses 17 features: hydrophobicity, volume and charge of the wild type and mutant and their differences, proline and glycine flags, BLOSUM62, relative solvent accessibility, contact number and relative position. M2 adds 9 features from the pretrained ESM-2 35M model [2] (`facebook/esm2_t12_35M_UR50D`, used as given, not trained here): one log-probability ratio and 8 principal components of the wild-type embedding. Each prediction is the mean of an ensemble of 10 bootstrap members for each of 3 seeds. `ensemble_spread` is their disagreement.
 4. **Canary check.** Each model is also trained on destroyed targets, where the score should be near 0 (limit 0.03). The outcomes are in the limitations.
@@ -69,9 +75,9 @@ The full table, with the file that evidences each row, is in `docs/limitations.m
 
 - **Scope.** One assay, 64 small domains, single substitutions only. Variants whose implied stability (wild-type stability plus `DMS_score`) lies outside -0.5 to 4.5 are flagged as near the assay limits (`src/flags.py`), not removed. For 6.9% of the 62,632 variants that can be matched to the paper's per-variant delta G table (Zenodo Fig5 file), the table value differs from that implied value by 1e-9 or more (median difference 0.07); the cause is not explained, and the flags are not changed (`results/fig5_mismatch_summary.csv`).
 - **What a prediction means.** Predictions describe the folding stability of the assayed construct only, not binding, function or expression. No structural change is measured for a mutant. No claim is made for large enzymes or clinical use.
-- **Regime C.** Domains are grouped by Pfam and CATH labels, so remote homology is not controlled. The largest bundle (13 domains, 23.8% of development variants) makes one fold 1.192 times the mean size.
+- **Regime C.** Domains are grouped by Pfam and CATH labels, so remote homology is not controlled. The largest domain bundle (13 domains, 23.8% of development variants) makes one fold 1.192 times the mean size.
 - **Split design.** Baseline scores on an earlier split design were seen before the sealed-set design was fixed (`docs/analysis_plan.md`, section 8). No trained-model score existed at that point. The earlier results are not part of this repository.
-- **Sealed set.** It is one seeded draw. Sealed C is one draw of 8 domains from 4 bundles, with a single Mainly Beta domain. Sealed C rests on 8 domains, so its per-domain spread is wide. The sealed set was scored once, and its values are not compared with development values.
+- **Sealed set.** It is one seeded draw. Sealed C is one draw of 8 domains from 4 domain bundles, with a single Mainly Beta domain. Sealed C rests on 8 domains, so its per-domain spread is wide. The sealed set was scored once, and its values are not compared with development values.
 - **Canary checks.** The original M1 canary check (training on destroyed targets) does not meet its 0.03 limit. A centred variant of the check was defined after that failure, and M1 meets the limit under it. For M2 the official 3-seed centred check does not meet the limit in regimes A and B; a 5-seed read within the limit is post hoc and does not replace it. Trust in the evaluation pipeline is correspondingly limited, for both models (`results/m1_canary_metrics.csv`, `results/m2_centred_canary.csv`, `results/m2_centred_canary_5seed.csv`).
 - **POS_MEAN above M1.** A position-mean reference score (POS_MEAN) reaches 0.731 in A, above M1's 0.704. A model that only knows the average effect at each position therefore does better than M1 in the easy regime. Only M2 clearly exceeds it. This is a reference score only; no saved test shows why M1 falls below it. The tuning grid is small and the models run 100 iterations, so a smaller learning rate may underfit.
 - **Top-10% recall.** M1 has lower top-10% recall than B0 in B and C (0.16 against 0.19). The rho gain over B0 is real, but M1 should not be described as better at finding the most stabilising variants.
