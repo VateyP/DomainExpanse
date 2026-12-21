@@ -1,0 +1,29 @@
+                                       group                          tag  outer_fold_runs  model_seeds  tuning_fits  member_fits
+                                     real M1                     m1_1seed               15            1          480          150
+                                     real M1                           m1               15            3          480          450
+                    original canary (FAILED)                    m1_canary               15            1          480          150
+                         post-hoc diagnostic           m1_diag_domainmean               15            1          480          150
+                         post-hoc diagnostic           m1_diag_globalperm               15            1          480          150
+                         post-hoc diagnostic m1_diag_globalperm_s20261226               15            1          480          150
+                         post-hoc diagnostic m1_diag_globalperm_s20261227               15            1          480          150
+                         post-hoc diagnostic m1_diag_globalperm_s20261228               15            1          480          150
+                         post-hoc diagnostic m1_diag_globalperm_s20261229               15            1          480          150
+                         post-hoc diagnostic    m1_diag_centred_s20261230               15            1          480          150
+                         post-hoc diagnostic    m1_diag_centred_s20261231               15            1          480          150
+                         post-hoc diagnostic    m1_diag_centred_s20261232               15            1          480          150
+                                     real M2                           m2               15            3          480          450
+                           M2 centred canary    m2_diag_centred_s20261240               15            1          480          150
+                           M2 centred canary    m2_diag_centred_s20261241               15            1          480          150
+                           M2 centred canary    m2_diag_centred_s20261242               15            1          480          150
+M2 centred canary, post-hoc extra seeds (6j)    m2_diag_centred_s20261243               15            1          480          150
+M2 centred canary, post-hoc extra seeds (6j)    m2_diag_centred_s20261244               15            1          480          150
+
+totals by group (outer-fold runs | tuning fits | member fits):
+  real M1                        30 outer-fold runs in 2 pipeline runs |   960 |   600
+  original canary (FAILED)       15 outer-fold runs in 1 pipeline runs |   480 |   150
+  post-hoc diagnostic           135 outer-fold runs in 9 pipeline runs |  4320 |  1350
+  real M2                        15 outer-fold runs in 1 pipeline runs |   480 |   450
+  M2 centred canary              45 outer-fold runs in 3 pipeline runs |  1440 |   450
+  M2 centred canary, post-hoc extra seeds (6j)   30 outer-fold runs in 2 pipeline runs |   960 |   300
+
+M1 (real 30 + original canary 15) = 45; M1 post-hoc diagnostics counted separately: 135; M2 (real 15); M2 centred canary counted separately: 45 (+ 30 post-hoc extra seeds); all: 270

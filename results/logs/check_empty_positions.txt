@@ -1,0 +1,16 @@
+positions with no development variant, by class (all 64 domains; 'shown' = at least one development variant)
+class
+shown          3552
+withheld        111
+not assayed       3
+
+the three exported domains
+AMFR_HUMAN: position 8: withheld (assay variants 18, development 0, in the sealed prediction file 18); position 27: withheld (assay variants 19, development 0, in the sealed prediction file 19)
+    assay variants at the withheld positions 37 vs sealed_B of sealed_per_domain.csv 37 -> equal
+BBC1_YEAST: position 29: withheld (assay variants 17, development 0, in the sealed prediction file 17); position 57: withheld (assay variants 19, development 0, in the sealed prediction file 19)
+    assay variants at the withheld positions 36 vs sealed_B of sealed_per_domain.csv 36 -> equal
+SAV1_MOUSE: position 10: not assayed (assay variants 0, development 0, in the sealed prediction file 0)
+
+all development domains: empty positions and the comparison with sealed_B
+56 development domains: 111 withheld positions; 0 empty positions of another class; the withheld-position variant count equals sealed_B in 56 of 56 domains
+8 sealed domains: 3 positions with no variant in total; classes {'not assayed': 3} (a sealed domain is shown through its sealed predictions, so only a position with no assay variant is empty)

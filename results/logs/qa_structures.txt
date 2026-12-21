@@ -1,0 +1,9 @@
+offset 0 (PDB numbering == target numbering): 7 | constant non-zero offset: 55 | varying offset (gaps/insertions): 2 | with insertion codes: 1
+offsets seen: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(5), np.int64(6), np.int64(7), np.int64(9), np.int64(10), np.int64(11), np.int64(22), np.int64(23), np.int64(27), np.int64(28), np.int64(48), np.int64(52), np.int64(58), np.int64(60), np.int64(107), np.int64(118)] ...
+methods: {'NMR': 47, 'X-ray': 16, 'POWDER DIFFRACTION': 1} | X-ray resolution range: 0.97 - 2.6 | NMR models per entry min/median/max: 0 20.0 50
+PASS QA (<=2 mismatches and no unmapped positions): 64 of 64 | mismatches total: 0 | unmapped total: 0
+domains with no HELIX records: 9 -> ['BBC1_YEAST', 'MYO3_YEAST', 'NUSG_MYCTU', 'PIN1_HUMAN', 'PSAE_PICP2', 'RFAH_ECOLI', 'SAV1_MOUSE', 'SRBS1_HUMAN', 'TCRG1_MOUSE']
+RSA missing: 2 of 3666 | RSA range 0.0 1.691 | share >1: 0.0169
+    uniprot  pdb  offset_first  n_distinct_offsets
+ RCRO_LAMBD 1ORC             2                   6
+SPTN1_CHICK 1TUD            48                   2

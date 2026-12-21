@@ -1,0 +1,47 @@
+PAGE: 47 lines of viewer/index.html call toFixed, Math.round/floor/ceil, fs(), f2(), X2() or pc(); registry entries: 36; lines claimed by no entry: 0; entries that claim no line: 0
+
+TESTS: 46 lines of src/test_viewer_*.py call fs, f2, sp2, fx, x2, xp, pc, dq, round or quantize; registry entries: 19; lines claimed by no entry: 0; entries that claim no line: 0
+
+SCAN 1: numbers the page writes with toFixed/fs/f2 (page: Decimal(float) half-up; expected: Decimal(shortest repr) half-up)
+  P09 domain     variants\.\[\]\.(measured|m[12]_prediction|m[12]_residual)             nd=2:  309260 values, page text differs from decimal half-up in 0
+  P10 domain     variants\.\[\]\.m[12]_ensemble_spread                                  nd=2:  109092 values, page text differs from decimal half-up in 0
+  P12 domain     positions\.\[\]\.rsa                                                   nd=2:    3664 values, page text differs from decimal half-up in 0
+  P13 domain     variants\.\[\]\.m[12]_ensemble_spread                                  nd=2:  109092 values, page text differs from decimal half-up in 0
+  P14 domain     variants\.\[\]\.(measured|m[12]_prediction|m[12]_residual)             nd=2:  309260 values, page text differs from decimal half-up in 0
+  P15 ranking    global_lists\..*\.\[\]\.(prediction|measured|ensemble_spread)          nd=2:    1000 values, page text differs from decimal half-up in 0
+  P16 ranking    recall\..*\.recall$                                                    nd=3:     256 values, page text differs from decimal half-up in 0
+  P16 ranking    recall_mean\..*\.(recall_mean|recall_sd)$                              nd=3:      16 values, page text differs from decimal half-up in 0
+  P20 validation (dev|sealed)\.cells\..*\.rho_mean$                                     nd=4:      21 values, page text differs from decimal half-up in 0
+  P21 validation (dev|sealed)\.cells\..*\.(rho_mean|rho_sd|recall_mean|fold_min|fold_ma nd=4:      93 values, page text differs from decimal half-up in 0
+  P21 validation dev\.cells\..*\.seed_sd$                                               nd=5:       6 values, page text differs from decimal half-up in 0
+  P22 validation dev\.gap\..*\.(gap|lo|hi)$                                             nd=4:      15 values, page text differs from decimal half-up in 0
+  P26 validation per_domain\..*\.(rho|recall)$                                          nd=3:     256 values, page text differs from decimal half-up in 0
+  P28 validation identity\.rows\.\[\]\.nearest_id_short$                                nd=3:      64 values, page text differs from decimal half-up in 0
+  P30 validation identity\.rows\.\[\]\.(nearest_id_short|id_aln_of_that_pair|nearest_id nd=3:     384 values, page text differs from decimal half-up in 0
+  P32 validation identity\.null_max\.rows\.\[\]\.(null_median_id_short|null_median_id_a nd=3:     192 values, page text differs from decimal half-up in 0
+  P33 validation identity\.summary\.\[\]\.(min|q25|median|q75|p99_9|max|mean)$          nd=3:      52 values, page text differs from decimal half-up in 0
+  P34 validation identity\.null_max\.summary\.\[\]\.(mean|min|q025|median|q975|q99|max) nd=3:      42 values, page text differs from decimal half-up in 0
+  P35 validation identity\.summary\.\[\]\.mean$                                         nd=3:       8 values, page text differs from decimal half-up in 0
+  P36 domain     metadata\.structure\.resolution_angstrom$                              nd=2:      16 values, page text differs from decimal half-up in 0
+  total: 842789 values over 20 scans; differing: 0
+
+SCAN 2: derived numbers recomputed in exact rational arithmetic (decimal values of the stored numbers)
+  residual (measured - prediction), exact decimal difference vs the stored residual shown with f2: 123704 values, differing: 0; stored residual further than 1e-12 from measured - prediction: 0
+  position means (measured, predicted, error), exact rational mean vs the stored mean shown with f2: 17760 values, differing: 0
+  ctx() percentage 'place within the range' (page: Math.round(100 * clamp(t)) in doubles; expected: exact rational, half up):
+    position m1 mean error          3552 values, differing: 0
+    position m1 predicted mean      3552 values, differing: 0
+    position m2 mean error          3552 values, differing: 0
+    position m2 predicted mean      3552 values, differing: 0
+    position measured mean          3552 values, differing: 0
+    position rsa (range 0 to 1)     3664 values, differing: 0
+    variant m1 prediction          61852 values, differing: 0
+    variant m2 prediction          61852 values, differing: 0
+    variant measured               61852 values, differing: 0
+    total 206980 values, differing: 0
+
+SCAN 3: axis tick labels written with toFixed (page text vs decimal half-up of the tick value)
+  regime chart, gap chart and identity strip ticks: 16 labels; the identity strip ticks are ['0.0', '0.1', '0.2', '0.3', '0.4', '0.5']; differing: 0
+  scatter tick labels (the two models of the 64 domains, steps of 0.5 or 1): 774 labels; differing: 0
+
+wrote results/float_formatting_sites.csv

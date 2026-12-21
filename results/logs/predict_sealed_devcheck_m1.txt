@@ -1,0 +1,7 @@
+M1 DEV-CHECK in a temporary folder: training on 43,637 development rows (fold_A != 4), predicting 10,909 held-back development rows (fold_A = 4); no sealed variant is involved
+M1 A          chosen {'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 20}; inner MSE 0.4476; members 30; elapsed 92s
+M1 B          chosen {'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}; inner MSE 0.5958; members 30; elapsed 185s
+M1 C_primary  chosen {'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}; inner MSE 0.6004; members 30; elapsed 277s
+
+sanity check (development data): mean per-domain rho of the regime-A column on the held-back rows +0.7081 over 56 domains; logged cross-validation fold 4 of regime A for M1: +0.7056
+files written to a temporary folder: devcheck_predictions_m1.csv (10,909 rows), devcheck_ids.csv, devcheck_tuning_m1.csv

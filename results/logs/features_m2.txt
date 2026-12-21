@@ -1,0 +1,14 @@
+PCA fitted on 3,257 residues of 56 development domains; first 8 components explain 0.271 of the variance: [0.105, 0.047, 0.025, 0.022, 0.02, 0.019, 0.017, 0.016]
+features_m2.csv: 65,887 rows x 26 features; sha256 d881642299671ff6f6a098e3345f7e017afdbf82bec60f1cc4f0fec39a511f41
+
+summary of the new features:
+                   count   mean    std     min    max
+esm_wt_marginal  65887.0 -5.085  2.189 -15.946  7.296
+esm_pc1          65887.0  0.027  1.838  -7.248  2.200
+esm_pc2          65887.0  0.082  1.202  -3.637  3.763
+esm_pc3          65887.0  0.000  0.879  -2.927  2.621
+esm_pc4          65887.0 -0.013  0.843  -2.509  3.498
+esm_pc5          65887.0 -0.000  0.798  -2.437  2.575
+esm_pc6          65887.0 -0.008  0.792  -3.099  2.114
+esm_pc7          65887.0 -0.009  0.738  -2.943  2.197
+esm_pc8          65887.0  0.002  0.692  -4.033  2.759

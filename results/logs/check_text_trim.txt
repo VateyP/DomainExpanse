@@ -1,0 +1,20 @@
+text trim check: 68 files before, 68 now
+  ok    same file names
+  ok    ranking.json and validation.json byte-identical
+  ok    index.json equal except export_date
+  ok    64 domain files differ only in metadata.export_date and metadata.limitations, and the limitations are as specified (old 1 plus one sentence; 2 and 3 unchanged; 4 and 5 as given; old 6 gone; Fig5 line last and unchanged)
+  ok    the same six limitations in all 64 files
+  ok    glossary intro unchanged (source quotes aside)
+  ok    glossary how_to_read unchanged (source quotes aside)
+  ok    glossary key unchanged (source quotes aside)
+  ok    glossary colour_by unchanged (source quotes aside)
+  ok    glossary legend unchanged (source quotes aside)
+  ok    glossary context unchanged (source quotes aside)
+  ok    glossary numbers unchanged (source quotes aside)
+  ok    glossary terms: same ids and same definitions and labels
+  note  terms whose source quotes changed (they cited the cut limitation lines): ['structure3d', 'ensemble_spread', 'sealed']
+  note  ui labels added: ['val_baselines', 'val_caveat', 'val_gap_text', 'val_id_lim', 'val_id_more', 'val_id_note', 'val_scoring', 'val_sealed_text']
+  note  ui labels removed: ['val_gap_bars', 'val_id_null', 'val_id_nullmax', 'val_limit_prefix_sealed', 'val_na_sealed', 'val_note_fold', 'val_sealed_nobase', 'val_sealed_nogap', 'val_sealed_note']
+  note  ui labels changed: []
+  ok    ui labels: only the expected ones were added, removed or changed
+RESULT: ONLY WORDS CHANGED, AS SPECIFIED

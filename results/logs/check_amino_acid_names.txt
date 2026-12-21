@@ -1,0 +1,5 @@
+  ok    glossary.json holds the 20 names, equal to the table read from the Wikipedia article
+  ok    the three-letter code of each letter equals the Biopython code
+  ok    20 letters, 20 different names
+  ok    every wild-type and mutant letter in the 64 domain files has a name (20 letters used)
+RESULT: THE 20 NAMES AGREE WITH THE TABLE AND WITH BIOPYTHON

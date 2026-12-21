@@ -1,0 +1,18 @@
+Day 8 export_json (self-test); loaded 21 saved files; Biopython 1.88
+self-test (a damaged copy of the saved inputs must stop the export; nothing is written to viewer/)
+  PASS: undamaged copy exports -> runs to the end
+  PASS: undamaged sealed domain exports -> runs to the end
+  PASS: A3 duplicated out-of-fold row -> EXPORT CHECK FAILED [A3] AMFR_HUMAN m1: duplicated variant in the out-of-fold file
+  PASS: A3 missing prediction -> EXPORT CHECK FAILED [A3] AMFR_HUMAN m1: missing or non-finite pred or std
+  PASS: A3 non-finite spread -> EXPORT CHECK FAILED [A3] AMFR_HUMAN m2: missing or non-finite pred or std
+  PASS: A3 one variant fewer than the logged count -> EXPORT CHECK FAILED [A3] AMFR_HUMAN m1: 754 variants vs logged n [755]
+  PASS: A3 logged count changed -> EXPORT CHECK FAILED [A3] AMFR_HUMAN m1: 755 variants vs logged n [756]
+  PASS: A1 a sealed-set variant id appears in the out-of-fold file -> EXPORT CHECK FAILED [A1] AMFR_HUMAN: variant sets of M1 out-of-fold, M2 out-of-fold and dev_splits differ
+  PASS: A1 out-of-fold rows from the wrong fold -> EXPORT CHECK FAILED [A1] AMFR_HUMAN m1: out-of-fold rows are not one C_primary fold equal to 3
+  PASS: A2 a dev domain requested as sealed_final -> EXPORT CHECK FAILED [A2] AMFR_HUMAN: saved counts say role dev_oof, requested sealed_final
+  PASS: A2 a sealed domain requested as dev_oof -> EXPORT CHECK FAILED [A2] SAV1_MOUSE: saved counts say role sealed_final, requested dev_oof
+  PASS: A2 a sealed domain found in the out-of-fold file -> EXPORT CHECK FAILED [A2] SAV1_MOUSE: a sealed domain has rows in the out-of-fold files
+  PASS: A4 constant offset (+1) added to the position map -> EXPORT CHECK FAILED [A4] AMFR_HUMAN: position 1 is Y in the assay but F at PDB residue 453
+  PASS: A4 one position mapped to the wrong PDB residue -> EXPORT CHECK FAILED [A4] SAV1_MOUSE: position 5 is P in the assay but D at PDB residue 30
+  PASS: A4 assay amino acid changed in the map -> EXPORT CHECK FAILED [A4] AMFR_HUMAN: position map is not positions 1..47 of the assayed sequence
+self-test: 15 passed, 0 failed

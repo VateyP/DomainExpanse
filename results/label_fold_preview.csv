@@ -1,0 +1,8 @@
+grouping,variants_per_fold,max_over_mean,groups
+Pfam family,"12,908 / 13,374 / 12,832 / 9,803 / 16,970",1.29,55
+"Pfam clan (clan, else family)","11,140 / 16,255 / 9,425 / 8,257 / 20,810",1.58,41
+CATH topology (C.A.T),"14,964 / 10,643 / 7,208 / 23,044 / 10,028",1.75,33
+CATH homologous superfamily (C.A.T.H),"13,017 / 13,383 / 11,752 / 16,305 / 11,430",1.24,49
+SCOP fold,"14,420 / 14,065 / 13,622 / 12,865 / 10,915",1.09,55
+Pfam clan OR CATH topology (union),"21,546 / 5,496 / 10,256 / 6,014 / 22,575",1.71,26
+union: identity (id_aln >= 0.265) OR Pfam clan OR CATH topology,"11,013 / 21,024 / 5,702 / 4,347 / 23,801",1.81,22

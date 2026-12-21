@@ -1,0 +1,8 @@
+resource,release,release_date,source,status,checked_on
+UniProtKB,2026_04,04-November-2026,https://rest.uniprot.org/uniprotkb/P0A6D0 (response headers),reported by service,2026-12-12
+InterPro,111.0,,https://www.ebi.ac.uk/interpro/api/ (header interpro-version),reported by service,2026-12-12
+Pfam,39.0,2026-10-01,https://www.ebi.ac.uk/interpro/api/ (databases block),reported by service,2026-12-12
+CATH-Gene3D (InterPro member database; NOT the PDBe CATH mapping),4.3.0,2020-10-21,https://www.ebi.ac.uk/interpro/api/ (databases block),reported by service,2026-12-12
+CATH (cathdb.info),,,https://www.cathdb.info/version,unavailable: HTTP Error 504: Gateway Time-out,2026-12-12
+PDBe CATH/SCOP mappings,,,https://www.ebi.ac.uk/pdbe/api/mappings/,UNVERIFIED: no release field exposed by the endpoint,2026-12-12
+PDBe SIFTS,,,https://www.ebi.ac.uk/pdbe/api/mappings/,UNVERIFIED: no release field exposed by the endpoint,2026-12-12

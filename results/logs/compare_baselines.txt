@@ -1,0 +1,57 @@
+
+== subset = all: per-domain Spearman rho mean | top-10% recall mean: 64 domains (Day 4) -> first dev set -> current dev set
+A          B0 pair mean                         rho +0.452 -> +0.452 -> +0.460 | recall 0.192 -> 0.195 -> 0.186 | domains 64 -> 56 -> 56
+A          B1 BLOSUM62                          rho +0.146 -> +0.153 -> +0.154 | recall 0.110 -> 0.114 -> 0.106 | domains 64 -> 56 -> 56
+A          B2 burial x dHyd                     rho +0.287 -> +0.279 -> +0.296 | recall 0.160 -> 0.158 -> 0.164 | domains 64 -> 56 -> 56
+A          POS_MEAN (A only; leak diagnostic)   rho +0.728 -> +0.735 -> +0.731 | recall 0.402 -> 0.402 -> 0.402 | domains 64 -> 56 -> 56
+A          RANDOM                               rho -0.005 -> +0.002 -> -0.010 | recall 0.097 -> 0.110 -> 0.095 | domains 64 -> 56 -> 56
+B          B0 pair mean                         rho +0.454 -> +0.452 -> +0.459 | recall 0.193 -> 0.194 -> 0.190 | domains 64 -> 56 -> 56
+B          B1 BLOSUM62                          rho +0.146 -> +0.153 -> +0.154 | recall 0.110 -> 0.114 -> 0.106 | domains 64 -> 56 -> 56
+B          B2 burial x dHyd                     rho +0.287 -> +0.279 -> +0.296 | recall 0.160 -> 0.158 -> 0.164 | domains 64 -> 56 -> 56
+B          RANDOM                               rho -0.005 -> +0.002 -> -0.010 | recall 0.097 -> 0.110 -> 0.095 | domains 64 -> 56 -> 56
+C_30       B0 pair mean                         rho +0.451 -> +0.451 -> +0.459 | recall 0.192 -> 0.190 -> 0.189 | domains 64 -> 56 -> 56
+C_30       B1 BLOSUM62                          rho +0.146 -> +0.153 -> +0.154 | recall 0.110 -> 0.114 -> 0.106 | domains 64 -> 56 -> 56
+C_30       B2 burial x dHyd                     rho +0.287 -> +0.279 -> +0.296 | recall 0.160 -> 0.158 -> 0.164 | domains 64 -> 56 -> 56
+C_30       RANDOM                               rho -0.005 -> +0.002 -> -0.010 | recall 0.097 -> 0.110 -> 0.095 | domains 64 -> 56 -> 56
+C_primary  B0 pair mean                         rho +0.445 -> +0.445 -> +0.454 | recall 0.192 -> 0.194 -> 0.191 | domains 64 -> 56 -> 56
+C_primary  B1 BLOSUM62                          rho +0.146 -> +0.153 -> +0.154 | recall 0.110 -> 0.114 -> 0.106 | domains 64 -> 56 -> 56
+C_primary  B2 burial x dHyd                     rho +0.287 -> +0.279 -> +0.296 | recall 0.160 -> 0.158 -> 0.164 | domains 64 -> 56 -> 56
+C_primary  RANDOM                               rho -0.005 -> +0.002 -> -0.010 | recall 0.097 -> 0.110 -> 0.095 | domains 64 -> 56 -> 56
+C_whole    B0 pair mean                         rho +0.451 -> +0.453 -> +0.459 | recall 0.192 -> 0.197 -> 0.188 | domains 64 -> 56 -> 56
+C_whole    B1 BLOSUM62                          rho +0.146 -> +0.153 -> +0.154 | recall 0.110 -> 0.114 -> 0.106 | domains 64 -> 56 -> 56
+C_whole    B2 burial x dHyd                     rho +0.287 -> +0.279 -> +0.296 | recall 0.160 -> 0.158 -> 0.164 | domains 64 -> 56 -> 56
+C_whole    RANDOM                               rho -0.005 -> +0.002 -> -0.010 | recall 0.097 -> 0.110 -> 0.095 | domains 64 -> 56 -> 56
+
+== subset = unflagged: per-domain Spearman rho mean | top-10% recall mean: 64 domains (Day 4) -> first dev set -> current dev set
+A          B0 pair mean                         rho +0.435 -> +0.434 -> +0.442 | recall 0.192 -> 0.192 -> 0.182 | domains 64 -> 56 -> 56
+A          B1 BLOSUM62                          rho +0.139 -> +0.146 -> +0.147 | recall 0.108 -> 0.111 -> 0.108 | domains 64 -> 56 -> 56
+A          B2 burial x dHyd                     rho +0.270 -> +0.261 -> +0.278 | recall 0.156 -> 0.153 -> 0.158 | domains 64 -> 56 -> 56
+A          POS_MEAN (A only; leak diagnostic)   rho +0.721 -> +0.727 -> +0.723 | recall 0.398 -> 0.401 -> 0.399 | domains 64 -> 56 -> 56
+A          RANDOM                               rho -0.006 -> +0.002 -> -0.009 | recall 0.097 -> 0.109 -> 0.093 | domains 64 -> 56 -> 56
+B          B0 pair mean                         rho +0.437 -> +0.434 -> +0.441 | recall 0.192 -> 0.190 -> 0.186 | domains 64 -> 56 -> 56
+B          B1 BLOSUM62                          rho +0.139 -> +0.146 -> +0.147 | recall 0.108 -> 0.111 -> 0.108 | domains 64 -> 56 -> 56
+B          B2 burial x dHyd                     rho +0.270 -> +0.261 -> +0.278 | recall 0.156 -> 0.153 -> 0.158 | domains 64 -> 56 -> 56
+B          RANDOM                               rho -0.006 -> +0.002 -> -0.009 | recall 0.097 -> 0.109 -> 0.093 | domains 64 -> 56 -> 56
+C_30       B0 pair mean                         rho +0.434 -> +0.432 -> +0.440 | recall 0.192 -> 0.189 -> 0.186 | domains 64 -> 56 -> 56
+C_30       B1 BLOSUM62                          rho +0.139 -> +0.146 -> +0.147 | recall 0.108 -> 0.111 -> 0.108 | domains 64 -> 56 -> 56
+C_30       B2 burial x dHyd                     rho +0.270 -> +0.261 -> +0.278 | recall 0.156 -> 0.153 -> 0.158 | domains 64 -> 56 -> 56
+C_30       RANDOM                               rho -0.006 -> +0.002 -> -0.009 | recall 0.097 -> 0.109 -> 0.093 | domains 64 -> 56 -> 56
+C_primary  B0 pair mean                         rho +0.428 -> +0.427 -> +0.436 | recall 0.191 -> 0.191 -> 0.188 | domains 64 -> 56 -> 56
+C_primary  B1 BLOSUM62                          rho +0.139 -> +0.146 -> +0.147 | recall 0.108 -> 0.111 -> 0.108 | domains 64 -> 56 -> 56
+C_primary  B2 burial x dHyd                     rho +0.270 -> +0.261 -> +0.278 | recall 0.156 -> 0.153 -> 0.158 | domains 64 -> 56 -> 56
+C_primary  RANDOM                               rho -0.006 -> +0.002 -> -0.009 | recall 0.097 -> 0.109 -> 0.093 | domains 64 -> 56 -> 56
+C_whole    B0 pair mean                         rho +0.434 -> +0.434 -> +0.441 | recall 0.192 -> 0.193 -> 0.185 | domains 64 -> 56 -> 56
+C_whole    B1 BLOSUM62                          rho +0.139 -> +0.146 -> +0.147 | recall 0.108 -> 0.111 -> 0.108 | domains 64 -> 56 -> 56
+C_whole    B2 burial x dHyd                     rho +0.270 -> +0.261 -> +0.278 | recall 0.156 -> 0.153 -> 0.158 | domains 64 -> 56 -> 56
+C_whole    RANDOM                               rho -0.006 -> +0.002 -> -0.009 | recall 0.097 -> 0.109 -> 0.093 | domains 64 -> 56 -> 56
+
+== leakage gap (A minus C primary), mean rho: 64 domains -> first dev set -> current dev set
+          method    subset  gap_old  lo_old  hi_old  gap_dev1  lo_dev1  hi_dev1  gap_new  lo_new  hi_new
+          RANDOM       all   0.0000  0.0000  0.0000    0.0000   0.0000   0.0000   0.0000  0.0000  0.0000
+          RANDOM unflagged   0.0000  0.0000  0.0000    0.0000   0.0000   0.0000   0.0000  0.0000  0.0000
+    B0 pair mean       all   0.0065  0.0041  0.0093    0.0075   0.0046   0.0107   0.0058  0.0033  0.0086
+    B0 pair mean unflagged   0.0065  0.0037  0.0094    0.0073   0.0047   0.0103   0.0057  0.0033  0.0084
+     B1 BLOSUM62       all   0.0000  0.0000  0.0000    0.0000   0.0000   0.0000   0.0000  0.0000  0.0000
+     B1 BLOSUM62 unflagged   0.0000  0.0000  0.0000    0.0000   0.0000   0.0000   0.0000  0.0000  0.0000
+B2 burial x dHyd       all   0.0000  0.0000  0.0000    0.0000   0.0000   0.0000   0.0000  0.0000  0.0000
+B2 burial x dHyd unflagged   0.0000  0.0000  0.0000    0.0000   0.0000   0.0000   0.0000  0.0000  0.0000

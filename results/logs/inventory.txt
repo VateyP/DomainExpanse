@@ -1,0 +1,79 @@
+         domain   pdb  n_rows  n_single  n_multiple  n_other  seq_len  n_nan_score  n_dup_single
+0    AMFR_HUMAN  4G3O    2972       820        2152        0       47            0             0
+1    ARGR_ECOLI  1AOY    1287      1287           0        0       69            0             0
+2    BBC1_YEAST  1TG0    2069      1084         985        0       64            0             0
+3    BCHB_CHLTE  2KRU    1572       890         682        0       52            0             0
+4    CATR_CHLRE  2AMI    1903      1340         563        0       72            0             0
+5   CBPA2_HUMAN  1O6X    2068      1357         711        0       72            0             0
+6    CBX4_HUMAN  2K28    2282       917        1365        0       50            0             0
+7    CSN4_MOUSE  1UFM    3295      1353        1942        0       72            0             0
+8    CUE1_YEAST  2MYX    1580       955         625        0       52            0             0
+9    DN7A_SACS2  1JIC    1008      1008           0        0       55            0             0
+10  DNJA1_HUMAN  2LO1    2264      1216        1048        0       65            0             0
+11  DOCK1_MOUSE  2M0Y    2915      1213        1702        0       66            0             0
+12  EPHB2_HUMAN  1F0M    1960      1239         721        0       66            0             0
+13   FECA_ECOLI  2D1U    1886      1219         667        0       72            0             0
+14  FKBP3_HUMAN  2KFV    1237      1237           0        0       69            0             0
+15    HCP_LAMBD  2L6Q    1040      1040           0        0       55            0             0
+16  HECD1_HUMAN  3DKM    5586      1244        4342        0       72            0             0
+17   ILF3_HUMAN  2L33    1329      1329           0        0       71            0             0
+18   ISDH_STAAW  2LHR    1944       940        1004        0       55            0             0
+19   MAFG_MOUSE  1K1V    1429       762         667        0       41            0             0
+20  MBD11_ARATH  6ACV    2116      1155         961        0       66            0             0
+21   MYO3_YEAST  2BTT    3297       947        2350        0       61            0             0
+22  NKX31_HUMAN  2L9R    2482      1149        1333        0       61            0             0
+23   NUSA_ECOLI  1WCL    2028      1306         722        0       69            0             0
+24   NUSG_MYCTU  2MI6    1380      1019         361        0       55            0             0
+25  OBSCN_HUMAN  1V1C    3197      1213        1984        0       65            0             0
+26   ODP2_GEOSE  1W4G    1134       669         465        0       44            0             0
+27  OTU7A_HUMAN  2L2D     635       635           0        0       42            0             0
+28   PIN1_HUMAN  1I6C     802       686         116        0       39            0             0
+29  PITX2_HUMAN  2L7M    1824       938         886        0       52            0             0
+30   PKN1_HUMAN  1URF    1301      1301           0        0       71            0             0
+31    POLG_PESV  2MXD    5130       995        4135        0       53            0             0
+32  PR40A_HUMAN  1UZC    2033      1163         870        0       63            0             0
+33   PSAE_PICP2  1PSE    1579      1219         360        0       68            0             0
+34    RAD_ANTMA  2CJJ     912       774         138        0       54            0             0
+35   RBP1_HUMAN  2KWH    1332       975         357        0       52            0             0
+36   RCD1_ARATH  5OAO    1261       988         273        0       57            0             0
+37   RCRO_LAMBD  1ORC    2278      1195        1083        0       63            0             0
+38  RD23A_HUMAN  1IFY    1019       798         221        0       44            0             0
+39   RFAH_ECOLI  2LCL    1326       969         357        0       55            0             0
+40   RL20_AQUAE  1GYZ    1461      1121         340        0       59            0             0
+41   RPC1_BP434  1R69    1459      1124         335        0       61            0             0
+42   RS15_GEOSE  1A32    1195      1195           0        0       63            0             0
+43   SAV1_MOUSE  2YSB     965       679         286        0       43            0             0
+44    SBI_STAAM  2JVG    1025      1025           0        0       56            0             0
+45   SCIN_STAAR  2QFF    1212      1212           0        0       70            0             0
+46    SDA_BACSU  1PV0    2770       834        1936        0       44            0             0
+47  SOX30_HUMAN  7JJK    1010      1010           0        0       57            0             0
+48    SPA_STAAU  1LP1    2105      1035        1070        0       55            0             0
+49   SPG2_STRSG  5UBS    1451      1029         422        0       56            0             0
+50  SPTN1_CHICK  1TUD    3201      1051        2150        0       60            0             0
+51  SQSTM_MOUSE  2RRU     707       707           0        0       40            0             0
+52  SR43C_ARATH  2N88    1583       889         694        0       48            0             0
+53  SRBS1_HUMAN  2O2W    1556      1211         345        0       67            0             0
+54  TCRG1_MOUSE  1E0L    1058       621         437        0       37            0             0
+55   THO1_YEAST  2WQG    1279       656         623        0       41            0             0
+56  TNKS2_HUMAN  5JRT    1479      1118         361        0       59            0             0
+57  UBE4B_HUMAN  3L1X    3622      1118        2504        0       69            0             0
+58   UBR5_HUMAN  1I2T    1453      1094         359        0       58            0             0
+59   VG08_BPP22  2GP8     723       723           0        0       40            0             0
+60   VILI_CHICK  1YU5    2568      1202        1366        0       65            0             0
+61    VRPI_BPT7  2WNM    1047      1047           0        0       56            0             0
+62   YAIA_ECOLI  2KVT    1890       928         962        0       52            0             0
+63   YNZC_BACSU  2JVD    2300       714        1586        0       39            0             0
+
+TOTAL rows 117811 | single 65887 | multiple 51924 | other 0
+other examples: []
+NaN scores: 0 | dup single: 0
+count    65887.000000
+mean        -0.727782
+std          1.018400
+min         -5.292037
+25%         -1.277526
+50%         -0.427208
+75%          0.000296
+max          3.099443
+Name: DMS_score, dtype: float64
+

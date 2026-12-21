@@ -1,0 +1,22 @@
+           n    min     p1     p5  median    p95    max  near_floor  near_ceil  spread_p5_min
+min   621.00 -5.292 -4.797 -4.026  -0.997  0.034  0.568       0.001      0.001          0.295
+25%   910.25 -4.153 -3.726 -3.074  -0.635  0.294  0.977       0.004      0.002          0.641
+50%  1037.50 -3.375 -3.112 -2.477  -0.469  0.387  1.199       0.008      0.003          0.919
+75%  1211.25 -3.035 -2.695 -2.215  -0.319  0.531  1.586       0.012      0.006          1.172
+max  1357.00 -1.694 -1.565 -1.290  -0.074  0.863  3.099       0.037      0.043          1.991
+
+implied dG_wt if min were the floor (-1 - min): range 0.69 to 4.29 (paper: dG scale -1..5)
+domains with >=5% of variants within 0.25 of the minimum: 0 of 64
+domains whose max > 5 - 0 (implausible wt+gain): 3 have max > 2.5
+        dom    min     p1  near_floor
+EPHB2_HUMAN -5.292 -4.146       0.001
+ DN7A_SACS2 -5.155 -4.631       0.004
+ YAIA_ECOLI -5.144 -4.797       0.008
+ RCRO_LAMBD -5.143 -4.487       0.003
+SPTN1_CHICK -4.975 -4.718       0.010
+        dom    min     p5  near_floor
+ FECA_ECOLI -2.366 -2.071       0.037
+UBE4B_HUMAN -3.405 -3.036       0.031
+  RAD_ANTMA -2.197 -1.737       0.027
+ RFAH_ECOLI -1.694 -1.290       0.027
+ MYO3_YEAST -3.237 -2.742       0.026

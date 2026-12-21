@@ -1,0 +1,56 @@
+side,id,file_or_function,what,kind_or_builds,rule,class_before,class_now,page_sites,scan_values,scan_differing,tested_by
+page,P01,h,"helper f2(): minus sign, then Math.abs(x).toFixed(2)",helper,toFixed(2) on the binary value,,,,,,(definition)
+page,P02,ramp,colour interpolation between two colour stops (not a displayed number),colour,Math.floor / Math.round,,,,,,check_export.py colour audit (not a number test)
+page,P03,renderKey,legend: range of the measured and the two predicted values of the domain (min and max of the shown variants),direct,f2,,,,,,NOT TESTED
+page,P04,ctx,"percentage of the way from lowest to highest, shown as {pct}%",derived arithmetic,Math.round(100 * clamp((value - lo) / (hi - lo))),,,,,,NOT TESTED
+page,P05,ctx,lowest and highest of the range in the same sentence,direct,f2,,,,,,NOT TESTED
+page,P06,flagText,near-limit text: the low limit with f2 (the high limit is written as stored),direct,f2 of a constant (-0.5),,,,,,NOT TESTED
+page,P07,renderStrip,strip legend: lowest and highest value of the colour scale,direct,f2,,,,,,NOT TESTED (the legend test checks layout only)
+page,P08,renderStrip,strip cell label (aria-label): position value,direct,f2,,,,,,NOT TESTED
+page,P09,renderTable,"substitution table: measured, prediction, residual (f2)",direct,f2,,,,309260,0,test_viewer_table.py
+page,P10,renderTable,substitution table: ensemble_spread,direct,toFixed(2),,,,109092,0,test_viewer_table.py
+page,P11,renderDetail,detail card: helper for a value with an optional context bar,direct,f2,,,,,,NOT TESTED
+page,P12,renderDetail,detail card: relative solvent accessibility,direct,toFixed(2),,,,3664,0,NOT TESTED
+page,P13,renderDetail,detail card: ensemble_spread of a variant,direct,toFixed(2),,,,109092,0,NOT TESTED
+page,P14,renderDetail,"detail card: measured, prediction and residual of the selected variant",direct,f2,,,,309260,0,NOT TESTED
+page,P15,rankTable,"global and per-domain ranking list: prediction, ensemble_spread, measured",direct,f2 / toFixed(2),,,,1000,0,test_viewer_ranking.py
+page,P16,renderRanking,saved top-10% recall of the domain; mean and sd of the saved recall,direct,toFixed(3),,,,272,0,test_viewer_ranking.py
+page,P17,sv,helpers: fs() with the page's minus sign; X2() for a drawing coordinate,helper,toFixed,,,,,,(definition)
+page,P18,axisChart,axis tick labels of the regime and gap charts,direct (constants),toFixed(nd) of a fixed tick list,,,,,,NOT TESTED
+page,P19,axisChart,"drawing coordinates of marks, whiskers and ticks in the regime and gap charts",coordinate,X2 of a float expression,,,,,,"test_viewer_validation.py (marks, whiskers); ticks NOT TESTED"
+page,P20,regimeChart,"regime chart: tooltip text of a mark (rho mean, 4 decimals)",direct,"fs(.,4)",,,,21,0,NOT TESTED (title text)
+page,P21,valTables,"validation tables: rho mean, sd, fold range, seed sd (5 decimals), recall mean",direct,"fs(.,4) / fs(.,5)",,,,99,0,test_viewer_validation.py
+page,P22,renderValRegimes,"gap chart tooltip and gap table (gap, low, high; 4 decimals)",direct,"fs(.,4)",,,,15,0,test_viewer_validation.py (table); tooltip NOT TESTED
+page,P23,renderValScatter,scatter axis limits: floor(2 * min) / 2 and ceil(2 * max) / 2 (exact in binary: a product and a quotient by 2),derived arithmetic (exact),Math.floor / Math.ceil,,,,,,"test_viewer_validation.py (axis lo, hi)"
+page,P24,renderValScatter,scatter tick positions and tick labels toFixed(1) (steps of 0.5 or 1: exact),direct (constants),toFixed(1),,,,,,NOT TESTED
+page,P25,renderValScatter,"scatter point coordinates cx, cy",coordinate,X2 of a float expression,,,,,,test_viewer_validation.py
+page,P26,renderValScatter,scatter caption: rho and recall of the domain (3 decimals),direct,toFixed(3),,,,256,0,test_viewer_validation.py
+page,P27,renderValIdentity,identity strip: tick labels 0.0 to 0.5 and tick coordinates (t += 0.1),direct (constants),toFixed(1),,,,,,NOT TESTED
+page,P28,renderValIdentity,"identity dots: coordinates and tooltip fs(nearest_id_short, 3)",coordinate + direct,"X2 / fs(.,3)",,,,64,0,test_viewer_validation.py (coordinates); tooltip NOT TESTED
+page,P29,renderValIdentity,"shuffled-highest marks: coordinates of the line, box and median tick",coordinate,X2 of a float expression,,,,,,test_viewer_validation.py
+page,P30,renderValIdentity,"selected-domain sentence: nearest identity, aligned identity, tie range, median, nearest aligned identity (3 decimals)",direct,"fs(.,3)",,,,384,0,test_viewer_validation.py
+page,P31,renderValIdentity,"percentage of the 10,000 draws at or above the observed identity, from the integer count (half up)",integer,Math.round(k / 10) / 10 then toFixed(1),,,,,,"test_viewer_validation.py (pc, integer)"
+page,P32,renderValIdentity,"selected-domain shuffled-highest sentence: counts, percentages, median, aligned identity",direct + integer,"pc() and fs(.,3)",,,,192,0,test_viewer_validation.py
+page,P33,renderValIdentity,identity summary table (3 decimals),direct,"fs(.,3)",,,,52,0,test_viewer_validation.py
+page,P34,renderValIdentity,shuffled-highest summary table (3 decimals),direct,"fs(.,3)",,,,42,0,test_viewer_validation.py
+page,P35,renderValIdentity,reference sentence: mean identity of single pairs (real and shuffled),direct,"fs(.,3)",,,,8,0,test_viewer_validation.py
+page,P36,load3D,3D label: structure resolution in angstrom,direct,toFixed(2),,,,16,0,NOT TESTED
+test,T01,src/test_viewer_table.py,dq(): the decimal that a source value stands for (shortest repr),,,-,DECIMAL (new helper),,,,
+test,T02,src/test_viewer_table.py,"f2(): half-up rounding of dq(x), the page's minus sign",,,"BINARY-RULE (Decimal(float), the page's rule)",DECIMAL,P09,,,
+test,T03,src/test_viewer_table.py,sp2(): the same for a spread,,,BINARY-RULE,DECIMAL,P10,,,
+test,T04,src/test_viewer_table.py,"expected row: measured, prediction (source CSV values), residual, spread",,,"residual: SAME-FLOAT-EXPRESSION (meas - pred in floats, as the exporter); others BINARY-RULE","residual: DECIMAL-ARITHMETIC (dq(meas) - dq(pred), exact); others DECIMAL",P09 P10,,,
+test,T05,src/test_viewer_ranking.py,"fx(): half-up rounding of dq(x), toFixed sign",,,BINARY-RULE,DECIMAL,P16 P26,,,
+test,T06,src/test_viewer_ranking.py,"per-domain and global list rows: prediction, spread, measured from the source CSVs",,,BINARY-RULE,DECIMAL,P15,,,
+test,T07,src/test_viewer_ranking.py,"saved recall of the domain, saved mean and sd of the recall (saved CSV values)",,,BINARY-RULE,DECIMAL,P16,,,
+test,T08,src/test_viewer_ranking.py,"legend measurements in pixels written to a CSV (layout, not a displayed number)",,,NOT-FORMATTING,NOT-FORMATTING,-,,,
+test,T09,src/test_viewer_validation.py,"fs(): half-up rounding of dq(x), the page's minus sign",,,BINARY-RULE,DECIMAL,P20 P21 P22 P30 P33 P34 P35,,,
+test,T10,src/test_viewer_validation.py,"Q() and x2(): exact rational value of a coordinate, half-up",,,"SAME-FLOAT-EXPRESSION (the page's formula in Python floats, formatted by the page's rule)",DECIMAL-ARITHMETIC (Fractions),P19 P25 P28 P29,,,
+test,T11,src/test_viewer_validation.py,"pc(): percentage from the integer count, half up",,,INTEGER,INTEGER,P31 P32,,,
+test,T12,src/test_viewer_validation.py,"regime table cells: saved metrics values (rho mean, sd, fold range, seed sd, recall mean)",,,BINARY-RULE,DECIMAL,P21,,,
+test,T13,src/test_viewer_validation.py,"gap table: saved gap, low, high",,,BINARY-RULE,DECIMAL,P22,,,
+test,T14,src/test_viewer_validation.py,reference sentence and the logged means 0.208 and 0.207,,,BINARY-RULE,DECIMAL,P35,,,
+test,T15,src/test_viewer_validation.py,identity summary tables from numpy recomputation of the saved files,,,"BINARY-RULE on numpy results (independent arithmetic, float)","DECIMAL on numpy results (independent arithmetic, float)",P33 P34,,,
+test,T16,src/test_viewer_validation.py,"selected-domain sentences: identities (pairwise_identity.csv, numpy median), null counts (integers), null medians (numpy)",,,BINARY-RULE (counts: INTEGER after the step 11 fix),DECIMAL (counts: INTEGER),P30 P32,,,
+test,T17,src/test_viewer_validation.py,"coordinates of marks, whiskers, boxes, ticks, dots and scatter points",,,SAME-FLOAT-EXPRESSION,DECIMAL-ARITHMETIC (Fractions),P19 P25 P28 P29,,,
+test,T18,src/test_viewer_validation.py,scatter caption: saved rho and recall of the domain,,,BINARY-RULE,DECIMAL,P26,,,
+test,T19,src/test_viewer_linking.py,pixel difference counts in the 3D test (not a displayed number),,,NOT-FORMATTING,NOT-FORMATTING,-,,,

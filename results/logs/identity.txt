@@ -1,0 +1,11 @@
+pairs 2016 | null pairs 100800 | aligner BLOSUM62 -10.0 -0.5
+REAL id_short  mean 0.208 sd 0.050 | quantiles 50.0%=0.206 90.0%=0.273 95.0%=0.293 99.0%=0.333 99.9%=0.386 100.0%=0.458
+NULL id_short  mean 0.207 sd 0.048 | quantiles 50.0%=0.205 90.0%=0.270 95.0%=0.291 99.0%=0.333 99.9%=0.382 100.0%=0.439
+REAL id_aln    mean 0.150 sd 0.038 | quantiles 50.0%=0.148 90.0%=0.197 95.0%=0.212 99.0%=0.242 99.9%=0.340 100.0%=0.415
+NULL id_aln    mean 0.148 sd 0.035 | quantiles 50.0%=0.147 90.0%=0.194 95.0%=0.207 99.0%=0.234 99.9%=0.265 100.0%=0.312
+real pairs above null max (id_short): 1 of 2016 | above null 99.9th pct: 3
+threshold 0.25: real pairs >= t: 436 | null fraction >= t: 0.19741 | expected false links among 2016 pairs by chance: 397.98
+threshold 0.30: real pairs >= t: 83 | null fraction >= t: 0.03469 | expected false links among 2016 pairs by chance: 69.94
+threshold 0.40: real pairs >= t: 2 | null fraction >= t: 0.00048 | expected false links among 2016 pairs by chance: 0.96
+tie sensitivity: pairs where max-min identity across co-optimal alignments > 0.02: 173 | largest spread 0.130 | pairs with >1 optimal alignment: 1281
+corr(id_short, id_aln) = 0.832

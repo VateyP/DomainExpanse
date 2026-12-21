@@ -1,0 +1,22 @@
+independent recomputation (csv module and dicts, no pandas): 448 of 448 values equal (0 differences)
+every one of the 64 domains has 63 saved pairs: True
+training-set sizes: sealed 56; development 56 minus the size of its fold: True
+every nearest domain is a development domain and, for a development domain, in another fold: True
+saved pair means round to the logged 0.208 (real) and 0.207 (null): True (0.2083, 0.2066)
+
+wrote results/nearest_identity.csv (64 rows) and results/nearest_identity_summary.csv
+
+summary (identity as fraction; nearest = highest identity to a training domain):
+                                                     group definition      n    min    q25  median    q75  p99_9    max   mean     sd
+nearest training domain, development domains (out-of-fold)   id_short     56 0.2540 0.2915  0.3159 0.3354    NaN 0.3864 0.3180 0.0343
+nearest training domain, development domains (out-of-fold)     id_aln     56 0.1852 0.2195  0.2295 0.2394    NaN 0.2742 0.2293 0.0178
+                   nearest training domain, sealed domains   id_short      8 0.2857 0.2937  0.3212 0.3531    NaN 0.3784 0.3256 0.0362
+                   nearest training domain, sealed domains     id_aln      8 0.2041 0.2166  0.2364 0.2576    NaN 0.2885 0.2393 0.0301
+                        all 2016 real domain pairs (saved)   id_short   2016 0.0727 0.1731  0.2063 0.2407 0.3863 0.4583 0.2083 0.0503
+                        all 2016 real domain pairs (saved)     id_aln   2016 0.0469 0.1250  0.1481 0.1746 0.3405 0.4151 0.1504 0.0379
+                       shuffled null, 100800 pairs (saved)   id_short 100800 0.0250 0.1731  0.2045 0.2364 0.3818 0.4390 0.2066 0.0481
+                       shuffled null, 100800 pairs (saved)     id_aln 100800 0.0147 0.1235  0.1467 0.1707 0.2647 0.3125 0.1478 0.0349
+
+ties for the nearest id_short (more than one training domain with the same highest value): 8 of 64 domains
+dev_oof: lowest nearest id_short 0.254 (BBC1_YEAST to RCRO_LAMBD); highest 0.386 (RS15_GEOSE to RD23A_HUMAN)
+sealed_final: lowest nearest id_short 0.286 (SPG2_STRSG to PSAE_PICP2); highest 0.378 (TCRG1_MOUSE to SR43C_ARATH)

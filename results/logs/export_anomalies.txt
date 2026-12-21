@@ -1,0 +1,28 @@
+export anomalies: 64 domains (56 dev_oof, 8 sealed_final); table: results/export_anomalies.csv
+
+1. numbering mismatches (status not 'match'): none in any domain
+2. positions with no PDB residue number (unmapped): none
+3. insertion codes: 1 domain(s)
+   RCRO_LAMBD (1ORC): positions 55 56 57 58 59
+4. gaps in the PDB numbering along the assayed positions: 1 domain(s)
+   SPTN1_CHICK (1TUD, X-ray): 1 gap(s): 14->15: PDB 62->2; distinct offsets 2
+   domains with more than one distinct offset: RCRO_LAMBD, SPTN1_CHICK
+5. modified amino acids stored as HETATM and accepted by the one rule: 1 domain(s)
+   SCIN_STAAR (2QFF): 42:MSE 53:MSE
+6. positions with no rsa value: 1 domain(s)
+   SCIN_STAAR (2QFF): positions 42 53
+7. chains: 1 domain(s) whose structure file has a chain count other than 1 in mapping_summary.csv
+   SPA_STAAU (1LP1): 2 chains, exported chain A
+   PITX2_HUMAN (2L7M): exported chain P, method NMR
+   SRBS1_HUMAN (2O2W): exported chain A, method POWDER DIFFRACTION
+   VILI_CHICK (1YU5): exported chain X, method X-ray
+   chain ids used: {'A': 62, 'P': 1, 'X': 1}; methods: {'NMR': 47, 'X-ray': 16, 'POWDER DIFFRACTION': 1}; NMR files with more than 1 model use model 1 only: 44 domain(s) (n_models > 1)
+8. empty positions (no shown variant): withheld 111 positions in 56 domain(s); not assayed 3 positions in 2 domain(s)
+   not assayed: SAV1_MOUSE: positions 10
+   not assayed: TCRG1_MOUSE: positions 11 30
+   dev domains with 0 empty positions: none; sealed domains with 0 empty positions: ILF3_HUMAN, ISDH_STAAW, PIN1_HUMAN, RBP1_HUMAN, SPG2_STRSG, VRPI_BPT7
+9. unusual counts (Tukey fences over the 64 domains; rule fixed before looking)
+   assay variants: median 1038, fences [458.8, 1663]; outside: none
+   coverage of 19 x length: median 0.9645, fences [0.8237, 1.081]; outside: MYO3_YEAST 0.8171, ODP2_GEOSE 0.8002, OTU7A_HUMAN 0.7957, RAD_ANTMA 0.7544
+   flagged variants / assay variants: median 0.02071, fences [-0.04719, 0.09648]; outside: EPHB2_HUMAN 0.1598
+   no flagged variant: CSN4_MOUSE, NKX31_HUMAN, TNKS2_HUMAN, UBR5_HUMAN; length range 37-72; assay variants range 621-1357

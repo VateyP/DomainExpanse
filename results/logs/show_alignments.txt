@@ -1,0 +1,30 @@
+
+=== FECA_ECOLI | PDB 2D1U chain A | target length 72 | chain residues in model 1: 104 | score 144.0
+target -QVNIAPGSLDKALNQYAAHSGFTLSVDASLTRGKQSNGLHGDYDVESGLQQLLDGSGLQVKPLGNNSWT
+         |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+chain  AQVNIAPGSLDKALNQYAAHSGFTLSVDASLTRGKQSNGLHGDYDVESGLQQLLDGSGLQVKPLGNNSWT
+target LEP-------------------------------
+        |||                               
+chain  LEPAPAPKEDALTVVGDWLGDARENDLEHHHHHH
+target pos 1 -> PDB residue 2 | target pos 72 -> PDB residue 73
+chain residues outside the mapped domain: 32 (mapped 72)
+independent raw-text check: 72 of 72 mapped positions have the same amino acid in the raw PDB CA records (disagreements: 0)
+sample map (target pos -> PDB resseq+icode, aa): [(1, '2', 'Q'), (2, '3', 'V'), (3, '4', 'N'), (37, '38', 'N'), (70, '71', 'L'), (71, '72', 'E'), (72, '73', 'P')]
+
+=== RCRO_LAMBD | PDB 1ORC chain A | target length 63 | chain residues in model 1: 64 | score 126.0
+target QRITLKDYAMRFGQTKTAKDLGVYQSAINKAIHAGRKIFLTINADGSVYAEEVKDGEVKPFPS-
+        ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| 
+chain  QRITLKDYAMRFGQTKTAKDLGVYQSAINKAIHAGRKIFLTINADGSVYAEEVKDGEVKPFPSN
+target pos 1 -> PDB residue 3 | target pos 63 -> PDB residue 60
+chain residues outside the mapped domain: 1 (mapped 63)
+independent raw-text check: 63 of 63 mapped positions have the same amino acid in the raw PDB CA records (disagreements: 0)
+sample map (target pos -> PDB resseq+icode, aa): [(1, '3', 'Q'), (2, '4', 'R'), (3, '5', 'I'), (32, '34', 'I'), (61, '58', 'F'), (62, '59', 'P'), (63, '60', 'S')]
+
+=== SPTN1_CHICK | PDB 1TUD chain A | target length 60 | chain residues in model 1: 60 | score 120.0
+target RQGFVPAAYVKKLDSGTGKELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVN
+        ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+chain  RQGFVPAAYVKKLDSGTGKELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVN
+target pos 1 -> PDB residue 49 | target pos 60 -> PDB residue 47
+chain residues outside the mapped domain: 0 (mapped 60)
+independent raw-text check: 60 of 60 mapped positions have the same amino acid in the raw PDB CA records (disagreements: 0)
+sample map (target pos -> PDB resseq+icode, aa): [(1, '49', 'R'), (2, '50', 'Q'), (3, '51', 'G'), (31, '18', 'K'), (58, '45', 'E'), (59, '46', 'V'), (60, '47', 'N')]

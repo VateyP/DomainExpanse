@@ -1,0 +1,24 @@
+file-to-file checks (before the browser): JSON = saved position map = trimmed structure file
+  RCRO_LAMBD: 63 positions; chains ['A']; with insertion code 5; modified residues (MSE) 0; JSON = position map = structure file residue (chain, number, insertion code, amino acid) for all 63
+  SPTN1_CHICK: 60 positions; chains ['A']; with insertion code 0; modified residues (MSE) 0; JSON = position map = structure file residue (chain, number, insertion code, amino acid) for all 60
+  PITX2_HUMAN: 52 positions; chains ['P']; with insertion code 0; modified residues (MSE) 0; JSON = position map = structure file residue (chain, number, insertion code, amino acid) for all 52
+  VILI_CHICK: 65 positions; chains ['X']; with insertion code 0; modified residues (MSE) 0; JSON = position map = structure file residue (chain, number, insertion code, amino acid) for all 65
+  SPA_STAAU: 55 positions; chains ['A']; with insertion code 0; modified residues (MSE) 0; JSON = position map = structure file residue (chain, number, insertion code, amino acid) for all 55
+  SCIN_STAAR: 70 positions; chains ['A']; with insertion code 0; modified residues (MSE) 2; JSON = position map = structure file residue (chain, number, insertion code, amino acid) for all 70
+browser runs: 6 (one per domain), retries: 0
+
+domain        positions  strip->3D ok  3D->strip: intended  other in front  unmapped in front  no pick  failures
+RCRO_LAMBD           63            63                   50              13                  0        0         0
+SPTN1_CHICK          60            60                   46              14                  0        0         0
+PITX2_HUMAN          52            52                   41               8                  3        0         0
+VILI_CHICK           65            65                   52              13                  0        0         0
+SPA_STAAU            55            55                   46               9                  0        0         0
+SCIN_STAAR           70            70                   57              13                  0        0         0
+total positions 365; strip->3D ok 365; 3D->strip intended 292, another assayed residue in front and the selection equals its map entry 70, a non-assayed PDB residue in front (selection unchanged, note names it) 3, no pick 0; failures 0
+panel and 3D note name the picked residue (chain, PDB number, wild type; three-letter name and number in the 3D note): 362 of 362 clicks that landed on an assayed residue, of which 70 of 70 where another residue was in front of the intended one
+click targets (C-alpha spheres drawn at opacity 0.02): pixel comparison of the 3D canvas, same view, as drawn vs the spheres made transparent; positive control = opaque spheres vs transparent
+  SPTN1_CHICK, no selection: 1232000 pixels, 0 differ, largest channel difference 0 of 255; positive control: 33871 pixels differ, largest 249
+  SPTN1_CHICK, position 5 selected: 1232000 pixels, 0 differ, largest channel difference 0 of 255; positive control: 33533 pixels differ, largest 249
+  SCIN_STAAR, no selection: 963200 pixels, 0 differ, largest channel difference 0 of 255; positive control: 24274 pixels differ, largest 236
+  SCIN_STAAR, position 5 selected: 963200 pixels, 0 differ, largest channel difference 0 of 255; positive control: 24187 pixels differ, largest 236
+  criterion fixed before the run: largest difference <= 5 of 255 (the spheres are drawn at 2% opacity) and the positive control above 50 -> PASS (largest 0, control 236)

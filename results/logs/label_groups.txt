@@ -1,0 +1,85 @@
+  T = pd.read_csv(PROCESSED / "domain_labels.csv").fillna(""); P = pd.read_csv(PROCESSED / "pairwise_identity.csv"); Nn = pd.read_csv(RESULTS / "null_identity.csv.gz")
+Sources/date: fetched 2026-12-12 from UniProt REST, PDBe API (SIFTS, CATH, SCOP), InterPro API (Pfam, clan set_info); min overlap with construct 10 residues
+
+== Pfam family
+labelled 60 of 64; unlabelled: ['NUSA_ECOLI', 'NUSG_MYCTU', 'OBSCN_HUMAN', 'RFAH_ECOLI']
+distinct labels 52; labels shared by >=2 domains: 5; domains in a shared group: 14
+shared groups (label: domains):
+   PF00018: 5 -> ['BBC1_YEAST', 'DOCK1_MOUSE', 'MYO3_YEAST', 'SPTN1_CHICK', 'SRBS1_HUMAN']
+   PF00397: 3 -> ['PIN1_HUMAN', 'SAV1_MOUSE', 'TCRG1_MOUSE']
+   PF02845: 2 -> ['AMFR_HUMAN', 'CUE1_YEAST']
+   PF00385: 2 -> ['CBX4_HUMAN', 'SR43C_ARATH']
+   PF00046: 2 -> ['NKX31_HUMAN', 'PITX2_HUMAN']
+largest exact-label group: PF00018 with 5 domains | connected components (domains linked by any shared label): 55, sizes [np.int64(5), np.int64(3), np.int64(2), np.int64(2), np.int64(2), np.int64(1), np.int64(1), np.int64(1)], largest 5 domains = 8% of variants | one label covers the whole largest component: True
+pairs sharing a label: 16 (of 2,016) | identity of those pairs: median id_short 0.268, median id_aln 0.238 (all pairs: 0.206 / 0.148) | below the null's 99.9th percentile of id_aln (0.265), i.e. not detectable by identity: 10
+
+== Pfam clan (clan, else family)
+labelled 60 of 64; unlabelled: ['NUSA_ECOLI', 'NUSG_MYCTU', 'OBSCN_HUMAN', 'RFAH_ECOLI']
+distinct labels 38; labels shared by >=2 domains: 6; domains in a shared group: 29
+shared groups (label: domains):
+   CL0010: 10 -> ['BBC1_YEAST', 'CBX4_HUMAN', 'DN7A_SACS2', 'DOCK1_MOUSE', 'HECD1_HUMAN', 'MYO3_YEAST', 'PSAE_PICP2', 'SPTN1_CHICK', 'SR43C_ARATH', 'SRBS1_HUMAN']
+   CL0123: 7 -> ['ARGR_ECOLI', 'CSN4_MOUSE', 'NKX31_HUMAN', 'PITX2_HUMAN', 'RAD_ANTMA', 'RCRO_LAMBD', 'RPC1_BP434']
+   CL0214: 5 -> ['AMFR_HUMAN', 'CUE1_YEAST', 'OTU7A_HUMAN', 'RD23A_HUMAN', 'SQSTM_MOUSE']
+   CL0680: 3 -> ['PIN1_HUMAN', 'SAV1_MOUSE', 'TCRG1_MOUSE']
+   CL0003: 2 -> ['EPHB2_HUMAN', 'TNKS2_HUMAN']
+   CL0306: 2 -> ['FKBP3_HUMAN', 'THO1_YEAST']
+largest exact-label group: CL0010 with 10 domains | connected components (domains linked by any shared label): 41, sizes [np.int64(10), np.int64(7), np.int64(5), np.int64(3), np.int64(2), np.int64(2), np.int64(1), np.int64(1)], largest 10 domains = 16% of variants | one label covers the whole largest component: True
+pairs sharing a label: 81 (of 2,016) | identity of those pairs: median id_short 0.212, median id_aln 0.151 (all pairs: 0.206 / 0.148) | below the null's 99.9th percentile of id_aln (0.265), i.e. not detectable by identity: 74
+
+== CATH topology (C.A.T)
+labelled 57 of 64; unlabelled: ['CUE1_YEAST', 'MBD11_ARATH', 'PIN1_HUMAN', 'RCD1_ARATH', 'SOX30_HUMAN', 'SRBS1_HUMAN', 'TCRG1_MOUSE']
+distinct labels 26; labels shared by >=2 domains: 11; domains in a shared group: 42
+shared groups (label: domains):
+   2.30.30: 9 -> ['BBC1_YEAST', 'DOCK1_MOUSE', 'HECD1_HUMAN', 'MYO3_YEAST', 'NUSG_MYCTU', 'OBSCN_HUMAN', 'PSAE_PICP2', 'RFAH_ECOLI', 'SPTN1_CHICK']
+   1.10.10: 7 -> ['ARGR_ECOLI', 'CSN4_MOUSE', 'NKX31_HUMAN', 'PITX2_HUMAN', 'PR40A_HUMAN', 'RAD_ANTMA', 'SBI_STAAM']
+   1.10.8: 5 -> ['AMFR_HUMAN', 'BCHB_CHLTE', 'OTU7A_HUMAN', 'RD23A_HUMAN', 'SQSTM_MOUSE']
+   1.10.287: 5 -> ['DNJA1_HUMAN', 'PKN1_HUMAN', 'RS15_GEOSE', 'SDA_BACSU', 'YNZC_BACSU']
+   2.40.50: 3 -> ['CBX4_HUMAN', 'DN7A_SACS2', 'SR43C_ARATH']
+   1.10.150: 3 -> ['EPHB2_HUMAN', 'NUSA_ECOLI', 'TNKS2_HUMAN']
+   1.10.720: 2 -> ['FKBP3_HUMAN', 'THO1_YEAST']
+   1.20.58: 2 -> ['ISDH_STAAW', 'RBP1_HUMAN']
+   1.10.260: 2 -> ['POLG_PESV', 'RPC1_BP434']
+   1.10.1900: 2 -> ['RL20_AQUAE', 'UBR5_HUMAN']
+   3.10.20: 2 -> ['SPG2_STRSG', 'VRPI_BPT7']
+largest exact-label group: 2.30.30 with 9 domains | connected components (domains linked by any shared label): 33, sizes [np.int64(9), np.int64(7), np.int64(5), np.int64(5), np.int64(3), np.int64(3), np.int64(2), np.int64(2)], largest 9 domains = 15% of variants | one label covers the whole largest component: True
+pairs sharing a label: 88 (of 2,016) | identity of those pairs: median id_short 0.210, median id_aln 0.150 (all pairs: 0.206 / 0.148) | below the null's 99.9th percentile of id_aln (0.265), i.e. not detectable by identity: 83
+
+== CATH homologous superfamily (C.A.T.H)
+labelled 57 of 64; unlabelled: ['CUE1_YEAST', 'MBD11_ARATH', 'PIN1_HUMAN', 'RCD1_ARATH', 'SOX30_HUMAN', 'SRBS1_HUMAN', 'TCRG1_MOUSE']
+distinct labels 42; labels shared by >=2 domains: 7; domains in a shared group: 22
+shared groups (label: domains):
+   2.30.30.40: 6 -> ['BBC1_YEAST', 'DOCK1_MOUSE', 'HECD1_HUMAN', 'MYO3_YEAST', 'OBSCN_HUMAN', 'SPTN1_CHICK']
+   1.10.8.10: 4 -> ['AMFR_HUMAN', 'OTU7A_HUMAN', 'RD23A_HUMAN', 'SQSTM_MOUSE']
+   2.40.50.40: 3 -> ['CBX4_HUMAN', 'DN7A_SACS2', 'SR43C_ARATH']
+   1.10.10.60: 3 -> ['NKX31_HUMAN', 'PITX2_HUMAN', 'RAD_ANTMA']
+   1.10.10.10: 2 -> ['ARGR_ECOLI', 'CSN4_MOUSE']
+   1.10.150.50: 2 -> ['EPHB2_HUMAN', 'TNKS2_HUMAN']
+   2.30.30.30: 2 -> ['NUSG_MYCTU', 'RFAH_ECOLI']
+largest exact-label group: 2.30.30.40 with 6 domains | connected components (domains linked by any shared label): 49, sizes [np.int64(6), np.int64(4), np.int64(3), np.int64(3), np.int64(2), np.int64(2), np.int64(2), np.int64(1)], largest 6 domains = 10% of variants | one label covers the whole largest component: True
+pairs sharing a label: 30 (of 2,016) | identity of those pairs: median id_short 0.213, median id_aln 0.173 (all pairs: 0.206 / 0.148) | below the null's 99.9th percentile of id_aln (0.265), i.e. not detectable by identity: 25
+
+== SCOP fold
+labelled 25 of 64; unlabelled: ['AMFR_HUMAN', 'BBC1_YEAST', 'BCHB_CHLTE', 'CATR_CHLRE', 'CBX4_HUMAN', 'CUE1_YEAST', 'DNJA1_HUMAN', 'DOCK1_MOUSE', 'FECA_ECOLI', 'FKBP3_HUMAN', 'HCP_LAMBD', 'HECD1_HUMAN', 'ILF3_HUMAN', 'ISDH_STAAW', 'MBD11_ARATH', 'MYO3_YEAST', 'NKX31_HUMAN', 'NUSG_MYCTU', 'OBSCN_HUMAN', 'ODP2_GEOSE', 'OTU7A_HUMAN', 'PITX2_HUMAN', 'POLG_PESV', 'RBP1_HUMAN', 'RCD1_ARATH', 'RFAH_ECOLI', 'SBI_STAAM', 'SCIN_STAAR', 'SOX30_HUMAN', 'SPG2_STRSG', 'SQSTM_MOUSE', 'SR43C_ARATH', 'SRBS1_HUMAN', 'THO1_YEAST', 'TNKS2_HUMAN', 'UBE4B_HUMAN', 'VRPI_BPT7', 'YAIA_ECOLI', 'YNZC_BACSU']
+distinct labels 16; labels shared by >=2 domains: 7; domains in a shared group: 16
+shared groups (label: domains):
+   46688: 3 -> ['ARGR_ECOLI', 'CSN4_MOUSE', 'RAD_ANTMA']
+   50036: 3 -> ['DN7A_SACS2', 'PSAE_PICP2', 'SPTN1_CHICK']
+   47768: 2 -> ['EPHB2_HUMAN', 'NUSA_ECOLI']
+   51044: 2 -> ['PIN1_HUMAN', 'TCRG1_MOUSE']
+   46556: 2 -> ['PKN1_HUMAN', 'SDA_BACSU']
+   47412: 2 -> ['RCRO_LAMBD', 'RPC1_BP434']
+   63569: 2 -> ['RL20_AQUAE', 'UBR5_HUMAN']
+largest exact-label group: 46688 with 3 domains | connected components (domains linked by any shared label): 55, sizes [np.int64(3), np.int64(3), np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(1)], largest 3 domains = 5% of variants | one label covers the whole largest component: True
+pairs sharing a label: 11 (of 2,016) | identity of those pairs: median id_short 0.204, median id_aln 0.149 (all pairs: 0.206 / 0.148) | below the null's 99.9th percentile of id_aln (0.265), i.e. not detectable by identity: 11
+
+COMBINED Pfam clan OR CATH topology (union): components 26, largest 13 domains = 21% of variants, singletons 16
+COMBINED union: identity (id_aln >= 0.265) OR Pfam clan OR CATH topology: components 22, largest 16 domains = 24% of variants, singletons 13
+
+== regime C fold preview with these groupings (NOT frozen; seed 20261213 )
+Pfam family: variants per fold [12908, 13374, 12832, 9803, 16970] (max/mean 1.29), groups 55
+Pfam clan (clan, else family): variants per fold [11140, 16255, 9425, 8257, 20810] (max/mean 1.58), groups 41
+CATH topology (C.A.T): variants per fold [14964, 10643, 7208, 23044, 10028] (max/mean 1.75), groups 33
+CATH homologous superfamily (C.A.T.H): variants per fold [13017, 13383, 11752, 16305, 11430] (max/mean 1.24), groups 49
+SCOP fold: variants per fold [14420, 14065, 13622, 12865, 10915] (max/mean 1.09), groups 55
+Pfam clan OR CATH topology (union): variants per fold [21546, 5496, 10256, 6014, 22575] (max/mean 1.71), groups 26
+union: identity (id_aln >= 0.265) OR Pfam clan OR CATH topology: variants per fold [11013, 21024, 5702, 4347, 23801] (max/mean 1.81), groups 22

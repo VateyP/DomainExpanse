@@ -1,0 +1,19 @@
+group,tag,outer_fold_runs,model_seeds,tuning_fits,member_fits
+real M1,m1_1seed,15,1,480,150
+real M1,m1,15,3,480,450
+original canary (FAILED),m1_canary,15,1,480,150
+post-hoc diagnostic,m1_diag_domainmean,15,1,480,150
+post-hoc diagnostic,m1_diag_globalperm,15,1,480,150
+post-hoc diagnostic,m1_diag_globalperm_s20261226,15,1,480,150
+post-hoc diagnostic,m1_diag_globalperm_s20261227,15,1,480,150
+post-hoc diagnostic,m1_diag_globalperm_s20261228,15,1,480,150
+post-hoc diagnostic,m1_diag_globalperm_s20261229,15,1,480,150
+post-hoc diagnostic,m1_diag_centred_s20261230,15,1,480,150
+post-hoc diagnostic,m1_diag_centred_s20261231,15,1,480,150
+post-hoc diagnostic,m1_diag_centred_s20261232,15,1,480,150
+real M2,m2,15,3,480,450
+M2 centred canary,m2_diag_centred_s20261240,15,1,480,150
+M2 centred canary,m2_diag_centred_s20261241,15,1,480,150
+M2 centred canary,m2_diag_centred_s20261242,15,1,480,150
+"M2 centred canary, post-hoc extra seeds (6j)",m2_diag_centred_s20261243,15,1,480,150
+"M2 centred canary, post-hoc extra seeds (6j)",m2_diag_centred_s20261244,15,1,480,150

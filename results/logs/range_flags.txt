@@ -1,0 +1,4 @@
+[wt_dg_med] implied dG range -1.00..4.99 | < -1: 0 | > 5: 0 | within 0.5 of floor (-1..-0.5): 1335 | within 0.5 of ceiling (4.5..5): 550 | n 65887
+[wt_dg_max] implied dG range -1.00..5.12 | < -1: 0 | > 5: 4 | within 0.5 of floor (-1..-0.5): 1116 | within 0.5 of ceiling (4.5..5): 630 | n 65887
+domains with wt_dg_med > 4.5 (ceiling close): 0 | < 1.5 (floor close): 7
+variants with implied dG < -0.5 (low-reliability, floor) share: 0.020 | > 4.5 (ceiling) share: 0.0083

@@ -1,0 +1,49 @@
+== 1. DMS_score_bin vs DMS_score
+               count       min    median       max
+DMS_score_bin                                     
+0              24116 -5.292037 -1.586686 -0.129297
+1              41771 -2.358363 -0.094202  3.099443
+
+== 2. mean DMS_score by mutant residue (all positions)
+mt             P         G         D         N         E         K         S         T         R         H         Q         A         Y         W        V         F         I         M         L         C
+mean      -1.606    -1.084    -1.049    -0.899    -0.874    -0.793    -0.769    -0.764    -0.762    -0.749    -0.732    -0.646    -0.618    -0.593    -0.58    -0.546    -0.480    -0.442    -0.400    -0.368
+median    -1.563    -0.832    -0.706    -0.559    -0.533    -0.448    -0.453    -0.457    -0.399    -0.438    -0.361    -0.322    -0.379    -0.392    -0.35    -0.341    -0.225    -0.207    -0.159    -0.219
+count   2869.000  3213.000  3142.000  3297.000  3088.000  3111.000  3275.000  3325.000  3234.000  3441.000  3320.000  3269.000  3457.000  3523.000  3363.00  3477.000  3418.000  3543.000  3267.000  3255.000
+
+== 3. Proline: central vs terminal positions (paired within domain)
+{'pro_middle': -1.697, 'pro_terminal': -0.73} | domains: 64 | middle < terminal in 61 domains | Wilcoxon p = 6.51e-12
+central positions, Pro - Ala: mean -1.161 | Pro<Ala at 87.4% of 1245 positions
+
+== 4. Large hydrophobic wt (core proxy) -> charged vs -> other hydrophobic
+-> D/E/K/R (charged)             n= 2978 mean=-1.669 median=-1.619
+-> I/L/V/F/M (hydrophobic)       n= 3574 mean=-0.753 median=-0.557
+-> A/S/T/G/N/Q (small/polar)     n= 4680 mean=-1.582 median=-1.511
+same-position paired: charged < hydrophobic at 91.3% of 829 positions
+
+== 5. Per-domain: fraction of single mutants with score < 0 and score > 0
+overall frac <0: 0.75 | frac >0: 0.25 | mean: -0.728 | skew: -1.072
+score==max: 1 | score==min: 1
+
+== 6. Mean score by wt residue class (position x aa) - Gly/Pro-wt vs hydrophobic-wt
+wt
+W   -1.558
+F   -1.440
+L   -1.314
+I   -1.226
+Y   -1.211
+V   -1.074
+G   -0.918
+M   -0.902
+P   -0.719
+A   -0.695
+R   -0.592
+T   -0.590
+C   -0.585
+D   -0.533
+H   -0.370
+E   -0.366
+Q   -0.364
+K   -0.363
+S   -0.348
+N   -0.274
+

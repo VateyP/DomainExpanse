@@ -1,0 +1,9 @@
+list rows 983 | unique aa_seq 981 | DMS_group values {'G0': 414, 'G6': 150, 'G5': 134, 'G4': 96, 'G1': 68, 'G3': 51, 'G2': 32, 'G11': 17, 'G10': 10, 'G7': 7, 'G8': 2, 'G9': 2}
+exact-sequence matches: 64 of 64 | unmatched: []
+     wt_dg_med  wt_dg_max  min_score  max_score  floor_implied_min  ceil_implied_max
+min       0.71       0.78      -5.29       0.57              -5.41              0.59
+50%       2.54       2.62      -3.37       1.20              -3.54              2.46
+max       4.41       4.41      -1.69       3.10              -1.71              4.29
+domains with min_score < implied floor-0.25 (below -1 dG): 0
+domains with max_score > implied ceiling: 0
+Spearman(wt_dg_med, min_score) = -0.937 | expected strongly negative if min_score ~ -1 - wt_dg

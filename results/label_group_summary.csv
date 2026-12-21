@@ -1,0 +1,6 @@
+scheme,labelled,unlabelled,distinct_labels,shared_labels,domains_in_shared,largest_exact_label,n_components,largest_component,largest_comp_var_frac,single_label_covers_largest,pairs_sharing,pairs_missed_by_identity,med_id_aln_sharing,med_id_short_sharing
+Pfam family,60,4,52,5,14,"('PF00018', 5)",55,5,0.08356731980512089,True,16,10,0.2377076411960133,0.2684684684684685
+"Pfam clan (clan, else family)",60,4,38,6,29,"('CL0010', 10)",41,10,0.16365899191039204,True,81,74,0.1506849315068493,0.21212121212121213
+CATH topology (C.A.T),57,7,26,11,42,"('2.30.30', 9)",33,9,0.15115273119128203,True,88,83,0.14966679007774897,0.20993589743589744
+CATH homologous superfamily (C.A.T.H),57,7,42,7,22,"('2.30.30.40', 6)",49,6,0.10247848589251293,True,30,25,0.17337627482555018,0.21261798310978638
+SCOP fold,25,39,16,7,16,"('46688', 3)",55,3,0.05181598797941931,True,11,11,0.14864864864864866,0.2037037037037037

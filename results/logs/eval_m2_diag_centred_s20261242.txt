@@ -1,0 +1,59 @@
+metric self-check: B0 regime A rho_mean +0.459734434461 equals the logged value (|diff| 0.0e+00)
+m2_diag_centred_s20261242: predictions 163,638 rows, seeds 1; the 13-domain bundle is in C-primary fold 4
+
+== m2_diag_centred_s20261242: per-domain Spearman rho and top-10% recall (mean (sd across domains)), domains with undefined rho
+A          all        domains 56 undefined 0: rho +0.001 (0.056) median -0.001 | recall 0.102 (0.038)
+A          unflagged  domains 56 undefined 0: rho +0.000 (0.053) median -0.004 | recall 0.104 (0.037)
+B          all        domains 56 undefined 0: rho +0.006 (0.107) median +0.004 | recall 0.087 (0.050)
+B          unflagged  domains 56 undefined 0: rho +0.010 (0.106) median +0.005 | recall 0.087 (0.047)
+C_primary  all        domains 56 undefined 0: rho -0.023 (0.124) median -0.037 | recall 0.098 (0.056)
+C_primary  unflagged  domains 56 undefined 0: rho -0.030 (0.123) median -0.043 | recall 0.097 (0.055)
+
+spread of the headline over model seeds (mean per-domain rho, all variants):
+   regime  seeds  rho_mean_over_seeds  rho_mean_sd_over_seeds  recall_mean_over_seeds
+        A      1               0.0005                     NaN                  0.1021
+        B      1               0.0063                     NaN                  0.0874
+C_primary      1              -0.0230                     NaN                  0.0983
+
+fold-level (fold 4 of C primary holds the 13-domain bundle; in A and B every fold holds variants of all 13 of its domains):
+   regime  outer_fold  domains  variants  rho_mean  rho_sd  rho_undefined  recall_mean  bundle13_domains_in_fold  holds_13_domain_bundle
+        A           0       56     10910    0.1291  0.1445              0       0.1284                        13                   False
+        A           1       56     10909   -0.0642  0.1162              0       0.0876                        13                   False
+        A           2       56     10909    0.0369  0.1422              0       0.1243                        13                   False
+        A           3       56     10909    0.0312  0.1185              0       0.1053                        13                   False
+        A           4       56     10909   -0.1291  0.1258              0       0.0815                        13                   False
+        B           0       56     10909   -0.0292  0.2205              0       0.0914                        13                   False
+        B           1       56     11019    0.0162  0.1908              0       0.0769                        13                   False
+        B           2       56     10850   -0.0017  0.1909              0       0.1128                        13                   False
+        B           3       56     10829   -0.0399  0.2130              0       0.0826                        13                   False
+        B           4       56     10939    0.0598  0.2040              0       0.1142                        13                   False
+C_primary           0       10     10252    0.0392  0.1189              0       0.1139                         0                   False
+C_primary           1       10     10420   -0.0746  0.1040              0       0.0947                         0                   False
+C_primary           2       10     10197   -0.1332  0.1208              0       0.0854                         0                   False
+C_primary           3       13     10676    0.0921  0.0523              0       0.1353                         0                   False
+C_primary           4       13     13001   -0.0613  0.0786              0       0.0619                        13                    True
+
+leakage gap (A minus C primary, mean per-domain rho; paired bootstrap over domains):
+method    subset  domains    gap      lo     hi
+    M2       all       56 0.0235 -0.0066 0.0546
+    M2 unflagged       56 0.0302  0.0009 0.0593
+
+== beside the baselines, subset = all: rho mean (sd across domains) | top-10% recall mean
+regime                                                   A                       B               C_primary
+method                                                                                                    
+B0 pair mean                        +0.460 (0.109) | 0.186  +0.459 (0.111) | 0.190  +0.454 (0.110) | 0.191
+B1 BLOSUM62                         +0.154 (0.074) | 0.106  +0.154 (0.074) | 0.106  +0.154 (0.074) | 0.106
+B2 burial x dHyd                    +0.296 (0.130) | 0.164  +0.296 (0.130) | 0.164  +0.296 (0.130) | 0.164
+M2                                  +0.001 (0.056) | 0.102  +0.006 (0.107) | 0.087  -0.023 (0.124) | 0.098
+POS_MEAN (A only; leak diagnostic)  +0.731 (0.048) | 0.402                       -                       -
+RANDOM                              -0.010 (0.038) | 0.095  -0.010 (0.038) | 0.095  -0.010 (0.038) | 0.095
+
+== beside the baselines, subset = unflagged: rho mean (sd across domains) | top-10% recall mean
+regime                                                   A                       B               C_primary
+method                                                                                                    
+B0 pair mean                        +0.442 (0.120) | 0.182  +0.441 (0.122) | 0.186  +0.436 (0.121) | 0.188
+B1 BLOSUM62                         +0.147 (0.083) | 0.108  +0.147 (0.083) | 0.108  +0.147 (0.083) | 0.108
+B2 burial x dHyd                    +0.278 (0.132) | 0.158  +0.278 (0.132) | 0.158  +0.278 (0.132) | 0.158
+M2                                  +0.000 (0.053) | 0.104  +0.010 (0.106) | 0.087  -0.030 (0.123) | 0.097
+POS_MEAN (A only; leak diagnostic)  +0.723 (0.052) | 0.399                       -                       -
+RANDOM                              -0.009 (0.037) | 0.093  -0.009 (0.037) | 0.093  -0.009 (0.037) | 0.093

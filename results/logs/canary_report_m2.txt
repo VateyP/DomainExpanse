@@ -1,0 +1,22 @@
+M2 centred canary, per seed: mean per-domain rho (all variants) | domains with rho > 0 of 56
+  seed 20261240: A -0.041 (15/56) | B -0.058 (15/56) | C_primary +0.024 (33/56)
+  seed 20261241: A -0.053 (6/56) | B -0.069 (12/56) | C_primary +0.034 (35/56)
+  seed 20261242: A +0.001 (27/56) | B +0.006 (31/56) | C_primary -0.023 (23/56)
+
+mean over the 3 seeds, sd across seeds, standard error of the mean; limit 0.03 on the absolute mean:
+  A          mean -0.0314  sd 0.0283  se 0.0163  range [-0.053, +0.001]  limit: NOT MET
+  B          mean -0.0400  sd 0.0405  se 0.0234  range [-0.069, +0.006]  limit: NOT MET
+  C_primary  mean +0.0116  sd 0.0304  se 0.0175  range [-0.023, +0.034]  limit: MET
+
+PLAIN STATEMENT: this check cannot detect a leak smaller than about the across-seed standard error of the mean (above). The mean-across-seeds limit was introduced after the original M1 canary failed; the original M1 canary stays FAILED.
+
+beside:
+  real M2 (3 seeds)                    A          +0.788
+  real M2 (3 seeds)                    B          +0.692
+  real M2 (3 seeds)                    C_primary  +0.678
+  real M1 (3 seeds)                    A          +0.704
+  real M1 (3 seeds)                    B          +0.608
+  real M1 (3 seeds)                    C_primary  +0.604
+  M1 centred canary (3 seeds, mean)    A          -0.006
+  M1 centred canary (3 seeds, mean)    B          -0.017
+  M1 centred canary (3 seeds, mean)    C_primary  -0.004

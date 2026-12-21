@@ -1,0 +1,12 @@
+wrote viewer/data/ranking.json (85,446 bytes)
+saved recall read for 64 domains, both models, all and unflagged; saved n equals the shown variants for every domain; recall * k is whole everywhere
+dev_oof: 56 domains, 54546 shown variants (52857 unflagged); global list rows per list: 50
+  M1 all       saved mean top-10% recall 0.163 (sd 0.065) over 56 domains; list rows 50, top: EPHB2_HUMAN S1C predicted 0.174
+  M1 unflagged saved mean top-10% recall 0.169 (sd 0.072) over 56 domains; list rows 50, top: NUSA_ECOLI E1C predicted 0.171
+  M2 all       saved mean top-10% recall 0.229 (sd 0.090) over 56 domains; list rows 50, top: NKX31_HUMAN V9L predicted 0.217
+  M2 unflagged saved mean top-10% recall 0.232 (sd 0.088) over 56 domains; list rows 50, top: NKX31_HUMAN V9L predicted 0.217
+sealed_final: 8 domains, 7306 shown variants (7199 unflagged); global list rows per list: 50
+  M1 all       saved mean top-10% recall 0.189 (sd 0.094) over 8 domains; list rows 50, top: RBP1_HUMAN E1C predicted 0.132
+  M1 unflagged saved mean top-10% recall 0.190 (sd 0.090) over 8 domains; list rows 50, top: RBP1_HUMAN E1C predicted 0.132
+  M2 all       saved mean top-10% recall 0.279 (sd 0.092) over 8 domains; list rows 50, top: RBP1_HUMAN E1C predicted 0.180
+  M2 unflagged saved mean top-10% recall 0.281 (sd 0.088) over 8 domains; list rows 50, top: RBP1_HUMAN E1C predicted 0.180

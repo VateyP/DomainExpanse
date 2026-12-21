@@ -1,0 +1,24 @@
+drew 10000 sets of n pairs for n in [43, 46, 56] from 100800 saved shuffled pairs; seed [20261250, n]; wrote results/nearest_identity_null_dist.csv.gz, results/nearest_identity_null_summary.csv, results/nearest_identity_null_domains.csv
+saved distribution: n values [43, 46, 56], 10000 draws each, draw index 0..9999: True
+(1) re-draw from null_identity.csv.gz with seed 20261250: 30000 of 30000 saved maxima identical (0 different)
+(2) summary (6 rows) and per-domain table (64 rows) recomputed from the saved distribution by csv module and sorted lists: 596 of 596 values equal (0 different)
+(3) every saved maximum is a value that occurs in null_identity.csv.gz: 30000 of 30000
+(4) exact cross-check (P(max <= x) = F(x)^n): largest deviation 2.26 standard errors over 3 means and 64 domain fractions; more than 4: 0
+
+null maximum, id_short (identity as fraction):
+ n_training definition  draws  n_domains   mean     sd    min   q025    q05    q25  median    q75    q95   q975    q99   max
+         43   id_short  10000         26 0.3236 0.0301 0.2364 0.2727 0.2800 0.3000  0.3191 0.3415 0.3784 0.3902 0.4091 0.439
+         46   id_short  10000         30 0.3247 0.0295 0.2500 0.2750 0.2821 0.3019  0.3214 0.3415 0.3784 0.3902 0.4054 0.439
+         56   id_short  10000          8 0.3294 0.0290 0.2500 0.2821 0.2909 0.3077  0.3250 0.3500 0.3846 0.3902 0.4103 0.439
+
+null maximum, id_aln:
+ n_training definition  draws  n_domains   mean     sd    min   q025    q05    q25  median    q75    q95   q975    q99    max
+         43     id_aln  10000         26 0.2293 0.0191 0.1765 0.1974 0.2024 0.2154  0.2273 0.2405 0.2632 0.2727 0.2800 0.3125
+         46     id_aln  10000         30 0.2305 0.0191 0.1765 0.2000 0.2029 0.2169  0.2286 0.2424 0.2642 0.2727 0.2813 0.3125
+         56     id_aln  10000          8 0.2337 0.0187 0.1831 0.2027 0.2063 0.2206  0.2319 0.2456 0.2667 0.2769 0.2830 0.3125
+
+observed nearest identity against the null maximum with the same n (descriptive counts, no test):
+  dev_oof id_short: 56 domains; observed nearest above the null median in 21; null fraction at or above the observed: min 0.0314, median 0.5986, max 0.9994; domains with fraction below 0.05: 4; below 0.01: 0; above 0.50: 35
+  dev_oof id_aln: 56 domains; observed nearest above the null median in 29; null fraction at or above the observed: min 0.0227, median 0.4728, max 0.9985; domains with fraction below 0.05: 2; below 0.01: 0; above 0.50: 27
+  sealed_final id_short: 8 domains; observed nearest above the null median in 4; null fraction at or above the observed: min 0.0727, median 0.5887, max 0.9714; domains with fraction below 0.05: 0; below 0.01: 0; above 0.50: 4
+  sealed_final id_aln: 8 domains; observed nearest above the null median in 4; null fraction at or above the observed: min 0.0058, median 0.4201, max 0.9667; domains with fraction below 0.05: 2; below 0.01: 1; above 0.50: 4

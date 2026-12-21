@@ -1,0 +1,86 @@
+
+== stricter (pre-stated) | identity=id_short >= 0.25 | linked pairs 436 of 2016
+clusters (single linkage): 1 | singletons: 0 | largest: 64 domains (100% of domains, 100% of variants)
+size distribution: [np.int64(64)] 
+average-linkage at same cut: 25 clusters, largest 4 | largest single-linkage cluster: min internal identity 0.073, 78% of its internal pairs are below the threshold
+chaining: YES (more than half of the largest cluster's internal pairs are below the threshold)
+
+== PRIMARY (pre-stated) | identity=id_short >= 0.30 | linked pairs 83 of 2016
+clusters (single linkage): 11 | singletons: 9 | largest: 51 domains (80% of domains, 79% of variants)
+size distribution: [np.int64(51), np.int64(4), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] 
+average-linkage at same cut: 42 clusters, largest 4 | largest single-linkage cluster: min internal identity 0.073, 94% of its internal pairs are below the threshold
+chaining: YES (more than half of the largest cluster's internal pairs are below the threshold)
+largest cluster members: ['ARGR_ECOLI', 'BBC1_YEAST', 'BCHB_CHLTE', 'CATR_CHLRE', 'CBPA2_HUMAN', 'CBX4_HUMAN', 'CSN4_MOUSE', 'CUE1_YEAST', 'DN7A_SACS2', 'DNJA1_HUMAN', 'DOCK1_MOUSE', 'FECA_ECOLI', 'FKBP3_HUMAN', 'HCP_LAMBD', 'HECD1_HUMAN', 'MAFG_MOUSE', 'MBD11_ARATH', 'MYO3_YEAST', 'NUSA_ECOLI', 'OBSCN_HUMAN', 'ODP2_GEOSE', 'OTU7A_HUMAN', 'PIN1_HUMAN', 'PKN1_HUMAN', 'POLG_PESV', 'PR40A_HUMAN', 'PSAE_PICP2', 'RAD_ANTMA', 'RBP1_HUMAN', 'RCD1_ARATH', 'RCRO_LAMBD', 'RD23A_HUMAN', 'RFAH_ECOLI', 'RL20_AQUAE', 'RPC1_BP434', 'RS15_GEOSE', 'SAV1_MOUSE', 'SCIN_STAAR', 'SDA_BACSU', 'SOX30_HUMAN', 'SPA_STAAU', 'SQSTM_MOUSE', 'SR43C_ARATH', 'TCRG1_MOUSE', 'THO1_YEAST', 'TNKS2_HUMAN', 'UBE4B_HUMAN', 'VG08_BPP22', 'VILI_CHICK', 'YAIA_ECOLI', 'YNZC_BACSU']
+
+== looser (pre-stated) | identity=id_short >= 0.40 | linked pairs 2 of 2016
+clusters (single linkage): 62 | singletons: 60 | largest: 2 domains (3% of domains, 3% of variants)
+size distribution: [np.int64(2), np.int64(2), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] ...
+average-linkage at same cut: 62 clusters, largest 2 | largest single-linkage cluster: min internal identity 0.458, 0% of its internal pairs are below the threshold
+chaining: no clear chaining
+
+== post hoc: id_aln | identity=id_aln >= 0.20 | linked pairs 186 of 2016
+clusters (single linkage): 2 | singletons: 1 | largest: 63 domains (98% of domains, 98% of variants)
+size distribution: [np.int64(63), np.int64(1)] 
+average-linkage at same cut: 32 clusters, largest 4 | largest single-linkage cluster: min internal identity 0.047, 90% of its internal pairs are below the threshold
+chaining: YES (more than half of the largest cluster's internal pairs are below the threshold)
+
+== post hoc: id_aln | identity=id_aln >= 0.25 | linked pairs 16 of 2016
+clusters (single linkage): 48 | singletons: 39 | largest: 6 domains (9% of domains, 10% of variants)
+size distribution: [np.int64(6), np.int64(3), np.int64(3), np.int64(3), np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(1), np.int64(1), np.int64(1)] ...
+average-linkage at same cut: 52 clusters, largest 3 | largest single-linkage cluster: min internal identity 0.113, 67% of its internal pairs are below the threshold
+chaining: YES (more than half of the largest cluster's internal pairs are below the threshold)
+
+== post hoc: id_aln | identity=id_aln >= 0.30 | linked pairs 4 of 2016
+clusters (single linkage): 60 | singletons: 56 | largest: 2 domains (3% of domains, 3% of variants)
+size distribution: [np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] ...
+average-linkage at same cut: 60 clusters, largest 2 | largest single-linkage cluster: min internal identity 0.415, 0% of its internal pairs are below the threshold
+chaining: no clear chaining
+
+== top 10 real pairs by identity over shorter / over alignment length
+          a           b  len_a  len_b  id_short  id_aln
+ CBX4_HUMAN SR43C_ARATH     50     48     0.458   0.415
+ PIN1_HUMAN  SAV1_MOUSE     39     43     0.436   0.386
+RD23A_HUMAN  RS15_GEOSE     44     63     0.386   0.239
+ FECA_ECOLI OTU7A_HUMAN     72     42     0.381   0.200
+SR43C_ARATH TCRG1_MOUSE     48     37     0.378   0.269
+DOCK1_MOUSE  VG08_BPP22     66     40     0.375   0.221
+ NUSA_ECOLI SQSTM_MOUSE     69     40     0.375   0.217
+OTU7A_HUMAN SQSTM_MOUSE     42     40     0.375   0.341
+ MAFG_MOUSE  RBP1_HUMAN     41     52     0.366   0.288
+NKX31_HUMAN PITX2_HUMAN     61     52     0.365   0.311
+          a           b  len_a  len_b  id_short  id_aln
+ CBX4_HUMAN SR43C_ARATH     50     48     0.458   0.415
+ PIN1_HUMAN  SAV1_MOUSE     39     43     0.436   0.386
+OTU7A_HUMAN SQSTM_MOUSE     42     40     0.375   0.341
+NKX31_HUMAN PITX2_HUMAN     61     52     0.365   0.311
+ MAFG_MOUSE  RBP1_HUMAN     41     52     0.366   0.288
+DOCK1_MOUSE  MYO3_YEAST     66     61     0.328   0.282
+  HCP_LAMBD   RAD_ANTMA     55     54     0.315   0.274
+ BBC1_YEAST SRBS1_HUMAN     64     67     0.297   0.271
+ BBC1_YEAST DOCK1_MOUSE     64     66     0.312   0.270
+SR43C_ARATH TCRG1_MOUSE     48     37     0.378   0.269
+id_aln: real pairs above null max (0.312): 3 | above null 99.9th (0.265): 11
+
+== fold preview (NOT frozen; seed 20261213 ; GroupKFold(shuffle=True) run once on the full variant array)
+
+post hoc option [id_aln >= null 99.9th pct (0.265)]: clusters 53, largest 4 domains (7% of variants), singletons 46, linked pairs 11, chaining check: 50% of the largest cluster's internal pairs below the cut
+
+post hoc option [id_aln >= 0.30]: clusters 60, largest 2 domains (3% of variants), singletons 56, linked pairs 4, chaining check: 0% of the largest cluster's internal pairs below the cut
+
+average-linkage id_short>=0.30: clusters 42 | sizes [np.int64(4), np.int64(3), np.int64(3), np.int64(3), np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(2)]
+
+A random variants: variants per fold [13178, 13178, 13177, 13177, 13177] (min 13177, max 13178, max/mean 1.00) | domains per fold [64, 64, 64, 64, 64]
+
+B (domain,position): variants per fold [13229, 13260, 13167, 13147, 13084] (min 13084, max 13260, max/mean 1.01) | domains per fold [64, 64, 64, 64, 64] | groups per fold [733, 733, 733, 732, 732]
+
+C single-linkage stricter (pre-stated): IMPOSSIBLE, only 1 group(s) for 5 folds
+
+C single-linkage PRIMARY (pre-stated): variants per fold [54072, 2540, 5093, 2123, 2059] (min 2059, max 54072, max/mean 4.10) | domains per fold [53, 2, 5, 2, 2] | groups per fold [3, 2, 2, 2, 2]
+
+C single-linkage looser (pre-stated): variants per fold [14384, 15207, 12492, 12176, 11628] (min 11628, max 15207, max/mean 1.15) | domains per fold [14, 13, 12, 13, 12] | groups per fold [13, 13, 12, 12, 12]
+
+C post hoc: average-linkage id_short>=0.30: variants per fold [16073, 14142, 10077, 16163, 9432] (min 9432, max 16163, max/mean 1.23) | domains per fold [16, 14, 10, 16, 8] | groups per fold [9, 9, 8, 8, 8]
+
+C post hoc: single-linkage id_aln >= null 99.9th pct (0.265): variants per fold [14208, 12891, 12289, 15100, 11399] (min 11399, max 15100, max/mean 1.15) | domains per fold [14, 12, 11, 15, 12] | groups per fold [11, 11, 11, 10, 10]
+
+C post hoc: single-linkage id_aln >= 0.30: variants per fold [14602, 14009, 11607, 12735, 12934] (min 11607, max 14602, max/mean 1.11) | domains per fold [14, 12, 12, 13, 13] | groups per fold [12, 12, 12, 12, 12]

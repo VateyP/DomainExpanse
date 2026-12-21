@@ -1,0 +1,7 @@
+Day 8 export_json (export); loaded 20 saved files; Biopython 1.88
+selection rule: AMFR_HUMAN = the owner's named dev domain (fold 3); BBC1_YEAST = first domain of fold 4 in alphabetical order (dev-0, the 13-domain bundle); SAV1_MOUSE = the sealed domain named by the owner
+AMFR_HUMAN: role dev_oof, label 'held-out in fold 3', bundle dev-3, 755 variants shown + 65 withheld = 820, 47 positions (2 without shown variants), 16 flagged sites, numbering mismatches 0, distinct offsets 1, PDB 4G3O sha256 53fc4e82cec89850..., file viewer/data/AMFR_HUMAN.json (294,991 bytes)
+BBC1_YEAST: role dev_oof, label 'held-out in fold 4', bundle dev-0, 1011 variants shown + 73 withheld = 1084, 64 positions (2 without shown variants), 29 flagged sites, numbering mismatches 0, distinct offsets 1, PDB 1TG0 sha256 ed41f72f1fd197f6..., file viewer/data/BBC1_YEAST.json (391,671 bytes)
+SAV1_MOUSE: role sealed_final, label 'sealed, final model', bundle sealed-15, 679 variants shown + 0 withheld = 679, 43 positions (1 without shown variants), 12 flagged sites, numbering mismatches 0, distinct offsets 1, PDB 2YSB sha256 35d515be99580fe5..., file viewer/data/SAV1_MOUSE.json (246,651 bytes)
+checks passed (count by group): A1 15, A2 9, A3 48, A4 320
+wrote viewer/data/index.json, viewer/data/AMFR_HUMAN.json, viewer/data/BBC1_YEAST.json, viewer/data/SAV1_MOUSE.json

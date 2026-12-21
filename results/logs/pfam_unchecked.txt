@@ -1,0 +1,7 @@
+domains with lo is None (Pfam accepted without an overlap check): 1 of 64
+    domain pfam_label_dropped  has_cath_label  bundle  bundle_size  bundle_changes_if_dropped
+DN7A_SACS2             CL0010            True       0           13                      False
+
+13-domain bundle (id 0) unchanged when each is dropped alone: True
+13-domain bundle unchanged when all are dropped together: True
+bundles identical to the frozen partition when all are dropped together: True (bundles 26 -> 26)

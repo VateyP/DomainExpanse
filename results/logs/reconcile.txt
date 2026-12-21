@@ -1,0 +1,12 @@
+merge: {'both': 64, 'left_only': 0, 'right_only': 0}
+count/length mismatches: 0
+Empty DataFrame
+Columns: [DMS_filename, n_single, DMS_number_single_mutants, seq_len_x, seq_len_y]
+Index: []
+directionality: {1: 64}
+phenotype: {'ddG_ML_float': 64}
+raw_mut_offset: {nan: 64}
+binarization: {'median': 44, 'manual': 20} {'min': -2.360476078, 'max': -0.1292928041}
+pdb_range not 1-seq_len: 0
+pdb code in filename == file stem: True
+target_seq mismatches: 0

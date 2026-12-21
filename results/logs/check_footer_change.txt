@@ -1,0 +1,9 @@
+OK    1. data: 132 files compared with the copy made before the change; 64 domain files differ only in metadata.attribution and metadata.export_date; the four other data files equal apart from an export_date; structures byte for byte equal
+OK    2. footer in Chrome for CSN4_MOUSE: exact required text, two links (Zenodo record, licence), opening in a new tab without referrer
+OK    2. footer in Chrome for RCRO_LAMBD: exact required text, two links (Zenodo record, licence), opening in a new tab without referrer
+OK    2. footer in Chrome for YNZC_BACSU: exact required text, two links (Zenodo record, licence), opening in a new tab without referrer
+OK    self-test: one structure byte changed: reported
+OK    self-test: one letter of the credit changed: reported
+OK    self-test: one link removed from the footer: reported
+OK    self-test: one link address changed: reported
+RESULT ONLY THE CREDIT TEXT CHANGED; THE FOOTER SHOWS IT WITH TWO LINKS

@@ -1,0 +1,13 @@
+key,value
+n_matched,62632.0
+n_mismatching,4343.0
+share_mismatching,0.06934155064503768
+median_abs_diff_mismatching,0.0705309115467494
+max_abs_diff_mismatching,3.24788062772348
+n_domains,64.0
+n_domains_with_none,14.0
+flagged_total,1885.0
+flagged_matched,1835.0
+flagged_in_mismatching,158.0
+flagged_now_not_by_fig5,18.0
+flagged_by_fig5_not_now,143.0

@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DomainExpanse viewer</title>
+<script src="lib/3Dmol-min.js"></script>
+<!-- One self-contained page: plain HTML, CSS and JS, no build tools, no libraries, no network except reading the JSON files in data/ next to this page.
+     This file holds layout and logic only. Every sentence about the project, the data, the limits and the terms is read from data/glossary.json (written by src/export_glossary.py, each definition with its source file and quote)
+     or from the domain files (written by src/export_json.py). Only error messages for a failed load are written here. The 3D drawing uses 3Dmol.js vendored in lib/ (no network). Every panel of the plan is now present (the UMAP map is not built). -->
+<style>
+  /* THEME:START  Every colour of this page is defined in this block and nowhere else (CSS below uses var(--name); the script reads the same names). src/check_export.py fails if a colour appears outside it. */
+  :root {
+    --ink:#1b1f24; --muted:#555d66; --line:#c9ced4; --bg:#d8cce3; --panel:#ffffff; --accent:#7d58ce; --key-bg:#fbfcfd;
+    --banner-bg:#ffffff; --banner-edge:#e5e1ea; --attn:#262428; --val-rule:rgba(0, 0, 0, 0.48);
+    --oof-edge:#34506e; --oof-fill:#e9f0f7; --sealed-edge:#785194; --sealed-fill:#dcd2df;
+    --hover-bg:#eef3f8; --pressed-bg:#e4eefa; --cell-edge:#555555; --empty-ink:#bbbbbb;
+    --hatch-a:#ffffff; --hatch-b:#a8a8a8; --hatch-edge:#666666; --bar-edge:#888888; --term-edge:#777777;
+    --track-from:#e4e8ec; --track-to:#c9d1d9; --track-edge:#98a2ad; --disabled-stripe:#e4e4e4; --disabled-ink:#bbbbbb;
+    --fail-edge:#7c33aa; --fail-bg:#faeefd; --tip-bg:#1b1f24; --tip-ink:#ffffff;
+    /* data scales: viridis (colour-blind-safe, light = higher) for measured and predicted; Okabe-Ito blue, light grey, orange (colour-blind-safe) for error */
+    --scale-value:#5a0e6e,#4b2781,#3e4989,#31688e,#26828e,#1f9e89,#35b779,#6ece58,#b5de2b,#fde725;
+    --scale-diverging:#0072B2,#f5f5f5,#8e00d5;
+    /* 3D panel */
+    --v3d-bg:#ffffff; --v3d-grey:#d0d0d0; --v3d-nohit:#9a9a9a; --v3d-neighbour:#555555; --v3d-click:#ffffff; --v3d-sel-carbon:#ff9900;
+    /* validation panel: regimes A, B, C (Okabe-Ito blue, vermilion, bluish green; checked with the dataviz palette validator) */
+    --reg-a:#0072B2; --reg-b:#7200d5; --reg-c:#009E73;
+    --label-ink:#000000; --label-bg:#ffffff; --label-edge:#3f007a;
+  }
+  /* THEME:END */
+  /* LAYOUT:START  Every size, spacing, font size and panel width of this page is defined in this block and nowhere else: the rules below read these variables, and the drawing sizes of the SVG charts and the 3D view are in the LAYOUT object at the top of the script.
+     The colours are in the THEME block above. Each line says what the value moves. Two literal numbers stay outside it because a media query cannot read a variable: the two window-width breakpoints 900px and 800px in the last two rules.
+     Changing a value here moves only what its comment names; src/check_layout_block.py checks that no size is written anywhere else. */
+  :root {
+    /* page frame: text, header, banner, outer margins */
+    --fs-body:16px;              /* base text size of the whole page */
+    --lh-body:1.45;              /* base line height of the whole page */
+    --gutter:20px;               /* left and right margin of the header, banner, layout, fallback box and footer */
+    --header-pad-top:8px;        /* space above the title line */
+    --header-pad-bottom:2px;     /* space under the title line */
+    --header-gap-x:16px;         /* horizontal gap between title, subtitle and status */
+    --fs-h1:25px;                /* size of the title */
+    --fs-sub:15px;             /* size of the subtitle */
+    --fs-status:12.5px;          /* size of the status line */
+    --banner-gap-below:6px;      /* space under the sticky limitations banner */
+    --banner-pad-y:3px;          /* vertical padding inside the banner */
+    --banner-pad-x:12px;         /* horizontal padding inside the banner */
+    --banner-border:2px;         /* border width of the banner */
+    --fs-banner:13px;            /* text size of the banner */
+    --lh-banner:1.35;            /* line height of the banner */
+    --layout-pad-bottom:18px;    /* space under the two-column layout */
+    --layout-gap:12px;           /* gap between the domain column and the main column */
+    --layout-max-w:1800px;       /* widest the two-column layout grows */
+    --main-gap:8px;              /* vertical gap between the main panels */
+    --footer-pad-bottom:24px;    /* space under the footer text */
+    --fs-footer:12.5px;          /* text size of the footer */
+    --footer-max-w:1500px;       /* widest the footer text grows */
+    /* generic panels: boxes, headings, shared radii and rules */
+    --hair:1px;                  /* width of every thin border and rule (panels, tables, cells, tags, buttons) */
+    --radius-card:8px;           /* corner radius of panels, the domain column and the fallback box */
+    --radius-box:6px;            /* corner radius of the banner, search box, legend box, 3D box and info tooltip */
+    --radius-ctl:5px;            /* corner radius of buttons and strip columns */
+    --radius-cell:3px;           /* corner radius of a strip cell */
+    --radius-tag:8px;            /* corner radius of the small fold tag */
+    --radius-badge:10px;         /* corner radius of the held-out and sealed badges */
+    --radius-track:4px;          /* corner radius of the position-in-range track */
+    --radius-bar:2px;            /* corner radius of the colour-scale bar */
+    --radius-tick:1px;           /* corner radius of the marker on the track */
+    --radius-code:3px;           /* corner radius of code text in the fallback box */
+    --box-pad-y:8px;             /* vertical padding inside every panel and collapsible box */
+    --box-pad-x:12px;            /* horizontal padding inside every panel and collapsible box */
+    --fs-h2:18px;                /* size of section headings */
+    --h2-mb:6px;                 /* space under a section heading */
+    --fs-h3:15px;                /* size of sub-headings */
+    --h3-mb:4px;                 /* space under a sub-heading */
+    --fs-summary:18px;           /* size of the title of a collapsible box */
+    --summary-mb:8px;            /* space under the title of an open collapsible box */
+    --more-gap:8px;              /* vertical gap between the collapsible boxes at the bottom */
+    --fs-note:12.5px;            /* size of note text */
+    --offscreen:-9999px;         /* how far the screen-reader-only text is moved off screen */
+    --list-indent:22px;          /* left indent of numbered lists (how to read, limitations) */
+    --stripe-on:3px;             /* width of the coloured part of the hatch and disabled-button stripes */
+    --stripe-period:4px;         /* full width of one hatch or disabled-button stripe */
+    --dl-gap-y:6px;              /* vertical gap between rows of a definition list */
+    --dl-gap-x:14px;             /* horizontal gap between term and value of a definition list */
+    --dl-my:6px;                 /* space above and below a definition list */
+    --panel-note-mt:2px;         /* space above a note inside the ranking and validation panels */
+    --panel-note-mb:4px;         /* space under a note inside the ranking and validation panels */
+    --code-pad-y:1px;            /* vertical padding of code text in the fallback box */
+    --code-pad-x:4px;            /* horizontal padding of code text in the fallback box */
+    --fallback-border:2px;       /* border width of the fallback box */
+    --fallback-pad-y:12px;       /* vertical padding of the fallback box */
+    --fallback-pad-x:14px;       /* horizontal padding of the fallback box */
+    --fallback-mb:12px;          /* space under the fallback box */
+    /* domain column (picker) */
+    --side-w:200px;              /* width of the domain column */
+    --side-top:42px;             /* distance of the sticky domain column from the top of the window */
+    --side-vh-offset:52px;       /* the domain column is as tall as the window minus this */
+    --side-max-h-narrow:320px;   /* tallest the domain column grows on a narrow window */
+    --side-pad:8px;              /* padding inside the domain column */
+    --side-h2-mb:3px;            /* space under the Domain heading */
+    --fs-side-label:13px;        /* size of the search label */
+    --fs-search:14px;            /* size of the search box text */
+    --search-pad-y:4px;          /* vertical padding of the search box */
+    --search-pad-x:8px;          /* horizontal padding of the search box */
+    --search-mt:2px;             /* space above the search box */
+    --search-border:2px;         /* border width of the search box */
+    --fs-count:12px;             /* size of the n-of-64 counter */
+    --count-mt:3px;              /* space above the counter */
+    --count-mb:2px;              /* space under the counter */
+    --fs-list-note:11.5px;       /* size of the note about the length number */
+    --list-note-mb:2px;          /* space under that note */
+    --fs-list-group:12.5px;      /* size of the two group titles in the list */
+    --list-group-mt:8px;         /* space above a group title */
+    --list-group-mb:3px;         /* space under a group title */
+    --dom-gap:6px;               /* gap between id, length and tag in a domain button */
+    --fs-dom:13px;               /* text size of a domain button */
+    --dom-pad-y:3px;             /* vertical padding of a domain button */
+    --dom-pad-x:6px;             /* horizontal padding of a domain button */
+    --fs-dom-len:12px;           /* size of the length number in a domain button */
+    --fs-tag:11px;               /* text size of the fold tag */
+    --tag-pad-x:6px;             /* horizontal padding of the fold tag */
+    --fs-badge:12px;             /* text size of the held-out and sealed badges */
+    --badge-pad-x:8px;           /* horizontal padding of the badges */
+    --badge-border:2px;          /* border width of the badges */
+    /* domain line, controls, info marks */
+    --domline-gap-y:2px;         /* vertical gap in the domain line */
+    --domline-gap-x:10px;        /* horizontal gap in the domain line */
+    --fs-domline:18px;           /* text size of the domain line */
+    --domline-mb:4px;            /* space under the domain line */
+    --fs-info:13px;              /* text size of the model details text */
+    --lh-info:1.4;               /* line height of the model details text */
+    --controls-gap-y:4px;        /* vertical gap between control groups */
+    --controls-gap-x:28px;       /* horizontal gap between control groups */
+    --controls-mb:6px;           /* space under a row of controls */
+    --fs-controls:14px;          /* text size of the controls */
+    --fieldset-gap-y:2px;        /* vertical gap between the options of a control */
+    --fieldset-gap-x:14px;       /* horizontal gap between the options of a control */
+    --legend-mr:10px;            /* space between a control title and its options */
+    --opt-gap:4px;               /* gap between a radio button and its label */
+    --info-size:16px;            /* width and height of the round i mark */
+    --fs-info-mark:11px;         /* size of the i in the info mark */
+    --lh-info-mark:1;            /* line height of the i in the info mark */
+    --tip-left:-8px;             /* horizontal offset of the info tooltip */
+    --tip-top:22px;              /* distance of the info tooltip below its mark */
+    --tip-w:300px;               /* width of the info tooltip */
+    --tip-pad-y:6px;             /* vertical padding of the info tooltip */
+    --tip-pad-x:9px;             /* horizontal padding of the info tooltip */
+    --fs-tip:12.5px;             /* text size of the info tooltip */
+    --lh-tip:1.4;                /* line height of the info tooltip */
+    /* sequence strip, legend, 3D panel */
+    --row2-gap-y:8px;            /* vertical gap between the strip and the 3D panel when they wrap */
+    --row2-gap-x:12px;           /* horizontal gap between the strip and the 3D panel */
+    --strip-basis:360px;         /* preferred width of the strip column */
+    --panel3d-basis:360px;       /* preferred width of the 3D panel */
+    --fs-legend:13px;            /* text size of the colour scale legend */
+    --lh-legend:1.35;            /* line height of the colour scale legend */
+    --legend-mb:3px;             /* space under the colour scale legend */
+    --legend-gap-y:4px;          /* vertical gap in the scale line when the bar wraps under the text */
+    --legend-gap-x:16px;         /* horizontal gap between the scale text and the colour bar */
+    --legend-text-basis:300px;   /* narrowest the scale text is kept before the bar wraps under it */
+    --legbar-gap-y:4px;          /* vertical gap in the colour scale row */
+    --legbar-gap-x:8px;          /* horizontal gap in the colour scale row */
+    --legbar-my:2px;             /* space above and below the colour scale row */
+    --legbar-w:140px;            /* width of the colour scale bar */
+    --legbar-h:12px;             /* height of the colour scale bar */
+    --sw-w:18px;                 /* width of the hatch swatch in the key */
+    --sw-h:14px;                 /* height of the hatch swatch in the key */
+    --sw-valign:-3px;            /* vertical shift of the hatch swatch */
+    --sw-mr:5px;                 /* space right of the hatch swatch */
+    --strip-gap-y:14px;           /* vertical gap between wrapped rows of strip columns */
+    --strip-pad-y:2px;           /* vertical padding of the strip */
+    --seq-h-mb:4px;              /* space under the Sequence strip heading */
+    --fs-seq-h:16px;             /* size of the Sequence strip heading */
+    --col-w:30px;                /* widest one strip column grows (columns shrink to share the width so the strip keeps its row count) */
+    --strip-cols:20;             /* number of strip columns; the script sets it from the domain length, this value only holds until the first domain loads */
+    --col-pad-y:1px;             /* vertical padding of a strip column */
+    --col-border:2px;            /* border width of a strip column (the selection frame) */
+    --focus-w:3px;               /* width of the keyboard focus outline */
+    --focus-offset:1px;          /* distance of the focus outline from the column */
+    --fs-letter:17px;            /* size of the wild-type and mutant letters */
+    --lh-letter:22px;            /* line height of those letters */
+    --letter-h:24px;             /* height of the letter rows */
+    --cell-inset:2px;            /* space taken from the width of a strip cell: the cell is this much narrower than the inside of its column */
+    --cell-h:30px;               /* height of a strip cell */
+    --cell-my:1px;               /* space above and below a strip cell */
+    --flag-h:26px;               /* height of the flag row */
+    --fs-flag:11px;              /* size of the flag triangle */
+    --lh-flag:13px;              /* line height of the flag triangle */
+    --fs-flag-frac:10px;          /* size of the k/n fraction under the triangle */
+    --lh-flag-frac:12px;         /* line height of the k/n fraction */
+    --flag-frac-ls:-0.5px;       /* letter spacing of the k/n fraction */
+    --fs-num:12px;               /* size of the PDB residue number */
+    --lh-num:1;                  /* line height of the PDB residue number */
+    --num-h:26px;                /* height of the PDB residue number row */
+    --key-mt:6px;                /* space above the Legend dropdown */
+    --key-pad-y:3px;             /* vertical padding of the symbol key */
+    --key-pad-x:8px;             /* horizontal padding of the symbol key */
+    --fs-key:11.5px;             /* text size of the symbol key */
+    --lh-key:1.25;               /* line height of the symbol key */
+    --key-row-gap:3px;           /* vertical gap between the rows of the key */
+    --key-col-gap:12px;          /* gap between the symbol column and the text column of the key */
+    --fs-strip-range:12px;       /* text size of the residue-numbering line under the strip */
+    --strip-range-mt:4px;        /* space above the residue-numbering line under the strip */
+    --fs-key-glyph:12.5px;       /* size of the symbols in the key */
+    --fs-key-flag:11px;          /* size of the flag symbol in the key */
+    --key-summary-mb:2px;        /* space under the open Legend title */
+    --fs-key-summary:12px;       /* size of the Legend dropdown title */
+    --panel3d-h3-mb:4px;         /* space under the 3D panel title */
+    --panel3d-h3-gap:10px;       /* gap between the 3D title and its reset button */
+    --v3d-min-h:280px;           /* shortest height of the 3D view */
+    --v3d-vh-offset:380px;       /* the 3D view is as tall as the window minus this (between the two limits) */
+    --v3d-max-h:560px;           /* tallest height of the 3D view */
+    --fs-vbar-btn:12px;          /* text size of the reset view button */
+    --vbar-pad-y:1px;            /* vertical padding of the reset view button */
+    --vbar-pad-x:8px;            /* horizontal padding of the reset view button */
+    --v3d-pick-mt:4px;           /* space above the 3D selection line */
+    --v3d-pick-mb:2px;           /* space under the 3D selection line */
+    --fs-v3d-pick:13px;          /* size of the 3D selection line */
+    --v3d-note-mb:2px;           /* space under a structure note paragraph */
+    --fs-v3d-note:11.5px;        /* size of the structure notes */
+    --fs-v3d-summary:12px;       /* size of the Structure notes title */
+    --v3d-summary-mb:2px;        /* space under the open Structure notes title */
+    /* detail panels, tables, ranking */
+    --detail-col1-min:300px;     /* narrowest the position panel grows */
+    --detail-col2-min:320px;     /* narrowest the variant panel grows */
+    --detail-col2-fr:1.2fr;      /* share of the free width taken by the variant panel */
+    --detail-gap:18px;           /* gap between the position and variant panels */
+    --variant-h3-mt:8px;         /* space above the Variant heading */
+    --muts-gap:5px;              /* gap between the 20 mutant buttons */
+    --muts-my:6px;               /* space above and below the mutant buttons */
+    --muts-btn-w:34px;           /* width of a mutant button */
+    --muts-btn-h:30px;           /* height of a mutant button */
+    --fs-muts-btn:14px;          /* size of the letter on a mutant button */
+    --track-w:110px;             /* width of the position-in-range track */
+    --fs-vname:20px;             /* size of the variant name (large) */
+    --fs-big:22px;               /* size of the measured value of the variant (large) */
+    --fs-mid:17px;               /* size of predictions and position means (medium) */
+    --fs-small:12px;             /* size of labels, units, residuals and Details (small, grey) */
+    --lh-pv:1.15;                /* line height of the big and medium numbers */
+    --pu-gap:5px;                /* space either side of the unit after a number */
+    --pstrip-n:3;                /* number of cells in the Measured, M1 and M2 strip */
+    --pstrip-gap:8px;            /* gap between the three cells of the Measured, M1 and M2 strip */
+    --pstrip-mt:8px;             /* space above the strip */
+    --pcell-pad-y:6px;           /* vertical padding of a strip cell */
+    --pcell-pad-x:8px;           /* horizontal padding of a strip cell */
+    --pcell-bar-mt:5px;          /* space above the bar in a strip cell */
+    --pcell-res-mt:4px;          /* space above the residual line in a strip cell */
+    --badge-pad-y:1px;           /* vertical padding of a flag badge */
+    --badge-mt:4px;              /* space above a flag badge */
+    --det-mt:8px;                /* space above the Details toggle */
+    --det-summary-mb:4px;        /* space under the open Details title */
+    --resline-mt:6px;            /* space above the one-line residual definition */
+    --track-h:8px;               /* height of the position-in-range track */
+    --track-mr:6px;              /* space right of the track */
+    --track-mark-top:-3px;       /* vertical shift of the marker on the track */
+    --track-mark-w:3px;          /* width of the marker on the track */
+    --track-mark-h:12px;         /* height of the marker on the track */
+    --track-mark-shift:-1px;     /* horizontal centring shift of the marker */
+    --fs-table:13px;             /* text size of the substitution and ranking tables */
+    --table-max-w:980px;         /* widest a substitution or per-domain ranking table grows */
+    --table-th-rule:2px;         /* thickness of the rule under table headings */
+    --table-th-pad-y:3px;        /* vertical padding of table headings */
+    --table-td-pad-y:2px;        /* vertical padding of table cells */
+    --table-pad-r:10px;          /* right padding of table cells */
+    --table-pad-l:4px;           /* left padding of table cells */
+    --mutbtn-w:30px;             /* width of the mutant button in a table */
+    --mutbtn-h:24px;             /* height of the mutant button in a table */
+    --fs-mutbtn:13px;            /* size of the letter on that button */
+    --mutbtn-border:2px;         /* border width of mutant buttons */
+    --rank-ctl-mt:2px;           /* space above the ranking controls */
+    --rank-ctl-mb:6px;           /* space under the ranking controls */
+    --fs-rank-select:13px;       /* size of the rows dropdown */
+    --rk-pad-x:6px;              /* horizontal padding of a mutant button in the ranking */
+    --fs-rank-spread:11.5px;     /* size of the ensemble_spread cell text */
+    --rank-spread-max-w:96px;    /* widest the ensemble_spread cell grows */
+    --rank-h3-gap-y:4px;         /* vertical gap in a ranking sub-heading */
+    --rank-h3-gap-x:10px;        /* horizontal gap in a ranking sub-heading */
+    --rank-h3-mt:6px;            /* space above the per-domain ranking heading */
+    --rank-h3-mb:2px;            /* space under the per-domain ranking heading */
+    --rank-global-h3-mt:10px;    /* space above the Global rankings dropdown */
+    --rank-global-gap-y:8px;     /* vertical gap between the two global lists */
+    --rank-global-gap-x:16px;    /* horizontal gap between the two global lists */
+    --rank-global-basis:440px;   /* preferred width of one global list */
+    /* validation panel (the SVG drawing sizes are in the LAYOUT object of the script) */
+    --fs-svg:11px;               /* text size inside the validation charts */
+    --svg-grid-w:1;              /* stroke width of chart grid lines */
+    --svg-axis-w:1;              /* stroke width of chart axes */
+    --svg-ref-w:1;               /* stroke width of the reference line */
+    --svg-ref-dash-on:4;         /* dash length of the reference line */
+    --svg-ref-dash-off:3;        /* gap length of the reference line */
+    --svg-diag-w:1;              /* stroke width of the predicted-equals-measured line */
+    --svg-diag-dash-on:5;        /* dash length of that line */
+    --svg-diag-dash-off:4;       /* gap length of that line */
+    --svg-mark-ring:1.5;         /* width of the ring around a regime marker */
+    --svg-bar-w:2;               /* stroke width of a spread bar and its end caps */
+    --svg-flag-ring:1.2;         /* stroke width of an open flagged scatter point */
+    --svg-nbw-w:1;               /* stroke width of the shuffled-reference whisker */
+    --svg-nbb-w:1;               /* stroke width of the shuffled-reference box */
+    --svg-nbm-w:2;               /* stroke width of the shuffled-reference median tick */
+    --svg-idp-ring:1;            /* width of the ring around an identity dot */
+    --svg-sel-ring:2.5;          /* width of the ring around the selected identity dot */
+    --vleg-gap-y:2px;            /* vertical gap in the regime legend */
+    --vleg-gap-x:16px;           /* horizontal gap in the regime legend */
+    --fs-vleg:12px;              /* text size of the regime legend */
+    --vleg-mt:2px;               /* space above the regime legend */
+    --vleg-mb:4px;               /* space under the regime legend */
+    --fs-vg:14px;                /* size of the regime symbols in the legend */
+    --lh-vg:1;                   /* line height of those symbols */
+    --val-cols:2;                /* validation figures side by side (they stack when a column would be narrower than the preferred width) */
+    --val-col-gap:28px;          /* gap between the two columns, with the dividing line in the middle */
+    --val-rule-w:1px;            /* thickness of the lines that section off the validation figures */
+    --val-row-mt:14px;           /* space above the line between two rows of validation figures */
+    --val-row-pt:10px;           /* space under that line */
+    --val-basis:470px;           /* preferred width of one validation figure */
+    --val-h3-gap-y:4px;          /* vertical gap in a validation sub-heading */
+    --val-h3-gap-x:10px;         /* horizontal gap in a validation sub-heading */
+    --val-h3-mt:8px;             /* space above a validation sub-heading */
+    --val-h3-mb:2px;             /* space under a validation sub-heading */
+    --val-h4-mt:8px;             /* space above a validation minor heading */
+    --val-h4-mb:2px;             /* space under a validation minor heading */
+    --fs-val-h4:13px;            /* size of a validation minor heading */
+    --fs-val-table:12px;         /* text size of the validation tables */
+    --val-th-pad-y:2px;          /* vertical padding of validation table headings */
+    --val-th-pad-r:8px;          /* right padding of validation table headings */
+    --val-th-pad-l:3px;          /* left padding of validation table headings */
+    --val-td-pad-y:1px;          /* vertical padding of validation table cells */
+    --val-td-pad-r:8px;          /* right padding of validation table cells */
+    --val-td-pad-l:3px;          /* left padding of validation table cells */
+    --val-details-my:3px;        /* space above and below a table-of-numbers box */
+    --fs-val-summary:12px;       /* size of the table-of-numbers title */
+    --lim-rule:3px;              /* width of the left rule of a limits note */
+    --lim-pad-y:3px;             /* vertical padding of a limits note */
+    --lim-pad-x:8px;             /* horizontal padding of a limits note */
+    --lim-my:3px;                /* space above and below a limits note */
+    --fs-lim:12.5px;             /* text size of a limits note */
+    /* how-to-read and limitations lists, glossary */
+    --how-p-mb:3px;              /* space under a paragraph in the about box */
+    --fs-how-p:13.5px;           /* size of a paragraph in the about box */
+    --how-mt:4px;                /* space above the how-to-read list */
+    --fs-how:14px;               /* size of the how-to-read list */
+    --how-li-my:2px;             /* space above and below a how-to-read item */
+    --how-h3-mt:6px;             /* space above the How to read this heading */
+    --limits-mt:4px;             /* space above the limitations list */
+    --limits-li-my:3px;          /* space above and below a limitation */
+    --gl-term-min:150px;         /* narrowest the glossary term column grows */
+    --gl-gap-y:10px;             /* vertical gap between glossary entries */
+    --gl-gap-x:16px;             /* horizontal gap between term and definition */
+    --fs-gl-src:11.5px;          /* size of the source line under a definition */
+    --gl-src-mt:2px;             /* space above the source line */
+    --fs-gl-code:11px;           /* size of the file name in the source line */
+  }
+  /* LAYOUT:END */
+  * { box-sizing: border-box; }
+  body { margin:0; font:var(--fs-body)/var(--lh-body) system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 var(--header-gap-x); padding:var(--header-pad-top) var(--gutter) var(--header-pad-bottom); } h1 { margin:0; font-size:var(--fs-h1); } .sub { margin:0; color:var(--muted); font-size:var(--fs-sub); } .status { margin:0; font-size:var(--fs-status); color:var(--muted); font-style:italic; }
+  #banner { position:sticky; top:0; z-index:5; margin:0 var(--gutter) var(--banner-gap-below); padding:var(--banner-pad-y) var(--banner-pad-x); background:var(--banner-bg); border:var(--banner-border) solid var(--banner-edge); border-radius:var(--radius-box); font-size:var(--fs-banner); line-height:var(--lh-banner); }
+  #banner a { color:var(--attn); font-weight:700; white-space:nowrap; }
+  #layout { padding:0 var(--gutter) var(--layout-pad-bottom); display:grid; grid-template-columns:var(--side-w) minmax(0,1fr); gap:var(--layout-gap); max-width:var(--layout-max-w); align-items:start; } #main { display:grid; gap:var(--main-gap); min-width:0; }
+  #side { position:sticky; top:var(--side-top); display:flex; flex-direction:column; max-height:calc(100vh - var(--side-vh-offset)); background:var(--panel); border:var(--hair) solid var(--line); border-radius:var(--radius-card); padding:var(--side-pad); }
+  #side h2 { margin:0 0 var(--side-h2-mb); } #side label { font-size:var(--fs-side-label); font-weight:600; } #q { width:100%; font:inherit; font-size:var(--fs-search); padding:var(--search-pad-y) var(--search-pad-x); margin-top:var(--search-mt); border:var(--search-border) solid var(--line); border-radius:var(--radius-box); } #count { font-size:var(--fs-count); color:var(--muted); margin:var(--count-mt) 0 var(--count-mb); }
+  #list { position:relative; overflow:auto; flex:1; min-height:0; } #list h3 { font-size:var(--fs-list-group); margin:var(--list-group-mt) 0 var(--list-group-mb); color:var(--muted); }
+  section, details.box { background:var(--panel); border:var(--hair) solid var(--line); border-radius:var(--radius-card); padding:var(--box-pad-y) var(--box-pad-x); }
+  h2 { margin:0 0 var(--h2-mb); font-size:var(--fs-h2); } h3 { margin:0 0 var(--h3-mb); font-size:var(--fs-h3); }
+  .vh { position:absolute; left:var(--offscreen); }
+  #howbox p { margin:0 0 var(--how-p-mb); font-size:var(--fs-how-p); } #how { margin:var(--how-mt) 0 0; padding-left:var(--list-indent); font-size:var(--fs-how); } #how li { margin:var(--how-li-my) 0; }
+
+  .dom { display:flex; width:100%; align-items:baseline; gap:var(--dom-gap); text-align:left; font:inherit; font-size:var(--fs-dom); color:inherit; background:var(--panel); border:var(--hair) solid transparent; border-radius:var(--radius-ctl); padding:var(--dom-pad-y) var(--dom-pad-x); cursor:pointer; }
+  .dom:hover { background:var(--hover-bg); } .dom[aria-pressed="true"] { border-color:var(--accent); background:var(--pressed-bg); } .dom .id { flex:1 1 auto; font-weight:600; } .dom .m { color:var(--muted); font-size:var(--fs-dom-len); white-space:nowrap; }
+  .tag { font-size:var(--fs-tag); border:var(--hair) solid var(--oof-edge); border-radius:var(--radius-tag); padding:0 var(--tag-pad-x); background:var(--oof-fill); white-space:nowrap; } .tag.sealed { border-style:dashed; border-color:var(--sealed-edge); background:var(--sealed-fill); }
+  .badge { display:inline-block; padding:0 var(--badge-pad-x); font-size:var(--fs-badge); font-weight:600; border-radius:var(--radius-badge); border:var(--badge-border) solid var(--oof-edge); background:var(--oof-fill); } .badge.sealed { border-style:dashed; border-color:var(--sealed-edge); background:var(--sealed-fill); }
+  #domline { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--domline-gap-y) var(--domline-gap-x); font-size:var(--fs-domline); margin-bottom:var(--domline-mb); } #domline .pn { color:var(--muted); }
+  #info { color:var(--muted); font-size:var(--fs-info); line-height:var(--lh-info); } #info b { color:var(--ink); }
+  .controls { display:flex; flex-wrap:wrap; gap:var(--controls-gap-y) var(--controls-gap-x); align-items:center; margin-bottom:var(--controls-mb); font-size:var(--fs-controls); }
+  .controls fieldset { display:flex; flex-wrap:wrap; align-items:center; gap:var(--fieldset-gap-y) var(--fieldset-gap-x); border:0; padding:0; margin:0; min-width:0; } .controls legend { float:left; font-weight:600; padding:0; margin-right:var(--legend-mr); }
+  .opt { display:inline-flex; align-items:center; gap:var(--opt-gap); white-space:nowrap; } .opt label { cursor:pointer; }
+  .info { display:inline-flex; align-items:center; justify-content:center; position:relative; width:var(--info-size); height:var(--info-size); border:var(--hair) solid var(--muted); border-radius:50%; color:var(--muted); font:italic 700 var(--fs-info-mark)/var(--lh-info-mark) Georgia,serif; cursor:help; }
+  .info:hover, .info:focus-visible { border-color:var(--accent); color:var(--accent); outline:none; }
+  .info::after { content:attr(data-tip); display:none; position:absolute; left:var(--tip-left); top:var(--tip-top); z-index:20; width:var(--tip-w); padding:var(--tip-pad-y) var(--tip-pad-x); background:var(--tip-bg); color:var(--tip-ink); border-radius:var(--radius-box); font:400 var(--fs-tip)/var(--lh-tip) system-ui,sans-serif; font-style:normal; white-space:normal; text-align:left; }
+  .info:hover::after, .info:focus-visible::after { display:block; }
+  .row2 { display:flex; flex-wrap:wrap; gap:var(--row2-gap-y) var(--row2-gap-x); align-items:stretch; } #stripcol { flex:999 1 var(--strip-basis); max-width:calc(var(--strip-cols) * var(--col-w)); min-width:0; display:flex; flex-direction:column; } #panel3d { flex:1 1 var(--panel3d-basis); min-width:0; }
+  #legend { font-size:var(--fs-legend); line-height:var(--lh-legend); color:var(--muted); margin:0 0 var(--legend-mb); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--legend-gap-y) var(--legend-gap-x); } #legend > div:first-child { flex:1 1 var(--legend-text-basis); } #h-strip { margin:0 0 var(--seq-h-mb); font-size:var(--fs-seq-h); } #legend .bar { display:flex; flex-wrap:wrap; align-items:center; gap:var(--legbar-gap-y) var(--legbar-gap-x); margin:var(--legbar-my) 0; } #bar { width:var(--legbar-w); height:var(--legbar-h); border:var(--hair) solid var(--bar-edge); border-radius:var(--radius-bar); }
+  .sw { display:inline-block; width:var(--sw-w); height:var(--sw-h); vertical-align:var(--sw-valign); margin-right:var(--sw-mr); } .hatch { background:repeating-linear-gradient(45deg,var(--hatch-a) 0 var(--stripe-on),var(--hatch-b) var(--stripe-on) var(--stripe-period)); border:var(--hair) dashed var(--hatch-edge); }
+  #strip { display:grid; grid-template-columns:repeat(var(--strip-cols),minmax(0,var(--col-w))); justify-content:start; gap:var(--strip-gap-y) 0; padding:var(--strip-pad-y) 0; }
+  .col { display:flex; flex-direction:column; align-items:center; width:100%; padding:var(--col-pad-y) 0; border:var(--col-border) solid transparent; border-radius:var(--radius-ctl); background:none; font:inherit; color:inherit; cursor:pointer; }
+  .col:focus-visible { outline:var(--focus-w) solid var(--accent); outline-offset:var(--focus-offset); } .col[aria-pressed="true"] { border-color:var(--ink); background:var(--hover-bg); }
+  .wt, .mut { font:700 var(--fs-letter)/var(--lh-letter) ui-monospace,Menlo,Consolas,monospace; height:var(--letter-h); } .mut { color:var(--attn); } .mut.empty { color:var(--empty-ink); font-weight:400; }
+  .cell { width:calc(100% - var(--cell-inset)); height:var(--cell-h); border:var(--hair) solid var(--cell-edge); border-radius:var(--radius-cell); margin:var(--cell-my) 0; }
+  .flag { height:var(--flag-h); display:flex; flex-direction:column; align-items:center; font-size:var(--fs-flag); line-height:var(--lh-flag); color:var(--attn); } .flag .fr { font:700 var(--fs-flag-frac)/var(--lh-flag-frac) ui-monospace,Menlo,Consolas,monospace; letter-spacing:var(--flag-frac-ls); }
+  .num { writing-mode:vertical-rl; font:var(--fs-num)/var(--lh-num) ui-monospace,Menlo,Consolas,monospace; height:var(--num-h); color:var(--muted); }
+  #keybox { margin-top:auto; padding-top:var(--key-mt); } #keybox > summary { font-size:var(--fs-key-summary); font-weight:600; } #keybox[open] > summary { margin-bottom:var(--key-summary-mb); }
+  #key { border:var(--hair) solid var(--line); border-radius:var(--radius-box); padding:var(--key-pad-y) var(--key-pad-x); background:var(--key-bg); font-size:var(--fs-key); line-height:var(--lh-key); display:grid; grid-template-columns:auto 1fr; gap:var(--key-row-gap) var(--key-col-gap); align-items:baseline; }
+  #key .it { display:contents; } #strip-range { margin:var(--strip-range-mt) 0 0; font-size:var(--fs-strip-range); line-height:var(--lh-key); color:var(--muted); } #strip-range:empty { display:none; } #key .gl { text-align:left; font:700 var(--fs-key-glyph) ui-monospace,Menlo,Consolas,monospace; } #key .gl.mut { color:var(--attn); } #key .gl.flag { color:var(--attn); font-size:var(--fs-key-flag); height:auto; display:inline; } #key .rng { grid-column:1 / -1; color:var(--muted); }
+  #panel3d h3 { margin:0 0 var(--panel3d-h3-mb); display:flex; align-items:baseline; gap:var(--panel3d-h3-gap); }
+  #v3d { position:relative; width:100%; height:clamp(var(--v3d-min-h),calc(100vh - var(--v3d-vh-offset)),var(--v3d-max-h)); border:var(--hair) solid var(--line); border-radius:var(--radius-box); background:var(--v3d-bg); overflow:hidden; }
+  .vbar button { font:inherit; font-size:var(--fs-vbar-btn); padding:var(--vbar-pad-y) var(--vbar-pad-x); border:var(--hair) solid var(--line); border-radius:var(--radius-ctl); background:var(--panel); cursor:pointer; }
+  #v3d-pick { margin:var(--v3d-pick-mt) 0 var(--v3d-pick-mb); font-size:var(--fs-v3d-pick); color:var(--ink); } #v3d-note p { margin:0 0 var(--v3d-note-mb); font-size:var(--fs-v3d-note); } #v3d-more > summary { font-size:var(--fs-v3d-summary); font-weight:600; } #v3d-more[open] > summary { margin-bottom:var(--v3d-summary-mb); }
+  #detail { display:grid; grid-template-columns:minmax(var(--detail-col1-min),1fr) minmax(var(--detail-col2-min),var(--detail-col2-fr)); gap:var(--detail-gap); }
+  #subst-sec[hidden] { display:none; }
+  #subst table { border-collapse:collapse; font-size:var(--fs-table); width:100%; max-width:var(--table-max-w); } #subst th { text-align:left; font-weight:600; color:var(--muted); border-bottom:var(--table-th-rule) solid var(--line); padding:var(--table-th-pad-y) var(--table-pad-r) var(--table-th-pad-y) var(--table-pad-l); vertical-align:bottom; }
+  #subst td { padding:var(--table-td-pad-y) var(--table-pad-r) var(--table-td-pad-y) var(--table-pad-l); border-bottom:var(--hair) solid var(--line); font-variant-numeric:tabular-nums; } #subst td.val { white-space:nowrap; text-align:right; font-family:ui-monospace,Menlo,Consolas,monospace; } #subst td.none { color:var(--muted); font-style:italic; }
+  #subst tr[aria-selected="true"] td { background:var(--pressed-bg); } #subst td.flagged { color:var(--attn); font-weight:600; }
+  #subst .mutbtn { width:var(--mutbtn-w); height:var(--mutbtn-h); font:700 var(--fs-mutbtn) ui-monospace,Menlo,Consolas,monospace; background:var(--panel); border:var(--mutbtn-border) solid var(--line); border-radius:var(--radius-ctl); cursor:pointer; } #subst .mutbtn[aria-pressed="true"] { border-color:var(--ink); } #subst .mutbtn:disabled { color:var(--disabled-ink); cursor:not-allowed; }
+  #rank-sec table { border-collapse:collapse; font-size:var(--fs-table); width:100%; max-width:var(--table-max-w); } #rank-sec th { text-align:left; font-weight:600; color:var(--muted); border-bottom:var(--table-th-rule) solid var(--line); padding:var(--table-th-pad-y) var(--table-pad-r) var(--table-th-pad-y) var(--table-pad-l); vertical-align:bottom; }
+  #rank-sec td { padding:var(--table-td-pad-y) var(--table-pad-r) var(--table-td-pad-y) var(--table-pad-l); border-bottom:var(--hair) solid var(--line); font-variant-numeric:tabular-nums; } #rank-sec td.val { white-space:nowrap; text-align:right; font-family:ui-monospace,Menlo,Consolas,monospace; } #rank-sec td.none { color:var(--muted); font-style:italic; }
+  #rank-sec tr[aria-selected="true"] td { background:var(--pressed-bg); } #rank-sec td.flagged { color:var(--attn); font-weight:600; }
+  #rank-sec .mutbtn { width:var(--mutbtn-w); height:var(--mutbtn-h); font:700 var(--fs-mutbtn) ui-monospace,Menlo,Consolas,monospace; background:var(--panel); border:var(--mutbtn-border) solid var(--line); border-radius:var(--radius-ctl); cursor:pointer; } #rank-sec .mutbtn[aria-pressed="true"] { border-color:var(--ink); } #rank-sec .mutbtn:disabled { color:var(--disabled-ink); cursor:not-allowed; }
+  #val-sec .vsvg { max-width:100%; height:auto; display:block; } .vsvg text { font:var(--fs-svg) system-ui,sans-serif; fill:var(--ink); } .vsvg .muted { fill:var(--muted); } .vsvg .grid { stroke:var(--line); stroke-width:var(--svg-grid-w); } .vsvg .axis { stroke:var(--muted); stroke-width:var(--svg-axis-w); fill:none; }
+  .vsvg .ref { stroke:var(--muted); stroke-width:var(--svg-ref-w); stroke-dasharray:var(--svg-ref-dash-on) var(--svg-ref-dash-off); } .vsvg .diag { stroke:var(--muted); stroke-width:var(--svg-diag-w); stroke-dasharray:var(--svg-diag-dash-on) var(--svg-diag-dash-off); } .vsvg .pt { color:var(--ink); } .vsvg .rgA { color:var(--reg-a); } .vsvg .rgB { color:var(--reg-b); } .vsvg .rgC { color:var(--reg-c); }
+  .vsvg .mk { fill:currentColor; stroke:var(--panel); stroke-width:var(--svg-mark-ring); } .vsvg .wh, .vsvg .cap { stroke:currentColor; stroke-width:var(--svg-bar-w); fill:none; } .vsvg .dot { fill:var(--oof-edge); fill-opacity:.55; stroke:none; } .vsvg .dot.sealed { fill:var(--sealed-edge); } .vsvg .dot.flag { fill:none; stroke:var(--attn); stroke-width:var(--svg-flag-ring); }
+  .vsvg .nbw { stroke:var(--muted); stroke-width:var(--svg-nbw-w); } .vsvg .nbb { fill:var(--line); stroke:var(--muted); stroke-width:var(--svg-nbb-w); } .vsvg .nbm { stroke:var(--ink); stroke-width:var(--svg-nbm-w); }
+  .vsvg .idp { fill:var(--oof-edge); stroke:var(--panel); stroke-width:var(--svg-idp-ring); } .vsvg .idp.sealed { fill:var(--sealed-edge); } .vsvg .idp.sel { stroke:var(--ink); stroke-width:var(--svg-sel-ring); }
+  #val-sec .vleg { display:flex; flex-wrap:wrap; gap:var(--vleg-gap-y) var(--vleg-gap-x); font-size:var(--fs-vleg); margin:var(--vleg-mt) 0 var(--vleg-mb); } #val-sec .vg { font-size:var(--fs-vg); line-height:var(--lh-vg); } #val-sec .vg.rgA { color:var(--reg-a); } #val-sec .vg.rgB { color:var(--reg-b); } #val-sec .vg.rgC { color:var(--reg-c); }
+  .vrow { columns:var(--val-cols) var(--val-basis); column-gap:var(--val-col-gap); column-rule:var(--val-rule-w) solid var(--val-rule); } .vrow + .vrow { margin-top:var(--val-row-mt); padding-top:var(--val-row-pt); border-top:var(--val-rule-w) solid var(--val-rule); } .vcol { break-inside:avoid; min-width:0; overflow-x:auto; } #val-sec .vcol h3:first-child { margin-top:0; } #val-sec h3 { display:flex; flex-wrap:wrap; gap:var(--val-h3-gap-y) var(--val-h3-gap-x); align-items:center; margin:var(--val-h3-mt) 0 var(--val-h3-mb); } #val-sec h4 { margin:var(--val-h4-mt) 0 var(--val-h4-mb); font-size:var(--fs-val-h4); }
+  #val-sec table { border-collapse:collapse; font-size:var(--fs-val-table); } #val-sec th { text-align:left; font-weight:600; color:var(--muted); border-bottom:var(--table-th-rule) solid var(--line); padding:var(--val-th-pad-y) var(--val-th-pad-r) var(--val-th-pad-y) var(--val-th-pad-l); } #val-sec td { padding:var(--val-td-pad-y) var(--val-td-pad-r) var(--val-td-pad-y) var(--val-td-pad-l); border-bottom:var(--hair) solid var(--line); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #val-sec td.val { text-align:right; font-family:ui-monospace,Menlo,Consolas,monospace; } #val-sec details { margin:var(--val-details-my) 0; } #val-sec summary { font-size:var(--fs-val-summary); cursor:pointer; } #val-sec p.note { margin:var(--panel-note-mt) 0 var(--panel-note-mb); } #val-sec .lim { border-left:var(--lim-rule) solid var(--banner-edge); background:var(--banner-bg); padding:var(--lim-pad-y) var(--lim-pad-x); margin:var(--lim-my) 0; font-size:var(--fs-lim); } #val-sec details.sec { margin:0; } #val-sec details.sec > summary { font-size:var(--fs-summary); }
+  #rank-sec .controls { margin:var(--rank-ctl-mt) 0 var(--rank-ctl-mb); } #rank-sec select { font:inherit; font-size:var(--fs-rank-select); } #rank-sec .rk { width:auto; padding:0 var(--rk-pad-x); } #rank-sec table { max-width:none; } #rank-domain table { max-width:var(--table-max-w); }
+  #rank-domain h3 { display:flex; flex-wrap:wrap; gap:var(--rank-h3-gap-y) var(--rank-h3-gap-x); align-items:center; margin:var(--rank-h3-mt) 0 var(--rank-h3-mb); } #rank-global { display:flex; flex-wrap:wrap; gap:var(--rank-global-gap-y) var(--rank-global-gap-x); align-items:flex-start; } #rank-global > div { flex:1 1 var(--rank-global-basis); min-width:0; } #rank-global h3 { display:flex; flex-wrap:wrap; gap:var(--rank-h3-gap-y) var(--rank-h3-gap-x); align-items:center; }
+  #rank-sec p.note { margin:var(--panel-note-mt) 0 var(--panel-note-mb); } #rank-sec td.sp { white-space:normal; font-size:var(--fs-rank-spread); max-width:var(--rank-spread-max-w); text-align:left; } #rank-sec td.flagged, #rank-sec td { vertical-align:middle; }
+  #muts { display:flex; flex-wrap:wrap; gap:var(--muts-gap); margin:var(--muts-my) 0; }
+  #muts button { width:var(--muts-btn-w); height:var(--muts-btn-h); font:700 var(--fs-muts-btn) ui-monospace,Menlo,Consolas,monospace; background:var(--panel); border:var(--mutbtn-border) solid var(--line); border-radius:var(--radius-ctl); cursor:pointer; }
+  #muts button[aria-pressed="true"] { border-color:var(--ink); background:var(--hover-bg); } #muts button:disabled { color:var(--disabled-ink); background:repeating-linear-gradient(45deg,var(--panel) 0 var(--stripe-on),var(--disabled-stripe) var(--stripe-on) var(--stripe-period)); cursor:not-allowed; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:var(--dl-gap-y) var(--dl-gap-x); margin:var(--dl-my) 0; } dt { color:var(--muted); } dd { margin:0; }
+  .term { border-bottom:var(--hair) dotted var(--term-edge); cursor:help; } .note { color:var(--muted); font-size:var(--fs-note); } .oor { color:var(--attn); font-weight:600; }
+  .track { display:inline-block; position:relative; width:var(--track-w); height:var(--track-h); margin-right:var(--track-mr); vertical-align:middle; background:linear-gradient(90deg,var(--track-from),var(--track-to)); border:var(--hair) solid var(--track-edge); border-radius:var(--radius-track); }
+  .track i { position:absolute; top:var(--track-mark-top); width:var(--track-mark-w); height:var(--track-mark-h); background:var(--ink); border-radius:var(--radius-tick); transform:translateX(var(--track-mark-shift)); }
+  .pv { font-variant-numeric:tabular-nums; } .pv.big { font-size:var(--fs-big); font-weight:700; line-height:var(--lh-pv); } .pv.mid { font-size:var(--fs-mid); font-weight:600; line-height:var(--lh-pv); } .pv.small { font-size:var(--fs-small); color:var(--muted); }
+  .u { font-size:var(--fs-small); color:var(--muted); margin:0 var(--pu-gap); } .sm { font-size:var(--fs-small); color:var(--muted); }
+  #pos-panel dt, #var-panel dt { font-size:var(--fs-small); } #pos-panel dd, #var-panel dd { display:flex; align-items:baseline; flex-wrap:wrap; } #pos-panel dd .track { align-self:center; margin-left:var(--pu-gap); }
+  .vname { margin:var(--variant-h3-mt) 0 0; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 var(--pu-gap); } .vname .vn { font-size:var(--fs-vname); font-weight:700; line-height:var(--lh-pv); } .vname .vlab, .vname .vsub { font-size:var(--fs-small); font-weight:400; color:var(--muted); }
+  .fbadge { display:inline-block; margin-top:var(--badge-mt); padding:var(--badge-pad-y) var(--badge-pad-x); font-size:var(--fs-badge); font-weight:600; color:var(--attn); background:var(--banner-bg); border:var(--hair) solid var(--attn); border-radius:var(--radius-ctl); cursor:help; }
+  #pstrip { display:grid; grid-template-columns:repeat(var(--pstrip-n),minmax(0,1fr)); gap:var(--pstrip-gap); margin:var(--pstrip-mt) 0 0; }
+  .pcell { min-width:0; display:flex; flex-direction:column; padding:var(--pcell-pad-y) var(--pcell-pad-x); border:var(--hair) solid var(--line); border-radius:var(--radius-box); }
+  .pcell .lab { font-size:var(--fs-small); color:var(--muted); } .pcell .track { display:block; width:auto; margin:var(--pcell-bar-mt) 0 0; } .pcell .res { margin-top:var(--pcell-res-mt); font-size:var(--fs-small); color:var(--muted); }
+  #var-panel .resline { margin:var(--resline-mt) 0 0; }
+  details.more { margin-top:var(--det-mt); } details.more > summary { font-size:var(--fs-small); font-weight:400; color:var(--muted); } details.more[open] > summary { margin-bottom:var(--det-summary-mb); } details.more dd { color:var(--muted); font-size:var(--fs-small); }
+  details.sec > summary > h2 { display:inline; margin:0; } #globalbox { margin-top:var(--rank-global-h3-mt); }
+  details > summary { cursor:pointer; font-weight:700; font-size:var(--fs-summary); } details[open] > summary { margin-bottom:var(--summary-mb); }
+  #more { display:grid; gap:var(--more-gap); } #limits ol { margin:var(--limits-mt) 0 0; padding-left:var(--list-indent); } #limits li { margin:var(--limits-li-my) 0; }
+  #gl dl { grid-template-columns:minmax(var(--gl-term-min),max-content) 1fr; gap:var(--gl-gap-y) var(--gl-gap-x); } #gl dt { color:var(--ink); font-weight:700; } #gl .src { display:block; color:var(--muted); font-size:var(--fs-gl-src); margin-top:var(--gl-src-mt); } #gl .src code { font-size:var(--fs-gl-code); }
+  #fallback { display:none; border:var(--fallback-border) solid var(--fail-edge); background:var(--fail-bg); border-radius:var(--radius-card); padding:var(--fallback-pad-y) var(--fallback-pad-x); margin:0 var(--gutter) var(--fallback-mb); } #fallback code { background:var(--panel); padding:var(--code-pad-y) var(--code-pad-x); border-radius:var(--radius-code); }
+  footer { padding:0 var(--gutter) var(--footer-pad-bottom); color:var(--muted); font-size:var(--fs-footer); max-width:var(--footer-max-w); }
+  @media (max-width:900px) { #layout { grid-template-columns:1fr; } #side { position:static; max-height:var(--side-max-h-narrow); } }
+  @media (max-width:800px) { #detail { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><h1 id="t-title"></h1><p class="sub" id="t-sub"></p><p class="status" id="t-status"></p></header>
+<div id="banner" role="note"><span id="banner-text"></span> <a id="banner-link" href="#limits"></a></div>
+
+<div id="fallback" role="alert">
+  <b>The data files could not be read.</b> <span id="fb-reason"></span><br>
+  If you are running the viewer on your own computer, start the server: <code>cd domainexpanse/viewer &amp;&amp; python3 -m http.server 8000</code>, then open <code>http://localhost:8000/</code>.
+</div>
+
+<div id="layout">
+  <aside id="side" aria-labelledby="h-pick">
+    <h2 id="h-pick"></h2>
+    <label for="q" id="l-search"></label><input id="q" type="search" autocomplete="off">
+    <div id="count" aria-live="polite"></div><div id="list-note" class="note" style="font-size:var(--fs-list-note);margin-bottom:var(--list-note-mb)"></div>
+    <div id="list" role="group" aria-labelledby="h-pick"></div>
+  </aside>
+  <main id="main">
+    <section id="viz" aria-labelledby="h-strip">
+      <div id="domline"></div>
+      <div class="controls"><fieldset id="colour-opts"></fieldset><fieldset id="model-opts"></fieldset></div>
+      <div id="legend"></div>
+      <div class="row2">
+        <div id="stripcol"><h2 id="h-strip"></h2><div id="strip" role="group"></div><p id="strip-range"></p><details id="keybox"><summary id="h-legend"></summary><div id="key"></div></details></div>
+        <aside id="panel3d" aria-labelledby="h-3d"><h3><span id="h-3d"></span><span class="vbar"><button id="v3d-reset" type="button"></button></span></h3><div id="v3d" role="img"></div><p id="v3d-pick" aria-live="polite"></p><div id="v3d-note"></div></aside>
+      </div>
+    </section>
+    <section aria-labelledby="h-det"><h2 id="h-det"></h2><div id="detail"><div id="pos-panel"></div><div id="var-panel"></div></div></section>
+    <section id="subst-sec" aria-labelledby="h-subst"><h2 id="h-subst"></h2><div id="subst"></div></section>
+    <section id="rank-sec" aria-labelledby="h-rank"><details class="sec" id="rankbox"><summary><h2 id="h-rank"></h2></summary><div class="controls" id="rank-ctl"></div><div id="rank-domain"></div></details>
+      <details class="sec" id="globalbox"><summary><h2 id="h-rank-global"></h2></summary><div id="rank-global"></div></details></section>
+    <section id="val-sec" aria-labelledby="h-val"><details class="sec" id="valbox"><summary><h2 id="h-val"></h2></summary><div class="controls" id="val-ctl"></div><div class="vrow" id="val-figs"></div>
+      <div class="vrow" id="val-row2"><div class="vcol"><div id="val-gaps"></div></div><div class="vcol"><h3 id="h-val-scatter"></h3><div id="val-scatter"></div></div></div>
+      <div class="vrow" id="val-row3"><div class="vcol"><h3 id="h-val-id"></h3><div id="val-id"></div></div><div class="vcol"><h3 id="h-val-counts"></h3><div id="val-counts"></div></div></div></details></section>
+    <div id="more">
+      <details class="box" id="limits" open><summary id="h-limits"></summary><ol id="limits-list"></ol></details>
+      <details class="box" id="howbox"><summary id="h-about"></summary><div id="intro-more"></div><h3 id="h-how" style="margin-top:var(--how-h3-mt)"></h3><ol id="how"></ol></details>
+      <details class="box" id="modeld"><summary id="h-model"></summary><div id="info"></div><p class="note" id="ex-M1"></p><p class="note" id="ex-M2"></p></details>
+      <details class="box" id="gl"><summary id="h-gl"></summary><dl id="gl-list"></dl></details>
+    </div>
+  </main>
+</div>
+<footer id="attr"></footer>
+
+<script>
+"use strict";
+// ---------- LAYOUT: every drawing size of the script, in pixels of the SVG or 3D drawing (the page's CSS sizes are in the LAYOUT block of the style sheet; colours in THEME). Each line says what the value moves. Axis ranges and tick values are scales, not sizes, and stay beside the drawing code. ----------
+const LAYOUT = {
+  chart: {                 // axisChart(): the dot-and-bar charts of the validation panel (regime charts and the gap chart)
+    width: 520,            // width of the chart drawing
+    rightPad: 16,          // space between the plot and the right edge
+    topPad: 8,             // space above the first row
+    belowRows: 36,         // space under the last row (axis, tick labels, axis title)
+    axisFromBottom: 30,    // the x axis line lies this far above the bottom edge
+    tickLabelFromBottom: 17, // tick labels lie this far above the bottom edge
+    xTitleFromBottom: 3,   // the x axis title lies this far above the bottom edge
+    rowLabelGap: 8,        // space between a row label and the plot
+    rowLabelDy: 4,         // vertical shift that centres a row label on its row
+    capHalf: 3,            // half height of the end caps of a spread bar
+    noteGap: 10,           // space between a point and the note written beside it
+    regime: { left: 128, band: 50, y0: 12, dy: 13 },   // regime charts: left margin for labels, height of one method row, offset of the first point in the row, step between the three regimes
+    gap: { left: 128, band: 28, y0: 14, dy: 0, noteAt: 0.012 }   // gap chart: the same four sizes, and the axis value at which the zero note starts
+  },
+  marker: { circleR: 4.5, squareHalf: 4, squareSide: 8, diamond: 5.5 },   // regime markers: radius of the circle A, half side and side of the square B, half diagonal of the diamond C
+  scatter: {               // renderValScatter(): measured against predicted
+    width: 380,            // width of the scatter drawing
+    left: 50,              // left margin for the y tick labels and title
+    top: 10,               // space above the plot
+    size: 320,             // side of the square plot
+    footer: 44,            // space under the plot (tick labels and axis title)
+    wideRange: 4,          // a data range wider than this uses the wide tick step
+    stepWide: 1,           // tick step for a wide range
+    stepNarrow: 0.5,       // tick step for a narrow range
+    xTickBelow: 14,        // x tick labels lie this far under the plot
+    yTickGap: 5,           // y tick labels lie this far left of the plot
+    yTickDy: 4,            // vertical shift that centres a y tick label on its tick
+    xTitleBelow: 32,       // the x axis title lies this far under the plot
+    yTitleX: 12,           // horizontal position of the rotated y axis title
+    dotR: 2.6              // radius of a scatter point
+  },
+  identity: {              // renderValIdentity(): nearest-identity strip and the shuffled-reference bars
+    width: 560,            // width of the drawing
+    left: 168,             // left margin for the row labels
+    rightPad: 16,          // space between the plot and the right edge
+    height: 194,           // height of the drawing
+    axisFromBottom: 30,    // the x axis line lies this far above the bottom edge
+    gridTop: 6,            // the grid lines start this far under the top edge
+    tickLabelFromBottom: 17, // tick labels lie this far above the bottom edge
+    xTitleFromBottom: 3,   // the x axis title lies this far above the bottom edge
+    rowLabelGap: 8,        // space between a row label and the plot
+    labelDy: 4,            // vertical shift that centres a group label
+    barLabelDy: 3.5,       // vertical shift that centres a shuffled-bar label
+    devLabelY: 40,         // vertical position of the development row (dots) label
+    devBarsY: 64,          // vertical position of the first development shuffled bar
+    sealedLabelY: 122,     // vertical position of the sealed row (dots) label
+    sealedBarsY: 146,      // vertical position of the first sealed shuffled bar
+    barStep: 14,           // vertical step between shuffled bars of one group
+    dotStep: 7,            // vertical step that spreads the dots of one group
+    dotR: 3.5,             // radius of an identity dot
+    dotRSelected: 5,       // radius of the selected domain's dot
+    boxHalf: 3.5,          // half height of the 2.5th to 97.5th percentile box
+    boxHeight: 7,          // height of that box
+    medianHalf: 5.5        // half height of the median tick
+  },
+  strip: { rows: 3 },      // the sequence strip is laid out in at most this many rows: it gets ceil(positions / rows) columns, each as wide as the space allows up to --col-w
+  v3d: {                   // the 3D view (3Dmol.js)
+    selectedRadius: 0.22,  // stick radius of the selected residue
+    neighbourRadius: 0.07, // stick radius of the neighbour residues
+    ligandRadius: 0.12,    // stick radius of ligand and modified-residue atoms
+    clickRadius: 0.6,      // radius of the almost invisible C-alpha sphere that receives clicks
+    clickOpacity: 0.02,    // opacity of that sphere
+    labelFont: 12,         // font size of the residue label
+    labelOpacity: 0.8,     // opacity of the label background
+    labelBorder: 1         // border thickness of the label
+  }
+};
+const S = { index: null, gloss: null, docs: {}, dom: null, doc: null, color: "measured", model: "M1", pos: null, mut: null, R: null };
+const AAS = "ACDEFGHIKLMNPQRSTVWY";
+const RK = { include: false, rows: "20", sig: "" };      // ranking panels: flagged variants excluded by default; rows shown (10, 20, 50 or "k")
+const $ = (id) => document.getElementById(id);
+function h(tag, attrs, ...kids) {                       // DOM builder: text is always set as text, never as HTML
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v); }
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const aaName = (a) => ((S.gloss && S.gloss.amino_acids && S.gloss.amino_acids[a]) || a);        // full name of a one-letter amino acid, from glossary.json
+const f2 = (x) => (x == null ? "n/a" : (x < 0 ? "−" : "") + Math.abs(x).toFixed(2));
+const U = (k) => { const v = S.gloss.ui[k]; if (v == null) { console.error("missing text: " + k); return "MISSING TEXT: " + k; } return v; };
+const tpl = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (k in o ? o[k] : "{" + k + "}"));
+const termOf = (id) => S.gloss.terms.find((x) => x.id === id);
+const term = (id, label) => { const t = termOf(id); if (!t) return label || id; return h("span", { class: "term", title: t.definition, tabindex: "0" }, label || t.label); };
+
+// ---------- colour scales: the stops are read from the THEME block ----------
+const _th = {};
+const theme = (n) => (_th[n] ??= getComputedStyle(document.documentElement).getPropertyValue(n).trim());      // every colour comes from the THEME block of the style sheet
+const themeInt = (n) => parseInt(theme(n).slice(1), 16);
+const stopsOf = (n) => theme(n).split(",").map((c) => c.trim());
+function hex(c) { return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); }
+function ramp(stops, t) {
+  t = Math.max(0, Math.min(1, t)); const x = t * (stops.length - 1), i = Math.min(Math.floor(x), stops.length - 2), u = x - i;
+  const a = hex(stops[i]), b = hex(stops[i + 1]); return "rgb(" + a.map((v, k) => Math.round(v + (b[k] - v) * u)).join(",") + ")";
+}
+const gradient = (stops) => "linear-gradient(90deg," + stops.join(",") + ")";
+const VIR = () => stopsOf("--scale-value"), DIV = () => stopsOf("--scale-diverging");
+
+// ---------- loading ----------
+async function getJSON(name) {
+  const r = await fetch("data/" + name, { cache: "no-store" }); if (!r.ok) throw new Error("data/" + name + ": HTTP " + r.status); return r.json();
+}
+async function start() {
+  try { S.gloss = await getJSON("glossary.json"); S.index = await getJSON("index.json"); }
+  catch (e) { $("fallback").style.display = "block"; $("fb-reason").textContent = "(" + e.message + ")"; $("banner-text").textContent = "Data not loaded: the limitations and definitions are unavailable, so do not interpret anything on this page."; $("banner-link").textContent = ""; return; }
+  $("fallback").style.display = "none"; try { S.ranking = await getJSON("ranking.json"); } catch (e) { S.ranking = null; }
+  try { S.val = await getJSON("validation.json"); } catch (e) { S.val = null; }
+  renderStatic(); renderPicker();
+  const q = parseHash(); const id = S.index.domains.some((d) => d.id === q.d) ? q.d : S.index.domains[0].id;
+  if (S.gloss.colour_by.some((c) => c.id === q.color)) S.color = q.color; if (q.model === "M1" || q.model === "M2") S.model = q.model; RK.include = q.flagged === "include";
+  renderControls(); await selectDomain(id, q.pos ? +q.pos : null, q.mut || null);
+}
+
+// ---------- hash (deep link; also used for testing) ----------
+function parseHash() { const o = {}; location.hash.slice(1).split("&").forEach((kv) => { const [k, v] = kv.split("="); if (k && v !== undefined) o[k] = decodeURIComponent(v); else if (k) o.d = k; }); return o; }
+function writeHash() { const p = [S.dom]; p.push("color=" + S.color, "model=" + S.model); if (RK.include) p.push("flagged=include"); if (S.pos) p.push("pos=" + S.pos); if (S.mut) p.push("mut=" + S.mut); history.replaceState(null, "", "#" + p.join("&")); }
+
+// ---------- static text: all from glossary.json ----------
+function srcLine(list) { return list.map((s) => h("span", { class: "src" }, U("source") + ": ", h("code", {}, s.file), " “" + s.quote + "”")); }
+function renderStatic() {
+  const G = S.gloss; document.title = G.ui.title + " viewer: " + G.ui.subtitle;
+  $("t-title").textContent = G.ui.title; $("t-sub").textContent = G.ui.subtitle; $("t-status").textContent = G.ui.status;
+  $("banner-text").textContent = G.ui.banner_text; $("banner-link").textContent = G.ui.banner_link;
+  $("banner-link").onclick = (ev) => { ev.preventDefault(); $("limits").open = true; $("limits").scrollIntoView({ behavior: "smooth" }); };
+  $("intro-more").replaceChildren(...G.intro.sentences.map((s) => h("p", {}, s))); $("h-about").textContent = G.ui.h_about;
+  $("h-how").textContent = G.ui.h_how; $("how").replaceChildren(...G.how_to_read.map((i) => h("li", {}, i.text)));
+  $("h-pick").textContent = G.ui.h_picker; $("h-3d").textContent = G.ui.v3d_heading; $("v3d-reset").textContent = G.ui.v3d_reset; $("v3d").setAttribute("aria-label", G.ui.v3d_heading); $("l-search").textContent = G.ui.picker_search; $("list-note").textContent = G.ui.list_note; $("q").placeholder = G.ui.picker_placeholder; $("h-model").textContent = G.ui.model_label; $("h-strip").textContent = G.ui.h_strip; $("h-legend").textContent = G.ui.h_legend; $("h-det").textContent = G.ui.h_detail; $("h-subst").textContent = G.ui.h_table;
+  $("h-limits").textContent = G.ui.h_limits; $("limits-list").replaceChildren(h("li", {}, G.ui.limits_waiting));
+  $("h-gl").textContent = G.ui.h_glossary;
+  $("gl-list").replaceChildren(...G.terms.flatMap((t) => [h("dt", {}, t.label), h("dd", {}, t.definition, srcLine(t.sources))]));
+  $("h-val").textContent = G.ui.h_val; $("h-val-scatter").textContent = G.ui.val_scatter_h; $("h-val-id").textContent = G.ui.val_id_h; $("h-val-counts").textContent = G.ui.val_counts_h; $("h-rank").textContent = G.ui.rank_header; $("h-rank-global").textContent = G.ui.rank_global_h;
+  renderKey(null);
+}
+function renderControls() {
+  const G = S.gloss, c = $("colour-opts"); c.replaceChildren(h("legend", {}, G.ui.colour_by));
+  for (const o of G.colour_by) c.append(h("span", { class: "opt" }, h("label", {}, h("input", { type: "radio", name: "color", value: o.id, checked: o.id === S.color, onchange: () => { S.color = o.id; refresh(); } }), " " + o.label),
+    h("span", { class: "info", tabindex: "0", role: "note", "data-tip": o.explanation, "aria-label": G.ui.info_label + ": " + o.label + ". " + o.explanation }, G.ui.info_mark)));
+  const m = $("model-opts"); m.replaceChildren(h("legend", {}, G.ui.model));
+  for (const id of ["M1", "M2"]) m.append(h("span", { class: "opt" }, h("label", {}, h("input", { type: "radio", name: "model", value: id, checked: id === S.model, onchange: () => { S.model = id; refresh(); } }), " " + id)));
+  renderRankCtl(); renderValCtl();
+}
+function refresh() { renderStrip(); renderDetail(); renderRanking(); renderValidation(); style3D(S.zoom3d); writeHash(); }
+
+// ---------- legend under the strip: each symbol is defined here once ----------
+function renderKey(doc) {
+  const K = S.gloss.key, box = $("key"); box.replaceChildren();
+  for (const i of K.items) {
+    const gl = i.id === "hatch" ? h("span", { class: "gl" }, h("i", { class: "sw hatch" })) : h("span", { class: "gl" + (i.id === "mut" ? " mut" : "") + (i.id === "flag" ? " flag" : "") }, i.sample);
+    const nh = i.id === "hatch" && doc ? doc.metadata.domain.n_positions_without_shown_variants : 0;
+    box.append(h("span", { class: "it" }, gl, h("span", {}, nh ? i.text + " (" + tpl(U("hatched_count"), { n: nh }) + ")" : i.id === "hatch" ? i.text.replace(/;$/, ".") : i.text)));
+  }
+  if (doc) {
+    const R = S.R; box.append(h("span", { class: "rng" }, tpl(S.gloss.legend.domain, { mmin: f2(R.measured[0]), mmax: f2(R.measured[1]), a1: f2(R.m1[0]), b1: f2(R.m1[1]), a2: f2(R.m2[0]), b2: f2(R.m2[1]) })));
+    const P = doc.positions, first = P[0], last = P[P.length - 1], lab = (p) => (p.pdb_resnum == null ? "–" : p.pdb_resnum + (p.pdb_icode || ""));
+    const n = P.length, L = doc.metadata.domain.length; let t = tpl(K.range_template, { first: lab(first), last: lab(last), count: n });
+    if (n !== L) t = tpl(K.count_mismatch, { count: n, length: L });
+    else if (last.pdb_resnum != null && first.pdb_resnum != null && last.pdb_resnum - first.pdb_resnum + 1 !== n) t += " " + K.gap_note;
+    $("strip-range").textContent = t;
+  } else $("strip-range").textContent = "";
+}
+
+// ---------- picker, info, limits, footer ----------
+function renderPicker() {
+  const list = $("list"), top = list.scrollTop, q = $("q").value.trim().toLowerCase(), D = S.index.domains, hit = (d) => !q || (d.id + " " + d.protein_name + " " + d.pdb).toLowerCase().includes(q); let n = 0;
+  list.replaceChildren();
+  for (const [role, title] of [["dev_oof", U("group_dev")], ["sealed_final", U("group_sealed")]]) {
+    const all = D.filter((d) => d.split_role === role), sel = all.filter(hit); n += sel.length; if (!sel.length) continue;
+    list.append(h("h3", {}, title + " (" + (q ? sel.length + " / " : "") + all.length + ")"));
+    for (const d of sel) list.append(h("button", { class: "dom", type: "button", "aria-pressed": String(d.id === S.dom), title: d.protein_name + " · " + d.label, onclick: () => selectDomain(d.id) },
+      h("span", { class: "id" }, d.id), h("span", { class: "m" }, d.length), h("span", { class: "tag" + (role === "sealed_final" ? " sealed" : "") }, role === "sealed_final" ? U("sealed_word") : U("fold_word") + " " + d.fold)));
+  }
+  if (!n) list.append(h("p", { class: "note" }, U("no_match")));
+  $("count").textContent = tpl(U("picker_count"), { n, total: D.length }); list.scrollTop = top;
+}
+function showSelected() {                                 // keep the chosen domain visible inside the list
+  const l = $("list"), c = l.querySelector('[aria-pressed="true"]'); if (c && (c.offsetTop < l.scrollTop || c.offsetTop + c.offsetHeight > l.scrollTop + l.clientHeight)) l.scrollTop = Math.max(0, c.offsetTop - l.clientHeight / 2);
+}
+$("q").addEventListener("input", () => { if (S.index) renderPicker(); });
+$("q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { const b = $("list").querySelector(".dom"); if (b) b.click(); } });
+async function selectDomain(id, pos, mut) {
+  const entry = S.index.domains.find((d) => d.id === id); S.dom = id;
+  try { if (!S.docs[id]) S.docs[id] = await getJSON(entry.file); } catch (e) { $("info").textContent = "Could not load " + entry.file + ": " + e.message; return; }
+  S.doc = S.docs[id]; S.pos = pos || null; S.mut = mut || null; S.R = computeRanges(S.doc);
+  if (S.pos && !S.doc.positions[S.pos - 1]) S.pos = null; if (S.mut && !variantAt(S.pos, S.mut)) S.mut = null;
+  renderPicker(); showSelected(); renderLimits(); renderDomLine(); renderInfo(); renderModels(); renderKey(S.doc); renderStrip(); renderDetail(); renderRanking(); renderValidation(); renderFooter(); writeHash(); await load3D();
+}
+function renderLimits() { $("limits-list").replaceChildren(...S.doc.metadata.limitations.map((t) => h("li", {}, t))); }
+function linkify(text) {                                  // the credit text is plain text in the data; each web address in it becomes a link
+  const out = []; let i = 0;
+  for (const m of text.matchAll(/https?:\/\/[^\s)]+/g)) { out.push(text.slice(i, m.index), h("a", { href: m[0], target: "_blank", rel: "noopener noreferrer" }, m[0])); i = m.index + m[0].length; }
+  out.push(text.slice(i)); return out;
+}
+function renderFooter() { $("attr").replaceChildren(...linkify(S.doc.metadata.attribution), " " + U("attribution_tail")); }
+function renderModels() { for (const id of ["M1", "M2"]) { const m = S.doc.metadata.models[id]; $("ex-" + id).textContent = m.name + ". " + m.description + (m.limit ? ". " + m.limit : "") + "."; } }
+function renderDomLine() {
+  const d = S.doc.metadata.domain, sealed = d.split_role === "sealed_final";
+  $("domline").replaceChildren(h("b", {}, d.id), h("span", { class: "pn" }, d.protein_name + " · " + d.length + " " + U("residues")), h("span", { class: "badge" + (sealed ? " sealed" : "") }, term(sealed ? "sealed" : "held_out_fold", d.label)));
+}
+function renderInfo() {
+  const m = S.doc.metadata, d = m.domain, p = m.predictions, nb = m.numbering, sealed = d.split_role === "sealed_final";
+  const kind = p.kind === "out_of_fold" ? tpl(U("out_of_fold_text"), { bundle: d.bundle_id, fold: p.outer_fold }) : U("final_model_text");
+  $("info").replaceChildren(
+    h("div", {}, h("b", {}, d.id), " · ", d.protein_name, " · ", d.source_organism, " · UniProt ", d.uniprot_accession || "n/a", " · " + U("pdb") + " ", d.pdb, " chain ", d.pdb_chain, " · ", d.length, " " + U("residues")),
+    h("div", {}, U("shown") + ": ", h("b", {}, d.n_variants_shown), " " + U("variants_shown") + " (", d.n_positions, " positions); " + U("withheld_not_in_file") + ": ", h("b", {}, d.n_variants_withheld), "; " + U("assay_total") + " ", d.n_variants_assay_total, ". " + U("badge") + ": ",
+      h("span", { class: "badge" + (sealed ? " sealed" : "") }, term(sealed ? "sealed" : "held_out_fold", d.label)), "."),
+    h("div", {}, U("predictions_are") + ": ", kind, ". " + U("pdb_numbering") + ": ", nb.numbering_mismatches_checked ? U("checked") + ", " + nb.numbering_mismatch_count + " " + U("mismatches") : U("not_checked"), "."),
+    null);
+}
+
+// ---------- ranges ----------
+// domain range: min and max over all shown variants of this domain
+function computeRanges(doc) {
+  const V = doc.variants, mm = (f) => { let lo = Infinity, hi = -Infinity; for (const v of V) { const x = f(v); if (x < lo) lo = x; if (x > hi) hi = x; } return [lo, hi]; };
+  return { measured: mm((v) => v.measured), m1: mm((v) => v.m1_prediction), m2: mm((v) => v.m2_prediction), r1: mm((v) => v.m1_residual), r2: mm((v) => v.m2_residual) };
+}
+function ctx(value, range, template) {                // a value in context: one bar; the range and the place within it are its tooltip (and its aria-label), not text on the page
+  if (value == null || !range) return null;
+  const [lo, hi] = range, ok = hi > lo, pct = ok ? Math.round(Math.max(0, Math.min(1, (value - lo) / (hi - lo))) * 100) : 0;
+  const txt = ok ? tpl(template || S.gloss.context.template, { min: f2(lo), max: f2(hi), pct }) : S.gloss.context.single;
+  return h("span", { class: "track", role: "img", tabindex: "0", title: txt, "aria-label": txt }, ok ? h("i", { style: "left:" + pct + "%" }) : null);
+}
+
+// ---------- sequence strip ----------
+const pdbLabel = (p) => (p.pdb_resnum == null ? "–" : p.pdb_resnum + (p.pdb_icode || ""));
+function metric(p) { if (S.color === "measured") return p.measured_mean; const k = S.model.toLowerCase(); return S.color === "predicted" ? p[k + "_predicted_mean"] : p[k + "_mean_error"]; }
+function extent() {
+  const P = S.doc.positions, k = S.model.toLowerCase();
+  if (S.color === "error") { const m = Math.max(...P.map((p) => Math.abs(p[k + "_mean_error"] ?? 0))); return [-m, m]; }
+  const vals = P.flatMap((p) => [p.measured_mean, p[k + "_predicted_mean"]]).filter((v) => v != null); return [Math.min(...vals), Math.max(...vals)];   // one scale for measured and predicted, so they compare
+}
+const colour = (v, lo, hi) => (S.color === "error" ? ramp(DIV(), (v - lo) / (hi - lo)) : ramp(VIR(), (v - lo) / (hi - lo)));
+const fraction = (p) => (p.n_out_of_range > 0 ? p.n_out_of_range + "/" + p.n_variants : "map");        // "map" only for a numbering mismatch with no flagged variant
+function flagText(p) { return p.flag_reasons.map((r) => r === "out_of_dynamic_range" ? p.n_out_of_range + " of " + p.n_variants + " shown variants near the assay limit (implied ΔG below " + f2(S.gloss.numbers.near_limit_low) + " or above " + S.gloss.numbers.near_limit_high + " kcal/mol)" : "PDB numbering mismatch").join("; "); }
+const whyEmpty = () => (S.doc.metadata.domain.n_variants_withheld > 0 ? U("no_variant_dev") : U("no_variant_assay"));
+
+function renderStrip() {
+  const G = S.gloss, P = S.doc.positions, [lo, hi] = extent(), strip = $("strip"); strip.replaceChildren(); $("stripcol").style.setProperty("--strip-cols", Math.ceil(P.length / LAYOUT.strip.rows));
+  const opt = G.colour_by.find((o) => o.id === S.color), err = S.color === "error", R = S.R;
+  const name = opt.label + (S.color === "measured" ? "" : " (" + S.model + ")");
+  $("legend").replaceChildren(
+    h("div", {}, h("b", {}, name), ": ", err ? tpl(G.legend.error, { lo: f2(lo), hi: f2(hi) }) : tpl(G.legend.value, { lo: f2(lo), hi: f2(hi) })),
+    h("div", { class: "bar" }, h("span", {}, f2(lo)), h("span", { id: "bar", style: "background:" + gradient(err ? DIV() : VIR()) }), h("span", {}, f2(hi) + " " + G.ui.units)));
+  for (const p of P) {
+    const v = metric(p), empty = p.n_variants === 0 || v == null, sel = S.pos === p.pos;
+    const cell = h("div", { class: "cell" + (empty ? " hatch" : ""), style: empty ? null : "background:" + colour(v, lo, hi) });
+    const mutLetter = sel && S.mut ? S.mut : null;
+    const label = G.ui.position + " " + p.pos + ", " + G.ui.pdb + " " + pdbLabel(p) + ", " + G.ui.wild_type + " " + p.wt_aa + " (" + aaName(p.wt_aa) + "), " + (empty ? whyEmpty() : name + " " + f2(v)) + (p.flagged ? ", " + termOf("flagged").label + ": " + flagText(p) : "");
+    strip.append(h("button", { class: "col", type: "button", "aria-pressed": String(sel), "aria-label": label, title: label, "data-pos": p.pos, onclick: () => choosePos(p.pos) },
+      h("span", { class: "wt" }, p.wt_aa), cell, h("span", { class: "flag" }, p.flagged ? [h("span", {}, "▲"), h("span", { class: "fr" }, fraction(p))] : ""), h("span", { class: "num" }, pdbLabel(p)),
+      h("span", { class: "mut" + (mutLetter ? "" : " empty") }, mutLetter || (sel && p.n_variants > 0 ? "?" : ""))));
+  }
+}
+$("strip").addEventListener("keydown", (ev) => {
+  const cols = [...$("strip").children], i = cols.indexOf(document.activeElement); if (i < 0) return;
+  const j = ev.key === "ArrowRight" ? i + 1 : ev.key === "ArrowLeft" ? i - 1 : ev.key === "Home" ? 0 : ev.key === "End" ? cols.length - 1 : null;
+  if (j != null && cols[j]) { ev.preventDefault(); cols[j].focus(); }
+});
+function choosePos(p, from3d) { S.pos = p; S.mut = null; S.zoom3d = !from3d; refresh(); S.zoom3d = false; const c = document.querySelector('.col[data-pos="' + p + '"]'); if (c) c.focus({ preventScroll: true }); }
+function chooseMut(a) { S.mut = S.mut === a ? null : a; refresh(); const c = document.querySelector('.col[data-pos="' + S.pos + '"]'); if (c) c.focus({ preventScroll: true }); }
+
+// ---------- detail ----------
+const isModified = (p) => ((S.doc.metadata.numbering || {}).modified_residues_used || []).some((x) => x.pos === p.pos);
+const variantAt = (pos, mut) => (S.doc && pos ? S.doc.variants.find((v) => v.pos === pos && v.mut_aa === mut) : null);
+// ---------- substitution table: the 19 possible substitutions at the selected position, from the data file; the columns follow the chosen model ----------
+function renderTable() {
+  const G = S.gloss, box = $("subst"), sec = $("subst-sec"); box.replaceChildren(); sec.hidden = !S.pos; if (!S.pos) return;
+  const p = S.doc.positions[S.pos - 1], k = S.model.toLowerCase(), M = S.model, pl = S.doc.metadata.predictions.kind === "out_of_fold" ? G.ui.out_of_fold_pred : G.ui.final_model_pred, rows = [];
+  for (const a of AAS) {
+    if (a === p.wt_aa) continue; const v = variantAt(S.pos, a), btn = h("button", { type: "button", class: "mutbtn", title: aaName(a) + " (" + a + ")", disabled: !v, "aria-pressed": String(S.mut === a), onclick: () => chooseMut(a) }, a);
+    if (!v) { rows.push(h("tr", { "data-mut": a }, h("td", {}, btn), h("td", { class: "none", colspan: "5" }, G.ui.table_no_variant))); continue; }
+    const sp = v[k + "_ensemble_spread"];
+    rows.push(h("tr", { "data-mut": a, "aria-selected": String(S.mut === a) }, h("td", {}, btn), h("td", { class: "val" }, f2(v.measured)), h("td", { class: "val" }, f2(v[k + "_prediction"])), h("td", { class: "val" }, f2(v[k + "_residual"])),
+      h("td", { class: "val" }, sp == null ? G.ui.spread_not_saved : sp.toFixed(2)), h("td", { class: v.out_of_range ? "flagged" : "" }, v.out_of_range ? G.ui.yes + " (" + v.out_of_range_side + ")" : G.ui.no)));
+  }
+  box.append(h("table", {}, h("caption", { class: "vh" }, G.ui.h_table + ": " + S.doc.metadata.domain.id + " " + G.ui.position + " " + p.pos),
+    h("thead", {}, h("tr", {}, h("th", { scope: "col" }, G.ui.th_mutant), h("th", { scope: "col" }, G.ui.measured + " (" + G.ui.units + ")"), h("th", { scope: "col" }, pl + ", " + M + " (" + G.ui.units + ")"),
+      h("th", { scope: "col" }, G.ui.error + ", " + M + " (" + G.ui.measured.toLowerCase() + " − " + G.ui.prediction + ", " + G.ui.units + ")"), h("th", { scope: "col" }, G.ui.ensemble_spread + ", " + M), h("th", { scope: "col" }, G.ui.th_flag))), h("tbody", {}, rows)));
+}
+const DET = { open: false };                         // the Details toggle stays as it was left while the owner clicks on
+function detailsBox(label, rows) {
+  const d = h("details", { class: "more" }, h("summary", {}, label), h("dl", {}, ...rows)); d.open = DET.open;
+  d.addEventListener("toggle", () => { DET.open = d.open; document.querySelectorAll("details.more").forEach((x) => { if (x.open !== d.open) x.open = d.open; }); });
+  return d;
+}
+const badge = (text, tip) => h("div", {}, h("span", { class: "fbadge", title: tip, tabindex: "0" }, "▲ " + text));
+function renderDetail() {
+  renderTable();
+  const G = S.gloss, pp = $("pos-panel"), vp = $("var-panel"); vp.replaceChildren();
+  if (!S.pos) { pp.replaceChildren(h("p", { class: "note" }, G.ui.click_position)); return; }
+  const p = S.doc.positions[S.pos - 1], m = S.doc.metadata, k = S.model.toLowerCase(), R = S.R, none = G.ui.withheld, M = S.model, pm = m.position_means;
+  const pr = k === "m1" ? R.m1 : R.m2, rr = k === "m1" ? R.r1 : R.r2, flagLabel = termOf("flagged").label;
+  const tip = (text, label) => h("span", { class: "term", title: text, tabindex: "0" }, label);
+  const num = (cls, f, x) => h("span", { class: "pv " + cls, "data-f": f }, x == null ? none : f2(x));
+  const row = (dt, cls, f, x, bar) => [h("dt", {}, dt), h("dd", {}, num(cls, f, x), x == null ? null : h("span", { class: "u" }, G.ui.units), bar)];
+  const flaggedSite = p.flagged || p.n_out_of_range > 0;
+  pp.replaceChildren(...[
+    h("h3", { style: "margin:0" }, term("position"), " ", p.pos, " · ", term("pdb_residue", G.ui.pdb), " ", p.pdb_chain, " ", pdbLabel(p), " · ", term("wild_type"), " ", h("span", { class: "wt" }, p.wt_aa), h("span", { class: "sm" }, " (" + aaName(p.wt_aa) + ")")),
+    flaggedSite ? badge(G.ui.flagged_site + (p.n_out_of_range > 0 ? " " + fraction(p) : ""), flagText(p)) : null,
+    h("dl", {},
+      ...row(tip(pm && pm.note ? pm.note : U("position_means_missing"), G.ui.measured_mean), "mid", "measured_mean", p.measured_mean, ctx(p.measured_mean, R.measured)),
+      ...row(term("predicted", G.ui.predicted_mean + ", " + M), "mid", "predicted_mean", p[k + "_predicted_mean"], ctx(p[k + "_predicted_mean"], pr)),
+      ...row(term("error", G.ui.error + ", " + M), "mid", "error_mean", p[k + "_mean_error"], ctx(p[k + "_mean_error"], rr, G.context.residual)),
+      h("dt", {}, term("rsa")), h("dd", {}, p.rsa == null ? h("span", { class: "sm", "data-f": "rsa" }, isModified(p) ? G.ui.rsa_modified : "n/a") : [h("span", { class: "pv small", "data-f": "rsa" }, p.rsa.toFixed(2)), ctx(p.rsa, [0, 1], G.context.rsa)]),
+      h("dt", {}, term("neighbours")), h("dd", {}, h("span", { class: "pv small", "data-f": "neighbours" }, p.neighbours_5A.length))),
+    detailsBox(G.ui.details_label, [
+      h("dt", {}, G.ui.variants_at_position), h("dd", { "data-f": "variants_at_position" }, p.n_variants === 0 ? G.ui.withheld : p.n_variants + "; " + p.n_out_of_range + " " + G.ui.flagged_word),
+      h("dt", {}, term("flagged", G.ui.flagged_site)), h("dd", { class: p.flagged ? "oor" : "", "data-f": "flagged_site" }, p.flagged ? G.ui.yes + ": " + flagText(p) : G.ui.no)])].filter((x) => x != null));
+  const row2 = h("div", { id: "muts", role: "group", "aria-label": G.ui.choose_mutant });
+  for (const a of AAS) { const v = variantAt(S.pos, a); row2.append(h("button", { type: "button", disabled: !v, "aria-pressed": String(S.mut === a), title: a === p.wt_aa ? G.ui.wild_type + ": " + aaName(a) + " (" + a + ")" : aaName(a) + " (" + a + ")" + (v ? "" : ": " + G.ui.no_variant_assay), onclick: () => chooseMut(a) }, a)); }
+  vp.append(h("h3", { style: "margin:0" }, term("mutant", G.ui.choose_mutant)), row2);
+  const v = variantAt(S.pos, S.mut); if (!v) { vp.append(h("p", { class: "note" }, G.ui.greyed)); return; }
+  const pred = m.predictions, oof = pred.kind === "out_of_fold", kindText = oof ? G.ui.rank_badge_dev : G.ui.rank_badge_sealed, spreadTxt = (x) => (x == null ? G.ui.spread_not_saved : x.toFixed(2));
+  const spreadTip = m.ensemble_spread.available ? m.ensemble_spread.definition : m.ensemble_spread.note;
+  const predCell = (name, kk, rng) => h("div", { class: "pcell" },
+    h("span", { class: "lab" }, term("predicted", name), " ", h("span", {}, kindText)), num("mid", kk + "_prediction", v[kk + "_prediction"]), ctx(v[kk + "_prediction"], rng),
+    h("span", { class: "res" }, term("error", G.ui.residual_label), " ", h("span", { "data-f": kk + "_residual" }, f2(v[kk + "_residual"]))));
+  vp.append(...[
+    h("h3", { class: "vname" }, h("span", { class: "vlab" }, G.ui.variant + " "), h("span", { class: "vn" }, v.mutant), h("span", { class: "vsub" }, " " + aaName(v.wt_aa) + " (" + v.wt_aa + ") → " + aaName(v.mut_aa) + " (" + v.mut_aa + ")")),
+    v.out_of_range ? badge(G.ui.flagged_variant + " (" + v.out_of_range_side + ")", flagLabel) : null,
+    h("div", { id: "pstrip" },
+      h("div", { class: "pcell" }, h("span", { class: "lab" }, term("measured", G.ui.measured)), num("big", "measured", v.measured), ctx(v.measured, R.measured), h("span", { class: "res" }, G.ui.units + ", " + G.ui.higher_more_stable)),
+      predCell("M1", "m1", R.m1), predCell("M2", "m2", R.m2)),
+    h("p", { class: "note resline" }, G.ui.residual_line),
+    detailsBox(G.ui.details_label, [
+      h("dt", {}, tip(spreadTip, "M1 " + G.ui.ensemble_spread)), h("dd", { "data-f": "m1_ensemble_spread" }, spreadTxt(v.m1_ensemble_spread)),
+      h("dt", {}, tip(spreadTip, "M2 " + G.ui.ensemble_spread)), h("dd", { "data-f": "m2_ensemble_spread" }, spreadTxt(v.m2_ensemble_spread)),
+      h("dt", {}, term("flagged", G.ui.flagged_variant)), h("dd", { class: v.out_of_range ? "oor" : "", "data-f": "flagged_variant" }, v.out_of_range ? G.ui.yes + " (" + v.out_of_range_side + "): " + flagLabel : G.ui.inside)])].filter((x) => x != null));
+}
+
+// ---------- ranking panels: highest predicted value first; every number comes from the domain file or viewer/data/ranking.json, every word from glossary.json ----------
+function renderRankCtl() {
+  const G = S.gloss, c = $("rank-ctl"); c.replaceChildren();
+  const f = h("fieldset", {}, h("legend", {}, G.ui.rank_filter));
+  for (const [v, t] of [["exclude", G.ui.rank_flag_exclude], ["include", G.ui.rank_flag_include]]) f.append(h("span", { class: "opt" }, h("label", {}, h("input", { type: "radio", name: "rankflag", value: v, checked: (v === "include") === RK.include, onchange: () => { RK.include = v === "include"; renderRanking(); writeHash(); } }), " " + t)));
+  const r = h("fieldset", {}, h("legend", {}, G.ui.rank_rows_label)), sel = h("select", { id: "rank-rows", "aria-label": G.ui.rank_rows_label, onchange: (ev) => { RK.rows = ev.target.value; renderRanking(); } });
+  for (const v of ["10", "20", "50", "k"]) sel.append(h("option", { value: v, selected: v === RK.rows }, v === "k" ? G.ui.rank_rows_k : v));
+  r.append(sel); c.append(f, r);
+}
+async function pickVariant(dom, pos, mut) {
+  if (dom !== S.dom) await selectDomain(dom, pos, mut); else { S.pos = pos; S.mut = mut; S.zoom3d = true; refresh(); S.zoom3d = false; }
+  $("viz").scrollIntoView({ block: "start" });
+}
+function rankTable(rows, o) {
+  const G = S.gloss, M = S.model, pl = o.sealed ? G.ui.final_model_pred : G.ui.out_of_fold_pred;
+  const body = rows.map((r, i) => h("tr", { "data-mut": r.mutant, "data-domain": r.domain }, h("td", { class: "val" }, i + 1), o.global ? h("td", {}, r.domain) : null,
+    h("td", {}, h("button", { type: "button", class: "mutbtn rk", title: G.ui.rank_open, "aria-label": G.ui.rank_open + ": " + r.domain + " " + r.mutant, onclick: () => pickVariant(r.domain, r.pos, r.mutant.slice(-1)) }, r.mutant)),
+    h("td", { class: "val" }, f2(r.prediction)), h("td", { class: "val sp" }, r.spread == null ? G.ui.spread_not_saved : r.spread.toFixed(2)), h("td", { class: "val" }, f2(r.measured)),
+    h("td", { class: r.flagged ? "flagged" : "" }, r.flagged ? G.ui.yes + " (" + r.side + ")" : G.ui.no)));
+  return h("table", {}, h("caption", { class: "vh" }, o.caption), h("thead", {}, h("tr", {}, h("th", { scope: "col" }, G.ui.th_rank), o.global ? h("th", { scope: "col" }, G.ui.th_domain) : null, h("th", { scope: "col" }, G.ui.th_mutant),
+    h("th", { scope: "col" }, pl + ", " + M + " (" + G.ui.units + ")"), h("th", { scope: "col" }, G.ui.th_spread + ", " + M), h("th", { scope: "col" }, G.ui.measured + " (" + G.ui.units + ")"), h("th", { scope: "col" }, G.ui.th_flag))), h("tbody", {}, body));
+}
+const rankBadge = (sealed, text) => h("span", { class: "badge" + (sealed ? " sealed" : "") }, term(sealed ? "sealed" : "held_out_fold", text));
+function renderRanking() {
+  if (!S.doc || !S.gloss) return; const G = S.gloss, R = S.ranking, M = S.model, k = M.toLowerCase(), sub = RK.include ? "all" : "unflagged", subText = RK.include ? G.ui.rank_subset_all : G.ui.rank_subset_unflagged;
+  const sig = [S.dom, M, sub, RK.rows, R ? 1 : 0].join("|"); if (sig === RK.sig) return; RK.sig = sig;
+  const box = $("rank-domain"), gbox = $("rank-global"), gsec = $("globalbox");
+  if (!R) { box.replaceChildren(h("p", { class: "note" }, G.ui.rank_unavailable)); gbox.replaceChildren(); gsec.hidden = true; return; } gsec.hidden = false;
+  const d = S.doc.metadata.domain, sealed = d.split_role === "sealed_final", rec = R.recall[d.id][M][sub];
+  const V = S.doc.variants.filter((v) => RK.include || !v.out_of_range).sort((a, b) => b[k + "_prediction"] - a[k + "_prediction"] || a.pos - b.pos || AAS.indexOf(a.mut_aa) - AAS.indexOf(b.mut_aa));
+  const shown = Math.min(V.length, RK.rows === "k" ? rec.k : +RK.rows);
+  const rows = V.slice(0, shown).map((v) => ({ domain: d.id, mutant: v.mutant, pos: v.pos, prediction: v[k + "_prediction"], spread: v[k + "_ensemble_spread"], measured: v.measured, flagged: v.out_of_range, side: v.out_of_range_side }));
+  const cap = tpl(G.ui.rank_domain_h, { domain: d.id, model: M });
+  box.replaceChildren(h("h3", {}, cap, rankBadge(sealed, d.label)), h("p", { class: "note", id: "rank-recall" }, term("top_k_recall"), ": ", tpl(G.ui.rank_recall_value, { recall: rec.recall.toFixed(3), k: rec.k, n: rec.n, subset: subText })),
+    h("p", { class: "note", id: "rank-showing" }, tpl(G.ui.rank_showing, { shown, n: V.length, subset: subText })), V.length ? rankTable(rows, { caption: cap, sealed }) : h("p", { class: "note" }, G.ui.rank_none));
+  gbox.replaceChildren();
+  for (const role of ["dev_oof", "sealed_final"]) {
+    const sl = role === "sealed_final", list = R.global_lists[role][M][sub], mean = R.recall_mean[role][M][sub], c = R.counts[role], title = sl ? G.ui.group_sealed : G.ui.group_dev;
+    gbox.append(h("div", { id: "rank-g-" + role }, h("h3", {}, title, rankBadge(sl, sl ? G.ui.rank_badge_sealed : G.ui.rank_badge_dev)),
+      h("p", { class: "note" }, tpl(G.ui.rank_global_note, { rows: list.length, domains: c.domains, variants: RK.include ? c.variants : c.unflagged, subset: subText })),
+      h("p", { class: "note", id: "rank-gm-" + role }, term("top_k_recall"), ": ", tpl(G.ui.rank_global_recall, { domains: mean.domains, model: M, subset: subText, mean: mean.recall_mean.toFixed(3), sd: mean.recall_sd.toFixed(3) })),
+      rankTable(list.map((r) => Object.assign({}, r, { spread: r.ensemble_spread })), { global: true, sealed: sl, caption: title })));
+  }
+}
+
+// ---------- validation panel: every number is copied from viewer/data/validation.json (saved results), every word comes from glossary.json, the limits come from the domain file ----------
+const SVGNS = "http://www.w3.org/2000/svg", REGS = ["A", "B", "C"], VAL = { unc: "fold" }, VSIG = { a: "", b: "", c: "", s: "" };
+function sv(tag, attrs, ...kids) { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v != null && v !== false) e.setAttribute(k, v); for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c))); return e; }
+const fs = (x, nd) => (x < 0 ? "−" : "") + Math.abs(x).toFixed(nd), X2 = (v) => v.toFixed(2);
+function plainTable(head, rows, cls) { return h("table", { class: cls || null }, h("thead", {}, h("tr", {}, head.map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c, i) => h("td", { class: i > 1 || typeof c === "number" ? "val" : "" }, c)))))); }
+function renderValCtl() {
+  const G = S.gloss, c = $("val-ctl"); c.replaceChildren(); const f = h("fieldset", {}, h("legend", {}, G.ui.val_unc_label));
+  for (const [v, t] of [["fold", G.ui.val_unc_fold], ["domain", G.ui.val_unc_domain], ["seed", G.ui.val_unc_seed]]) f.append(h("span", { class: "opt" }, h("label", {}, h("input", { type: "radio", name: "valunc", value: v, checked: v === VAL.unc, onchange: () => { VAL.unc = v; renderValidation(); } }), " " + t)));
+  c.append(f);
+}
+function uncRange(c, unc) {                                           // the bar ends for one cell, or null when that kind of spread was not saved for it
+  if (unc === "fold") return c.fold_min == null ? null : [c.fold_min, c.fold_max];
+  if (unc === "domain") return [c.rho_mean - c.rho_sd, c.rho_mean + c.rho_sd];
+  return c.seed_sd == null ? null : [c.rho_mean - c.seed_sd, c.rho_mean + c.seed_sd];
+}
+function marker(rg) { return rg === "A" ? sv("circle", { class: "mk", r: LAYOUT.marker.circleR }) : rg === "B" ? sv("rect", { class: "mk", x: -LAYOUT.marker.squareHalf, y: -LAYOUT.marker.squareHalf, width: LAYOUT.marker.squareSide, height: LAYOUT.marker.squareSide }) : sv("path", { class: "mk", d: "M0,-" + LAYOUT.marker.diamond + " L" + LAYOUT.marker.diamond + ",0 L0," + LAYOUT.marker.diamond + " L-" + LAYOUT.marker.diamond + ",0 Z" }); }
+function axisChart(o) {                                               // a horizontal dot-and-bar chart: rows (labels) x groups; returns the svg
+  const C = LAYOUT.chart, W = C.width, L = o.left, Rm = C.rightPad, T = C.topPad, band = o.band, H = T + band * o.rows.length + C.belowRows, pw = W - L - Rm, xs = (v) => L + Math.max(o.lo, Math.min(o.hi, v)) / (o.hi - o.lo) * pw - 0;
+  const svg = sv("svg", { class: "vsvg", viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": o.aria, "data-set": o.set, "data-kind": o.kind, "data-lo": o.lo, "data-hi": o.hi, "data-left": L, "data-width": pw });
+  for (const t of o.ticks) svg.append(sv("line", { class: "grid", x1: X2(xs(t)), x2: X2(xs(t)), y1: T, y2: H - C.axisFromBottom }), sv("text", { class: "muted", x: X2(xs(t)), y: H - C.tickLabelFromBottom, "text-anchor": "middle" }, t.toFixed(o.nd)));
+  svg.append(sv("line", { class: "axis", x1: L, x2: W - Rm, y1: H - C.axisFromBottom, y2: H - C.axisFromBottom }), sv("text", { x: L + pw / 2, y: H - C.xTitleFromBottom, "text-anchor": "middle" }, o.xlabel));
+  o.rows.forEach((r, i) => {
+    svg.append(sv("text", { x: L - C.rowLabelGap, y: T + band * i + band / 2 + C.rowLabelDy, "text-anchor": "end" }, r.label));
+    r.pts.forEach((q, k) => {
+      const y = T + band * i + o.y0 + k * o.dy, g = sv("g", { class: "pt " + q.cls, "data-set": o.set, "data-method": r.id, "data-group": q.group, "data-value": String(q.v), "data-x": X2(xs(q.v)), "data-y": X2(y), "data-lo": q.bar ? String(q.bar[0]) : null, "data-hi": q.bar ? String(q.bar[1]) : null, "data-x1": q.bar ? X2(xs(q.bar[0])) : null, "data-x2": q.bar ? X2(xs(q.bar[1])) : null });
+      if (q.bar) g.append(sv("line", { class: "wh", x1: X2(xs(q.bar[0])), x2: X2(xs(q.bar[1])), y1: y, y2: y }), sv("line", { class: "cap", x1: X2(xs(q.bar[0])), x2: X2(xs(q.bar[0])), y1: y - C.capHalf, y2: y + C.capHalf }), sv("line", { class: "cap", x1: X2(xs(q.bar[1])), x2: X2(xs(q.bar[1])), y1: y - C.capHalf, y2: y + C.capHalf }));
+      const m = marker(q.group); m.setAttribute("transform", "translate(" + X2(xs(q.v)) + "," + X2(y) + ")"); g.append(m, sv("title", {}, q.tip)); svg.append(g);
+    });
+    if (r.note) svg.append(sv("text", { class: "muted", x: X2(xs(r.noteAt)) + C.noteGap, y: T + band * i + band / 2 + C.rowLabelDy }, r.note));
+  });
+  return svg;
+}
+function legend() { return h("div", { class: "vleg" }, ...REGS.map((rg) => h("span", {}, h("span", { class: "vg rg" + rg }, rg === "A" ? "●" : rg === "B" ? "■" : "◆"), " " + U("val_regime_" + rg)))); }
+function regimeChart(set, cells, methods, unc, xlabel) {
+  const rows = methods.map((m) => ({ id: m.id, label: m.label, pts: REGS.map((rg) => { const c = cells[m.id][rg], bar = uncRange(c, unc); return { group: rg, cls: "rg" + rg, v: c.rho_mean, bar, tip: m.label + ", " + U("val_regime_" + rg) + ": " + fs(c.rho_mean, 4) }; }) }));
+  return axisChart({ set, kind: "regime", rows, lo: 0, hi: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], nd: 1, left: LAYOUT.chart.regime.left, band: LAYOUT.chart.regime.band, y0: LAYOUT.chart.regime.y0, dy: LAYOUT.chart.regime.dy, xlabel, aria: U("val_" + set + "_title") + ": " + xlabel });
+}
+function valTables(set, cells, methods, sealed, after) {
+  const head = sealed ? [U("val_th_method"), U("val_th_regime"), U("val_th_rho"), U("val_th_rhosd"), U("val_th_recall"), U("val_th_domains"), U("val_th_variants")] : [U("val_th_method"), U("val_th_regime"), U("val_th_rho"), U("val_th_rhosd"), U("val_th_fold"), U("val_th_seed"), U("val_th_recall"), U("val_th_domains")];
+  const rows = methods.flatMap((m) => REGS.map((rg) => { const c = cells[m.id][rg]; return sealed ? [m.label, rg, fs(c.rho_mean, 4), fs(c.rho_sd, 4), fs(c.recall_mean, 4), String(c.domains), String(c.variants)] : [m.label, rg, fs(c.rho_mean, 4), fs(c.rho_sd, 4), fs(c.fold_min, 4) + " " + U("val_to") + " " + fs(c.fold_max, 4), c.seed_sd == null ? U("val_na") : fs(c.seed_sd, 5), fs(c.recall_mean, 4), String(c.domains)]; }));
+  return h("details", {}, h("summary", {}, U("val_table_summary")), plainTable(head, rows, "vtab"), after || null);
+}
+function renderValRegimes() {
+  const G = S.gloss, V = S.val, unc = VAL.unc, dev = V.dev, sealed = V.sealed, MD = V.methods, MS = MD.filter((m) => m.id === "M1" || m.id === "M2");
+  const note = (k, id) => h("p", { class: "note", id: id }, G.ui["val_note_" + k]);
+  const devP = h("div", { id: "val-dev", class: "vcol" }, h("h3", {}, G.ui.val_dev_title, h("span", { class: "badge" }, term("held_out_fold", G.ui.val_badge_dev))), legend(), regimeChart("dev", dev.cells, MD, unc, G.ui.val_x_dev), h("p", { class: "note", id: "val-scoring" }, G.ui.val_scoring), unc === "fold" ? null : note(unc, "val-unc-note"),
+    unc === "seed" ? h("p", { class: "note", id: "val-na-dev" }, G.ui.val_na_dev_seed) : null, valTables("dev", dev.cells, MD, false, h("p", { class: "note", id: "val-baselines" }, G.ui.val_baselines)),
+    h("p", { class: "lim", id: "val-caveat" }, G.ui.val_caveat));
+  const sealP = h("div", { id: "val-sealed", class: "vcol" }, h("h3", {}, G.ui.val_sealed_title, h("span", { class: "badge sealed" }, term("sealed", G.ui.rank_badge_sealed))), legend(), regimeChart("sealed", sealed.cells, MS, unc, G.ui.val_x_sealed), unc === "domain" ? note("domain", "val-unc-note-sealed") : null,
+    h("p", { class: "note", id: "val-sealed-text" }, tpl(G.ui.val_sealed_text, { a: sealed.cells.M1.A.variants, b: sealed.cells.M1.B.variants, c: sealed.cells.M1.C.variants, d: sealed.cells.M1.C.domains })), valTables("sealed", sealed.cells, MS, true));
+  $("val-figs").replaceChildren(devP, sealP);
+  const rows = MD.map((m) => { const g = dev.gap[m.id], zero = m.id === "B1" || m.id === "B2"; return { id: m.id, label: m.label, pts: [{ group: "A", cls: "pt", v: g.gap, bar: [g.lo, g.hi], tip: m.label + ": " + fs(g.gap, 4) }], note: zero ? G.ui.val_gap_zero : null, noteAt: LAYOUT.chart.gap.noteAt }; });
+  const gapSvg = axisChart({ set: "gap", kind: "gap", rows, lo: 0, hi: 0.15, ticks: [0, 0.05, 0.1, 0.15], nd: 2, left: LAYOUT.chart.gap.left, band: LAYOUT.chart.gap.band, y0: LAYOUT.chart.gap.y0, dy: LAYOUT.chart.gap.dy, xlabel: G.ui.val_x_gap, aria: G.ui.val_gap_title });
+  const gt = h("details", {}, h("summary", {}, G.ui.val_table_summary), plainTable([G.ui.val_th_method, G.ui.val_th_gap, G.ui.val_th_lo, G.ui.val_th_hi], MD.map((m) => [m.label, fs(dev.gap[m.id].gap, 4), fs(dev.gap[m.id].lo, 4), fs(dev.gap[m.id].hi, 4)]), "vtab"));
+  $("val-gaps").replaceChildren(h("div", { id: "val-gap-dev" }, h("h3", {}, G.ui.val_gap_title, h("span", { class: "badge" }, term("held_out_fold", G.ui.val_badge_dev))), gapSvg, h("p", { class: "note", id: "val-gap-text" }, tpl(G.ui.val_gap_text, { n: V.n_bootstrap })), h("p", { class: "note", id: "val-gap-zero" }, G.ui.val_gap_zero_note), gt));
+}
+function renderValScatter() {
+  const G = S.gloss, d = S.doc.metadata.domain, sealed = d.split_role === "sealed_final", M = S.model, k = M.toLowerCase(), pd = S.val.per_domain[d.id][M], V = S.doc.variants, pl = sealed ? G.ui.final_model_pred : G.ui.out_of_fold_pred;
+  let mn = Infinity, mx = -Infinity; for (const v of V) for (const x of [v.measured, v[k + "_prediction"]]) { if (x < mn) mn = x; if (x > mx) mx = x; }
+  const lo = Math.floor(mn * 2) / 2, hi = Math.ceil(mx * 2) / 2, SC = LAYOUT.scatter, Wd = SC.width, L = SC.left, T = SC.top, size = SC.size, sx = (x) => L + (x - lo) / (hi - lo) * size, sy = (y) => T + size - (y - lo) / (hi - lo) * size, step = hi - lo > SC.wideRange ? SC.stepWide : SC.stepNarrow;
+  const svg = sv("svg", { class: "vsvg", id: "val-scatter-svg", viewBox: "0 0 " + Wd + " " + (T + size + SC.footer), width: Wd, height: T + size + SC.footer, role: "img", "aria-label": G.ui.val_scatter_h + ": " + d.id, "data-lo": lo, "data-hi": hi, "data-left": L, "data-top": T, "data-size": size, "data-n": V.length });
+  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) svg.append(sv("line", { class: "grid", x1: X2(sx(t)), x2: X2(sx(t)), y1: T, y2: T + size }), sv("line", { class: "grid", x1: L, x2: L + size, y1: X2(sy(t)), y2: X2(sy(t)) }), sv("text", { class: "muted", x: X2(sx(t)), y: T + size + SC.xTickBelow, "text-anchor": "middle" }, t.toFixed(1)), sv("text", { class: "muted", x: L - SC.yTickGap, y: X2(sy(t) + SC.yTickDy), "text-anchor": "end" }, t.toFixed(1)));
+  svg.append(sv("rect", { class: "axis", x: L, y: T, width: size, height: size }), sv("line", { class: "diag", x1: L, y1: T + size, x2: L + size, y2: T }), sv("text", { x: L + size / 2, y: T + size + SC.xTitleBelow, "text-anchor": "middle" }, G.ui.val_x_scatter), sv("text", { x: SC.yTitleX, y: T + size / 2, "text-anchor": "middle", transform: "rotate(-90 " + SC.yTitleX + " " + (T + size / 2) + ")" }, tpl(G.ui.val_y_scatter, { pl, model: M })));
+  for (const v of V) { const m = v.measured, p = v[k + "_prediction"]; svg.append(sv("circle", { class: "dot" + (sealed ? " sealed" : "") + (v.out_of_range ? " flag" : ""), r: SC.dotR, cx: X2(sx(m)), cy: X2(sy(p)), "data-mutant": v.mutant, "data-m": String(m), "data-p": String(p), "data-flag": v.out_of_range ? "1" : "0" })); }
+  $("val-scatter").replaceChildren(h("p", { class: "note", id: "val-scatter-cap" }, h("span", { class: "badge" + (sealed ? " sealed" : "") }, term(sealed ? "sealed" : "held_out_fold", d.label)), " ", tpl(G.ui.val_scatter_caption, { domain: d.id, model: M, n: V.length, rho: pd.rho.toFixed(3), recall: pd.recall.toFixed(3) })), ...(sealed ? [h("p", { class: "note" }, G.ui.val_scatter_sealed)] : []), svg);
+}
+function renderValIdentity() {
+  const G = S.gloss, V = S.val, I = V.identity, NM = I.null_max, d = S.doc.metadata.domain, row = I.rows.find((r) => r.domain === d.id), nrow = NM.rows.find((r) => r.domain === d.id), sum = (g, df) => I.summary.find((r) => r.group.startsWith(g) && r.definition === df);
+  const real = sum("all 2016", "id_short"), nul = sum("shuffled null", "id_short"), ID = LAYOUT.identity, W = ID.width, L = ID.left, Rm = ID.rightPad, pw = W - L - Rm, lo = 0, hi = 0.5, xs = (v) => L + (v - lo) / (hi - lo) * pw, H = ID.height, AX = H - ID.axisFromBottom;
+  const svg = sv("svg", { class: "vsvg", id: "val-id-svg", viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": G.ui.val_id_h, "data-left": L, "data-width": pw, "data-lo": lo, "data-hi": hi });
+  for (let t = 0; t <= 0.5001; t += 0.1) svg.append(sv("line", { class: "grid", x1: X2(xs(t)), x2: X2(xs(t)), y1: ID.gridTop, y2: AX }), sv("text", { class: "muted", x: X2(xs(t)), y: H - ID.tickLabelFromBottom, "text-anchor": "middle" }, t.toFixed(1)));
+  svg.append(sv("line", { class: "axis", x1: L, x2: W - Rm, y1: AX, y2: AX }), sv("text", { x: L + pw / 2, y: H - ID.xTitleFromBottom, "text-anchor": "middle" }, G.ui.val_id_x));
+  const nullBar = (n, y, role) => {                                    // the shuffled maximum over n training domains: line min to max, box 2.5th to 97.5th percentile, tick at the median
+    const r = NM.summary.find((q) => q.n_training === n && q.definition === "id_short"), x = (v) => X2(xs(v));
+    svg.append(sv("text", { x: L - ID.rowLabelGap, y: y + ID.barLabelDy, "text-anchor": "end", class: "muted" }, tpl(G.ui.val_id_nullbar, { n })),
+      sv("g", { class: "nb", "data-n": n, "data-role": role, "data-min": String(r.min), "data-q025": String(r.q025), "data-median": String(r.median), "data-q975": String(r.q975), "data-max": String(r.max), "data-xmin": x(r.min), "data-xq025": x(r.q025), "data-xmedian": x(r.median), "data-xq975": x(r.q975), "data-xmax": x(r.max), "data-y": X2(y) },
+        sv("line", { class: "nbw", x1: x(r.min), x2: x(r.max), y1: X2(y), y2: X2(y) }), sv("rect", { class: "nbb", x: x(r.q025), y: X2(y - ID.boxHalf), width: X2(xs(r.q975) - xs(r.q025)), height: ID.boxHeight }), sv("line", { class: "nbm", x1: x(r.median), x2: x(r.median), y1: X2(y - ID.medianHalf), y2: X2(y + ID.medianHalf) })));
+  };
+  [["dev_oof", G.ui.val_id_dev, ID.devLabelY, ID.devBarsY], ["sealed_final", G.ui.val_id_sealed, ID.sealedLabelY, ID.sealedBarsY]].forEach(([role, label, y0, yb]) => {
+    svg.append(sv("text", { x: L - ID.rowLabelGap, y: y0 + ID.labelDy, "text-anchor": "end" }, label)); const rs = I.rows.filter((r) => r.role === role).sort((a, b) => a.nearest_id_short - b.nearest_id_short || (a.domain < b.domain ? -1 : 1));
+    rs.forEach((r, i) => svg.append(sv("circle", { class: "idp" + (role === "sealed_final" ? " sealed" : "") + (r.domain === d.id ? " sel" : ""), r: r.domain === d.id ? ID.dotRSelected : ID.dotR, cx: X2(xs(r.nearest_id_short)), cy: X2(y0 + ((i % 5) - 2) * ID.dotStep), "data-domain": r.domain, "data-id": String(r.nearest_id_short), "data-role": role }, sv("title", {}, r.domain + ": " + fs(r.nearest_id_short, 3)))));
+    [...new Set(rs.map((r) => r.n_training_domains))].sort((a, b) => a - b).forEach((n, k) => nullBar(n, yb + ID.barStep * k, role));
+  });
+  const role = row.role === "sealed_final" ? G.ui.rank_badge_sealed : G.ui.val_badge_dev, ties = row.ties_for_nearest_id_short > 1 ? " " + tpl(G.ui.val_id_ties, { n: row.ties_for_nearest_id_short }) : "";
+  const selTxt = tpl(G.ui.val_id_sel, { domain: d.id, role, nearest: row.nearest_id_short_domain, id: fs(row.nearest_id_short, 3), idaln: fs(row.id_aln_of_that_pair, 3), tmin: fs(row.nearest_id_short_tie_min, 3), tmax: fs(row.nearest_id_short_tie_max, 3), ntrain: row.n_training_domains, med: fs(row.median_id_short_all_training, 3), aln: fs(row.nearest_id_aln, 3), nearest_aln: row.nearest_id_aln_domain }) + ties;
+  const pc = (k) => (Math.round(k / 10) / 10).toFixed(1);                // percentage of the 10,000 draws from the integer count (a tie such as 29.85 rounds up; 100 * 0.2985 in floating point would give 29.8)
+  const nullTxt = tpl(G.ui.val_id_sel_null, { n: nrow.n_training, count: nrow.null_ge_observed_id_short, draws: NM.draws, pct: pc(nrow.null_ge_observed_id_short), med: fs(nrow.null_median_id_short, 3), idaln: fs(nrow.observed_id_aln, 3), countaln: nrow.null_ge_observed_id_aln, pctaln: pc(nrow.null_ge_observed_id_aln), medaln: fs(nrow.null_median_id_aln, 3) });
+  const head = ["group", "def", "n", "min", "q25", "median", "q75", "p999", "max", "mean"].map((k) => G.ui["val_id_" + k]);
+  const tab = plainTable(head, I.summary.map((r) => [r.group, r.definition, String(r.n), fs(r.min, 3), fs(r.q25, 3), fs(r.median, 3), fs(r.q75, 3), r.p99_9 == null ? U("val_na") : fs(r.p99_9, 3), fs(r.max, 3), fs(r.mean, 3)]), "vtab");
+  const nhead = ["n", "def", "ndom", "mean", "min", "q025", "median", "q975", "q99", "max"].map((k) => G.ui["val_idn_" + k]);
+  const ntab = plainTable(nhead, NM.summary.map((r) => [String(r.n_training), r.definition, String(r.n_domains), fs(r.mean, 3), fs(r.min, 3), fs(r.q025, 3), fs(r.median, 3), fs(r.q975, 3), fs(r.q99, 3), fs(r.max, 3)]), "vtab");
+  $("val-id").replaceChildren(h("p", { class: "note", id: "val-id-note" }, G.ui.val_id_note), h("p", { class: "lim", id: "val-id-null" }, tpl(G.ui.val_id_lim, { rmean: fs(real.mean, 3), nmean: fs(nul.mean, 3) })), svg, h("p", { class: "note", id: "val-id-sel" }, selTxt), h("p", { class: "note", id: "val-id-sel-null" }, nullTxt),
+    h("details", {}, h("summary", {}, G.ui.val_table_summary), h("p", { class: "note", id: "val-id-more" }, tpl(G.ui.val_id_more, { draws: NM.draws, seed: NM.seed })), tab, h("p", { class: "note", id: "val-id-caption" }, G.ui.val_idn_caption), ntab));
+}
+function renderValStatic() {
+  const G = S.gloss, C = S.val.counts, rows = C.dev_folds.map((f) => [G.ui.val_counts_fold + " " + f.fold, String(f.domains), String(f.variants)]);
+  rows.push([G.ui.val_counts_dev, String(C.dev_domains), String(C.dev_variants)], [G.ui.val_counts_sealed, String(C.sealed_domains), String(C.sealed_C_variants)]);
+  $("val-counts").replaceChildren(plainTable([G.ui.val_counts_fold, G.ui.val_th_domains, G.ui.val_th_variants], rows, "vtab"), h("p", { class: "note", id: "val-umap" }, G.ui.val_umap));
+}
+function renderValidation() {
+  if (!S.doc || !S.gloss) return; const V = S.val;
+  if (!V) { $("val-figs").replaceChildren(h("p", { class: "note" }, U("val_unavailable"))); return; }
+  if (!VSIG.s) { VSIG.s = "1"; renderValStatic(); }
+  if (VSIG.a !== VAL.unc) { VSIG.a = VAL.unc; renderValRegimes(); }
+  const sb = S.dom + "|" + S.model; if (VSIG.b !== sb) { VSIG.b = sb; renderValScatter(); } if (VSIG.c !== S.dom) { VSIG.c = S.dom; renderValIdentity(); }
+}
+
+// ---------- 3D panel (3Dmol.js vendored in lib/; the structure file is the trimmed copy named in the data file) ----------
+// A residue is identified only by the chain, residue number and insertion code stored in the data file (positions[].pdb_chain, pdb_resnum, pdb_icode); no fixed chain, no offset.
+const V3 = { v: null, token: 0, ready: false, doc: null };
+const SEL_R = LAYOUT.v3d.selectedRadius, NB_R = LAYOUT.v3d.neighbourRadius;
+const rkey = (chain, resi, icode) => chain + "|" + resi + "|" + (icode || "").trim();
+const posKey = (p) => rkey(p.pdb_chain, p.pdb_resnum, p.pdb_icode);
+const atomKey = (a) => rkey(a.chain, a.resi, a.icode);
+const rgbInt = (s) => { const m = s.match(/\d+/g).map(Number); return (m[0] << 16) | (m[1] << 8) | m[2]; };
+async function load3D() {
+  const my = ++V3.token, st = S.doc.metadata.structure, G = S.gloss; V3.ready = false; V3.doc = null;
+  const notes = st.notes || [], isQ = (n) => n.startsWith("Structure quality note");
+  const lab = h("p", { class: "note" }, tpl(U("v3d_desc"), { pdb: S.doc.metadata.domain.pdb, chain: st.chain, method: st.method || "", res: st.resolution_angstrom != null ? ", " + st.resolution_angstrom.toFixed(2) + " Å" : "" }), " ", notes.some(isQ) ? h("span", { class: "oor" }, U("v3d_quality_flag")) : null);
+  $("v3d-note").replaceChildren(lab, h("details", { id: "v3d-more" }, h("summary", {}, U("v3d_notes")), h("p", { class: "note" }, ...notes.filter(isQ).map((n) => h("span", { class: "oor" }, n + " ")), ...notes.filter((n) => !isQ(n)).map((n) => n + " "), U("v3d_only"), " ", U("v3d_grey"), " ", U("v3d_credit"))));
+  $("v3d-pick").textContent = U("v3d_none");
+  if (typeof $3Dmol === "undefined") { $("v3d-pick").textContent = U("v3d_nolib"); return; }
+  if (!V3.v) V3.v = $3Dmol.createViewer($("v3d"), { backgroundColor: theme("--v3d-bg") });
+  V3.v.clear(); V3.v.resize(); V3.v.render();
+  let txt; try { const r = await fetch(st.pdb_file, { cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); txt = await r.text(); }
+  catch (e) { if (my === V3.token) $("v3d-pick").textContent = tpl(U("v3d_failed"), { reason: e.message }); return; }
+  if (my !== V3.token) return;
+  const v = V3.v; v.addModel(txt, "pdb"); v.setClickable({}, true, onAtom3D); V3.ready = true; V3.doc = S.doc; style3D(false); v.zoomTo(); v.render();
+}
+function style3D(zoomSel) {
+  if (!V3.ready || V3.doc !== S.doc) return;
+  const v = V3.v, P = S.doc.positions, [lo, hi] = extent(), cmap = new Map();
+  for (const p of P) { if (p.pdb_resnum == null) continue; const val = metric(p); cmap.set(posKey(p), p.n_variants === 0 || val == null ? themeInt("--v3d-nohit") : rgbInt(colour(val, lo, hi))); }
+  const cf = (a) => (cmap.has(atomKey(a)) ? cmap.get(atomKey(a)) : themeInt("--v3d-grey"));
+  v.setStyle({}, { cartoon: { colorfunc: cf } }); v.addStyle({ hetflag: true }, { stick: { radius: LAYOUT.v3d.ligandRadius, colorfunc: cf } }); v.addStyle({ atom: "CA" }, { sphere: { radius: LAYOUT.v3d.clickRadius, opacity: LAYOUT.v3d.clickOpacity, color: themeInt("--v3d-click") } }); v.removeAllLabels();   // the almost invisible C-alpha sphere only gives every residue a target for clicking
+  
+  const p = S.pos ? P[S.pos - 1] : null; let text = U("v3d_none");
+  if (p && p.pdb_resnum != null) {
+    const nbs = p.neighbours_5A.map((q) => P[q - 1]).filter((q) => q.pdb_resnum != null), nbKeys = new Set(nbs.map(posKey)), sk = posKey(p);
+    v.addStyle({ predicate: (a) => nbKeys.has(atomKey(a)) && a.elem !== "H" }, { stick: { radius: NB_R, color: themeInt("--v3d-neighbour") } });
+    v.addStyle({ predicate: (a) => atomKey(a) === sk && a.elem !== "H" }, { stick: { radius: SEL_R, colorfunc: (a) => (a.elem === "C" || !$3Dmol.elementColors.defaultColors[a.elem] ? themeInt("--v3d-sel-carbon") : $3Dmol.elementColors.defaultColors[a.elem]) } });
+    const at = v.selectedAtoms({ chain: p.pdb_chain, resi: p.pdb_resnum, icode: p.pdb_icode ? p.pdb_icode : " " }), name = at.length ? at[0].resn : p.wt_aa, res = name + " " + pdbLabel(p);
+    const ca = at.find((a) => a.atom === "CA") || at[0]; if (ca) v.addLabel(res, { position: { x: ca.x, y: ca.y, z: ca.z }, fontSize: LAYOUT.v3d.labelFont, fontColor: theme("--label-ink"), backgroundColor: theme("--label-bg"), backgroundOpacity: LAYOUT.v3d.labelOpacity, borderColor: theme("--label-edge"), borderThickness: LAYOUT.v3d.labelBorder });
+    text = tpl(U("v3d_sel"), { res, n: nbs.length }) + (p.n_neighbours_5A_unmapped ? " " + tpl(U("v3d_unmapped_nb"), { n: p.n_neighbours_5A_unmapped }) : "");
+    if (zoomSel) v.zoomTo({ predicate: (a) => atomKey(a) === sk || nbKeys.has(atomKey(a)) });
+  } else if (p) text = U("v3d_none");
+  $("v3d-pick").textContent = text; v.render();
+}
+function onAtom3D(a) {
+  const ic = (a.icode || "").trim(); window.__dx.lastPick = { chain: a.chain, resi: a.resi, icode: ic, resn: a.resn };
+  const p = S.doc.positions.find((q) => q.pdb_chain === a.chain && q.pdb_resnum === a.resi && (q.pdb_icode || "") === ic);
+  if (!p) { $("v3d-pick").textContent = tpl(U("v3d_unmapped"), { res: a.resn + " " + a.resi + ic }); return; }
+  choosePos(p.pos, true);
+}
+$("v3d-reset").addEventListener("click", () => { if (V3.v && V3.ready) { V3.v.zoomTo(); V3.v.render(); } });
+window.__dx = {                                           // read-only hook used by src/test_viewer_linking.py: reports what the 3Dmol model actually holds
+  lastPick: null, viewer: () => V3.v, ready: () => V3.ready,
+  state() {
+    const out = { pos: S.pos, ready: V3.ready, strip: [...document.querySelectorAll('.col[aria-pressed="true"]')].map((c) => +c.dataset.pos), sel: [], nb: [] };
+    if (V3.ready) for (const a of V3.v.selectedAtoms({})) {
+      const s = a.style && a.style.stick; if (!s) continue; const g = s.radius === SEL_R ? out.sel : s.radius === NB_R ? out.nb : null, k = atomKey(a);
+      if (g && !g.some((x) => x.key === k)) g.push({ key: k, chain: a.chain, resi: a.resi, icode: (a.icode || "").trim(), resn: a.resn });
+    }
+    return out;
+  }
+};
+start();
+</script>
+</body>
+</html>

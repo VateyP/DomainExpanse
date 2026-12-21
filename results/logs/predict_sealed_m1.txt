@@ -1,0 +1,5 @@
+M1: development rows 54,546; variants to predict 11,341; features 17; seeds [20261221, 20261222, 20261223]; members per seed 10
+M1 A          chosen {'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 20}; inner MSE 0.4490; members 30; elapsed 94s
+M1 B          chosen {'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}; inner MSE 0.5947; members 30; elapsed 187s
+M1 C_primary  chosen {'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}; inner MSE 0.6037; members 30; elapsed 279s
+wrote results/sealed_predictions_m1.csv (11,341 rows)

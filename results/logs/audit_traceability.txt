@@ -1,0 +1,16 @@
+traceability audit: 276 rows written to results/traceability.csv (json numeric patterns 170, text-number patterns 64, page lines 42)
+Log: 95 entries/blocks read from section 12 of PROJECT_BRIEF.md; 1419 distinct numbers in it
+numbers covered (JSON numeric values + numbers inside texts + html body text): 564,562
+  json_numeric: 559,867 numbers; value named in the Log 141,429; small integers 115,156; source named but not the value 418,438; NO Log entry 0
+  number_in_text: 4,695 numbers; value named in the Log 4,631; small integers 0; source named but not the value 64; NO Log entry 0
+  by file kind: domain 559,740 (no Log entry 0); glossary 130 (no Log entry 0); html 1 (no Log entry 0); index 457 (no Log entry 0); ranking 2,201 (no Log entry 0); validation 2,033 (no Log entry 0)
+
+NUMBERS WITH NO LOG ENTRY (neither the value nor its source file or config name is named in the Log): 0 of 564,562
+numbers whose value is named in the Log: 146,060; small integers (value not testable): 115,156; value not named, every source file or config name named: 418,502; value not named, source only partly named: 0; value not named and no source named: 0
+numbers whose VALUE is not named in the Log (strict reading, small integers excluded): 303,346 of 564,562
+patterns whose key name does not occur in viewer/index.html (present in the JSON, not read by name): 28 patterns, 15,537 numbers (heuristic string match)
+
+GAPS (listed, nothing fixed): 0
+
+registry gaps (no source mapping, unregistered or stale page line, ambiguous): 0; patterns with numbers that have no Log entry: 0
+checked here: len(M1_FEATURES), len(M2_FEATURES) = 17, 26 (the typed 17 and 26 of export_json.py): True

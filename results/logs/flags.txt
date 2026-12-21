@@ -1,0 +1,3 @@
+rule: implied dG < -0.5 or > 4.5; implied dG range -1.000 to 4.989
+flagged low 1335 (2.03%), high 550 (0.83%), total 1885 (2.86%) of 65,887
+per domain flagged share: median 0.021, max 0.167 (EPHB2_HUMAN_Tsuboyama_2023_1F0M.csv), domains with >20% flagged: 0; min unflagged variants in a domain: 600

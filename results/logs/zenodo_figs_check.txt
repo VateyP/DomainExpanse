@@ -1,0 +1,106 @@
+our domains 64, unique PDB codes 64, singles 65,887; mutant aa present: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'V', 'W', 'Y']
+
+== name mapping: table PDB code vs our 64 domains (matched on the 4-character PDB code)
+Fig5 (dG per site/aa): 104 codes in table | matches our 64: 64
+Fig6 (ddG+GEMME per site/aa): 92 codes in table | matches our 64: 45
+Fig3 (site features, ddg/K50/meanzero_dg): 330 codes in table | matches our 64: 64
+Fig1 (extdG, other studies): 10 codes in table | matches our 64: 3
+Fig4 (double mutants): 236 codes in table | matches our 64: 50
+unmatched (ours not in Fig5 (dG per site/aa)): []
+unmatched (ours not in Fig6 (ddG+GEMME per site/aa)): ['CATR_CHLRE(2AMI)', 'CBX4_HUMAN(2K28)', 'DNJA1_HUMAN(2LO1)', 'ILF3_HUMAN(2L33)', 'OTU7A_HUMAN(2L2D)', 'PIN1_HUMAN(1I6C)', 'PITX2_HUMAN(2L7M)', 'PKN1_HUMAN(1URF)', 'PSAE_PICP2(1PSE)', 'RAD_ANTMA(2CJJ)', 'RCD1_ARATH(5OAO)', 'RFAH_ECOLI(2LCL)', 'SAV1_MOUSE(2YSB)', 'SBI_STAAM(2JVG)', 'SPA_STAAU(1LP1)', 'SPG2_STRSG(5UBS)', 'SQSTM_MOUSE(2RRU)', 'TCRG1_MOUSE(1E0L)', 'VILI_CHICK(1YU5)']
+codes shared by several of our domains: {}
+
+== multiple chains/duplicates inside table keys: Fig5 dup (pdb,pos,mt): 0 | Fig6 dup: 0
+Fig3 dup (pdb,pos,mt) ddg: 42000 | Fig3 has Cys: True | Fig5/6 have Cys: False False
+
+== Fig6 ddG: our variants whose PDB code is in the table: 47,277 of 65,887 (45 domains)
+our sites 2618 | present at same position number 2616 | wild-type letter agrees 2616 (99.9%)
+domains with <90% wild-type agreement at same numbering: {}
+variants matched on (pdb,pos,mutant aa) with agreeing wild-type letter and a value: 44,802 of 65,887 (68.0%) over 45 domains
+matched variants per domain: min 625 median 1022 max 1289
+our variants lost: no PDB code 18610 | mutant is Cys 2437 | position/wt mismatch or missing 38
+
+== Fig6 ddG: DMS_score vs table value on 44,802 matched rows
+Spearman 0.9962 | Pearson 0.9944
+sign agreement among nonzero pairs: 0.9752 (n=44,740); share of table values exactly 0: 0.0014
+|DMS_score - value|: median 0.0377, 95th 0.1618, max 4.708; exactly equal (<1e-9): 0.0000
+least squares DMS_score = 0.987 * value + -0.036; ranges: DMS_score [-5.29, 3.10], value [-5.25, 3.16]
+
+== Fig5 (absolute values; dG presumed, UNVERIFIED): our variants whose PDB code is in the table: 65,887 of 65,887 (64 domains)
+our sites 3663 | present at same position number 3663 | wild-type letter agrees 3663 (100.0%)
+domains with <90% wild-type agreement at same numbering: {}
+variants matched on (pdb,pos,mutant aa) with agreeing wild-type letter and a value: 62,632 of 65,887 (95.1%) over 64 domains
+matched variants per domain: min 609 median 984 max 1289
+our variants lost: no PDB code 0 | mutant is Cys 3255 | position/wt mismatch or missing 0
+
+== Fig5 value: DMS_score vs table value on 62,632 matched rows
+Spearman 0.6673 | Pearson 0.6969
+sign agreement among nonzero pairs: 0.3101 (n=62,632); share of table values exactly 0: 0.0000
+|DMS_score - value|: median 2.571, 95th 4.22, max 6.448; exactly equal (<1e-9): 0.0000
+least squares DMS_score = 0.572 * value + -1.893; ranges: DMS_score [-5.29, 3.10], value [-1.00, 4.99]
+
+== Fig3 ddg_*: our variants whose PDB code is in the table: 65,887 of 65,887 (64 domains)
+our sites 3663 | present at same position number 3402 | wild-type letter agrees 3402 (92.9%)
+domains with <90% wild-type agreement at same numbering: {'1E0L': (11, 35), '1I2T': (51, 58), '1I6C': (19, 39), '1IFY': (29, 44), '1K1V': (34, 41), '1W4G': (30, 44), '2GP8': (19, 40), '2JVD': (29, 39), '2L2D': (8, 42), '2MXD': (42, 53), '2RRU': (4, 40), '2WQG': (33, 41), '2YSB': (19, 42)}
+variants matched on (pdb,pos,mutant aa) with agreeing wild-type letter and a value: 61,518 of 65,887 (93.4%) over 64 domains
+matched variants per domain: min 76 median 1027 max 1357
+our variants lost: no PDB code 0 | mutant is Cys 3255 | position/wt mismatch or missing 1114
+
+== Fig3 ddg_*: DMS_score vs table value on 61,518 matched rows
+Spearman 0.9992 | Pearson 0.9984
+sign agreement among nonzero pairs: 0.9945 (n=61,518); share of table values exactly 0: 0.0000
+|DMS_score - value|: median 0.0006529, 95th 0.05375, max 3.23; exactly equal (<1e-9): 0.4653
+least squares DMS_score = 0.994 * value + -0.003; ranges: DMS_score [-5.29, 3.10], value [-5.25, 3.11]
+
+== Fig3 meanzero_dg_*: our variants whose PDB code is in the table: 65,887 of 65,887 (64 domains)
+our sites 3663 | present at same position number 3402 | wild-type letter agrees 3402 (92.9%)
+domains with <90% wild-type agreement at same numbering: {'1E0L': (11, 35), '1I2T': (51, 58), '1I6C': (19, 39), '1IFY': (29, 44), '1K1V': (34, 41), '1W4G': (30, 44), '2GP8': (19, 40), '2JVD': (29, 39), '2L2D': (8, 42), '2MXD': (42, 53), '2RRU': (4, 40), '2WQG': (33, 41), '2YSB': (19, 42)}
+variants matched on (pdb,pos,mutant aa) with agreeing wild-type letter and a value: 61,518 of 65,887 (93.4%) over 64 domains
+matched variants per domain: min 76 median 1027 max 1357
+our variants lost: no PDB code 0 | mutant is Cys 3255 | position/wt mismatch or missing 1114
+
+== Fig3 meanzero_dg_*: DMS_score vs table value on 61,518 matched rows
+Spearman 0.5713 | Pearson 0.5809
+sign agreement among nonzero pairs: 0.6670 (n=61,518); share of table values exactly 0: 0.0000
+|DMS_score - value|: median 0.4813, 95th 2.441, max 4.868; exactly equal (<1e-9): 0.0000
+least squares DMS_score = 0.952 * value + -0.729; ranges: DMS_score [-5.29, 3.10], value [-4.41, 4.30]
+
+== Fig3 K50t_* (trypsin K50; not dG): our variants whose PDB code is in the table: 65,887 of 65,887 (64 domains)
+our sites 3663 | present at same position number 3402 | wild-type letter agrees 3402 (92.9%)
+domains with <90% wild-type agreement at same numbering: {'1E0L': (11, 35), '1I2T': (51, 58), '1I6C': (19, 39), '1IFY': (29, 44), '1K1V': (34, 41), '1W4G': (30, 44), '2GP8': (19, 40), '2JVD': (29, 39), '2L2D': (8, 42), '2MXD': (42, 53), '2RRU': (4, 40), '2WQG': (33, 41), '2YSB': (19, 42)}
+variants matched on (pdb,pos,mutant aa) with agreeing wild-type letter and a value: 61,518 of 65,887 (93.4%) over 64 domains
+matched variants per domain: min 76 median 1027 max 1357
+our variants lost: no PDB code 0 | mutant is Cys 3255 | position/wt mismatch or missing 1114
+
+== Fig3 K50t_*: DMS_score vs table value on 61,518 matched rows
+Spearman 0.9497 | Pearson 0.9648
+sign agreement among nonzero pairs: 0.8666 (n=61,518); share of table values exactly 0: 0.0000
+|DMS_score - value|: median 0.2841, 95th 1.218, max 2.849; exactly equal (<1e-9): 0.0000
+least squares DMS_score = 1.502 * value + -0.174; ranges: DMS_score [-5.29, 3.10], value [-3.01, 2.46]
+
+wt_dg_by_domain columns: ['DMS_filename', 'dom', 'n_hits', 'name', 'wt_dg_med', 'wt_dg_max', 'wt_dg_std_max', 'min_score', 'max_score', 'floor_implied_min', 'ceil_implied_max']
+
+derived wt dG = Fig5 value - Fig6 ddG (same pdb,pos,aa): rows 49,704, domains 45; within-domain sd median 0.080
+
+== quality / confidence columns present?
+Fig1 none by name
+Fig3 ['K50t_Q', 'K50t_E', 'K50t_N', 'K50t_H', 'K50t_D', 'K50t_R', 'K50t_K', 'K50t_T', 'K50t_S', 'K50t_A', 'K50t_G', 'K50t_M']
+Fig4 none by name
+Fig5 none by name
+Fig6 none by name
+
+
+######## part 2
+wt_dg_by_domain rows 64 | mapped to PDB 64
+Fig5 value vs (Single_DMS_list wt_dg_med + DMS_score) on 62,632 rows: median |diff| 0, 95th 0.03558, max 3.248; exact (<1e-9) 0.9307; <0.01 0.9362; <0.1 0.9742; Pearson 0.9989
+derived wt dG (Fig5 value - DMS_score) per domain: within-domain sd median 0.036, max 0.162; vs Single_DMS_list wt_dg_med: Pearson 1.0000, median |diff| 0.000, max |diff| 0.000
+Fig5 value in the wild-type's own column (our domains): n=3666, NaN 2, equal-to-site-max 0
+Fig5 NaN share per cell (our domains, excl Cys absent): 0.0 | rows 3666 | unique (pdb,pos) 3666
+Fig6 dg_wt_average (our 45 domains): per-domain median 0.686 range 0.222 1.366
+
+Fig3 ddg vs DMS_score: |diff| < 1e-6: 0.4653; <0.01: 0.7322; <0.1: 0.9738; >0.5: 143 rows; >1: 26 rows
+domains with median |diff| > 0.01: {'AMFR_HUMAN': {'median': 0.018, 'max': 3.23, 'size': 749}, 'CBPA2_HUMAN': {'median': 0.012, 'max': 0.82, 'size': 1357}, 'CBX4_HUMAN': {'median': 0.026, 'max': 0.692, 'size': 899}, 'EPHB2_HUMAN': {'median': 0.042, 'max': 0.397, 'size': 1220}, 'FECA_ECOLI': {'median': 0.011, 'max': 0.738, 'size': 1219}, 'ISDH_STAAW': {'median': 0.025, 'max': 1.261, 'size': 912}, 'MYO3_YEAST': {'median': 0.016, 'max': 0.801, 'size': 947}, 'NUSA_ECOLI': {'median': 0.014, 'max': 0.221, 'size': 1306}, 'PIN1_HUMAN': {'median': 0.054, 'max': 0.541, 'size': 337}, 'PITX2_HUMAN': {'median': 0.012, 'max': 1.895, 'size': 920}, 'PSAE_PICP2': {'median': 0.011, 'max': 1.22, 'size': 1219}, 'RL20_AQUAE': {'median': 0.032, 'max': 0.245, 'size': 1121}, 'TCRG1_MOUSE': {'median': 0.069, 'max': 0.069, 'size': 206}, 'TNKS2_HUMAN': {'median': 0.025, 'max': 0.29, 'size': 1100}}
+rows differing by >1 sit in domains: {'DOCK1_MOUSE': 4, 'PSAE_PICP2': 4, 'AMFR_HUMAN': 3, 'OBSCN_HUMAN': 3, 'RPC1_BP434': 3, 'PITX2_HUMAN': 2, 'UBE4B_HUMAN': 2, 'BBC1_YEAST': 1, 'DNJA1_HUMAN': 1, 'ISDH_STAAW': 1, 'YAIA_ECOLI': 1, 'YNZC_BACSU': 1}
+
+Fig5 value in the wild-type's own column, per domain median vs Single_DMS_list wt_dg_med: Pearson 1.000; median |diff| 0.000; within-domain sd median 0.000
+Fig5 wt-column value is the wt dG repeated at wt positions only if sd is ~0 (see above).

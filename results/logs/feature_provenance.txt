@@ -1,0 +1,62 @@
+(1) input headers (score-like column names marked):
+  single_substitutions.csv.gz: 6 columns; score-like: ['DMS_score', 'DMS_score_bin']
+     columns: ['DMS_filename', 'mutant', 'mutated_sequence', 'DMS_score', 'DMS_score_bin', 'kind']
+  position_maps.csv: 10 columns; score-like: none
+     columns: ['DMS_filename', 'target_pos', 'target_aa', 'chain', 'pdb_resseq', 'pdb_icode', 'pdb_aa', 'status', 'rsa', 'in_helix']
+  mapping_summary.csv: 21 columns; score-like: none
+     columns: ['DMS_filename', 'uniprot', 'pdb', 'seq_len', 'chain', 'n_chains', 'n_helix_records', 'n_model_res', 'n_match', 'n_mismatch', 'n_unmapped', 'identity_over_mapped', 'helix_frac', 'offset_first', 'n_distinct_offsets', 'has_icode', 'expdta', 'resolution', 'n_models', 'method', 'pass_qa']
+
+(2) score tokens in source (features.py, mapping.py), code lines only (comments and docstrings that deny a score read are listed, not counted):
+  features.py:1: """Day 5: M1 features for every single substitution, from sequence and structure only. Reads no score and not the sealed file.
+  features.py:39: V = pd.read_csv(PROCESSED / "single_substitutions.csv.gz", usecols=["DMS_filename", "mutant"]); n0 = len(V)          # no score column is read
+  mapping.py: no hit
+  features_m2.py:1: """Day 6: M2 features = the 17 M1 features plus ESM-2 wild-type marginal and 8 principal components of the wild-type embedding. Plan section 6i. Reads
+  embed_wt.py:1: """Day 6: ESM-2 wild-type features, one forward pass per wild-type domain (64 passes), cached by domain ID. Plan section 6i. Reads no score and not th
+
+(3) features.py reads single_substitutions.csv.gz with usecols:
+  usecols = ['DMS_filename', 'mutant']
+  usecols in features_m2.py and embed_wt.py: ['"DMS_filename"', '"DMS_filename", "target_seq", "seq_len"', '"DMS_filename", "target_pos", "target_aa"']
+  esm2 cache keys: ['aa_order', 'emb', 'logp', 'seq']
+
+(4) features.csv and features_m2.csv header and row order:
+  columns: ['DMS_filename', 'mutant', 'position', 'wt_hyd', 'mt_hyd', 'd_hyd', 'wt_vol', 'mt_vol', 'd_vol', 'wt_chg', 'mt_chg', 'd_chg', 'wt_pro', 'mt_pro', 'wt_gly', 'mt_gly', 'blosum62', 'rsa', 'contacts10', 'rel_pos']; rows 65,887
+  row order identical to single_substitutions.csv.gz (identifiers only): True
+  features_m2.csv columns: ['DMS_filename', 'mutant', 'position', 'wt_hyd', 'mt_hyd', 'd_hyd', 'wt_vol', 'mt_vol', 'd_vol', 'wt_chg', 'mt_chg', 'd_chg', 'wt_pro', 'mt_pro', 'wt_gly', 'mt_gly', 'blosum62', 'rsa', 'contacts10', 'rel_pos', 'esm_wt_marginal', 'esm_pc1', 'esm_pc2', 'esm_pc3', 'esm_pc4', 'esm_pc5', 'esm_pc6', 'esm_pc7', 'esm_pc8']; rows 65,887
+  features_m2.csv: row order identical and the 17 M1 columns identical to features.csv: True
+
+RESULT: no feature reads DMS_score or a value derived from it, directly or through a join.
+  (Which variants exist, i.e. the row set, comes from the assay table but carries no score information.)
+
+Domain identification (share of rows whose value, or tuple for combinations, occurs in exactly one of the 64 domains):
+                             feature  n_distinct_values  share_of_rows_with_value_in_one_domain_only  position_level
+                              wt_hyd                 17                                       0.0000           False
+                              mt_hyd                 17                                       0.0000           False
+                               d_hyd                129                                       0.0000           False
+                              wt_vol                 19                                       0.0000           False
+                              mt_vol                 19                                       0.0000           False
+                               d_vol                317                                       0.0000           False
+                              wt_chg                  3                                       0.0000           False
+                              mt_chg                  3                                       0.0000           False
+                               d_chg                  5                                       0.0000           False
+                              wt_pro                  2                                       0.0000           False
+                              mt_pro                  2                                       0.0000           False
+                              wt_gly                  2                                       0.0000           False
+                              mt_gly                  2                                       0.0000           False
+                            blosum62                  8                                       0.0000           False
+                                 rsa               3200                                       0.8632            True
+                          contacts10                 29                                       0.0008            True
+                             rel_pos               1387                                       0.1575            True
+                     esm_wt_marginal              65572                                       0.9906            True
+                             esm_pc1               3662                                       0.9994            True
+                             esm_pc2               3662                                       0.9995            True
+                             esm_pc3               3660                                       0.9985            True
+                             esm_pc4               3662                                       0.9994            True
+                             esm_pc5               3660                                       0.9984            True
+                             esm_pc6               3662                                       0.9994            True
+                             esm_pc7               3659                                       0.9978            True
+                             esm_pc8               3662                                       0.9994            True
+                      rsa+contacts10               3324                                       0.9083            True
+              rsa+contacts10+rel_pos               3655                                       0.9969            True
+rsa+contacts10+rel_pos+wt_hyd+wt_vol               3661                                       1.0000            True
+                     esm_pc1+esm_pc2               3663                                       1.0000            True
+                    esm_pc1..esm_pc8               3663                                       1.0000            True

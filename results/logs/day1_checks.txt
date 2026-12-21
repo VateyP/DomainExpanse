@@ -1,0 +1,18 @@
+== 1 pooled singles: n 65887 NaN 0
+median -0.4272 mean -0.7278 frac>0 0.2502 frac<0 0.7498 frac==0 0.0000
+      mean  median  count
+mt                       
+P  -1.6056 -1.5633   2869
+G  -1.0838 -0.8320   3213
+A  -0.6462 -0.3222   3269
+rank of mean (1=lowest): P 1 G 2 A 12
+per-assay median: min -0.997 median -0.469 max -0.074
+== 2 per-assay singles: n_assays 64 total 65887 median 1037.5 mean 1029.5 min 621 TCRG1_MOUSE max 1357 CBPA2_HUMAN
+rows total 117811 dropped (multiple) 51924 dropped (other/del/ins) 0 rows not matching single regex in kept file: 0
+assays with per-assay total rows range 635 5586 ; max single+multiple of any assay 5586
+== 3 min/max -5.292036790943972 3.0994431839723564 | values < -1: 20657 > 5: 0
+coverage of 19*L possible singles: min 0.754 median 0.965 max 1.000; assays with 100%: 1
+ref single counts == ours: True
+DMS_score_bin NaN 0 | mutated_sequence NaN 0
+== 4 ProteinGym_version values: {1.0: 64}
+top 5 [2.4947 2.5037 2.6129 2.7499 3.0994] bottom 5 [-5.292  -5.1553 -5.1437 -5.143  -5.0879] n unique 65887

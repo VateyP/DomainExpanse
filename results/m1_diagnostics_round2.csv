@@ -1,0 +1,37 @@
+kind,run,tag,seed,regime,domains,rho_mean,rho_sd_across_domains,domains_rho_positive,seeds,rho_sd_across_seeds,rho_se_mean,rho_min,rho_max,limit_met
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm,20261225.0,A,56.0,0.04335329083780193,0.07468445104211772,40.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm,20261225.0,B,56.0,0.024864249144929844,0.08258436892236169,33.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm,20261225.0,C_primary,56.0,0.0422252170305842,0.09727739382379222,36.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261226,20261226.0,A,56.0,-0.002032652112222893,0.053531182360279865,27.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261226,20261226.0,B,56.0,-0.012397013875113067,0.0693065678032743,24.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261226,20261226.0,C_primary,56.0,-0.012399681386883398,0.08737441427789333,24.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261227,20261227.0,A,56.0,-0.07598801528162827,0.07019600278876982,9.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261227,20261227.0,B,56.0,-0.07570097133180068,0.08588473572332708,10.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261227,20261227.0,C_primary,56.0,-0.057126003821643664,0.09025886992287602,12.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261228,20261228.0,A,56.0,0.1111163924706182,0.06702752809344417,54.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261228,20261228.0,B,56.0,0.09267382861615196,0.0894174966028188,47.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261228,20261228.0,C_primary,56.0,0.05727565990254431,0.06538523123023193,44.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261229,20261229.0,A,56.0,-0.1390998146471415,0.0685778880272361,1.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261229,20261229.0,B,56.0,-0.13477454903064268,0.07825176484855327,2.0,,,,,,
+per seed,"(a) global permutation, 5 seeds",m1_diag_globalperm_s20261229,20261229.0,C_primary,56.0,-0.13394492352866552,0.0798171946238775,3.0,,,,,,
+across seeds,"(a) global permutation, 5 seeds",,,A,,-0.012530159746514506,,,5.0,0.0981942011547844,0.04391378175567725,-0.1390998146471415,0.1111163924706182,True
+across seeds,"(a) global permutation, 5 seeds",,,B,,-0.021066891295294925,,,5.0,0.08808533069088341,0.039392957449072764,-0.13477454903064268,0.09267382861615196,True
+across seeds,"(a) global permutation, 5 seeds",,,C_primary,,-0.020793946360812814,,,5.0,0.07787795595432763,0.03482808069252222,-0.13394492352866552,0.05727565990254431,True
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261230,20261230.0,A,56.0,-0.046113965737347946,0.04352237554629962,11.0,,,,,,
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261230,20261230.0,B,56.0,0.02673465758174211,0.07179999663445157,34.0,,,,,,
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261230,20261230.0,C_primary,56.0,-0.01804586373379134,0.12363088655516605,22.0,,,,,,
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261231,20261231.0,A,56.0,0.027304943324720554,0.04519224868046957,42.0,,,,,,
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261231,20261231.0,B,56.0,-0.03304988963715601,0.07668522950372819,16.0,,,,,,
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261231,20261231.0,C_primary,56.0,-0.028047417938169755,0.09555439228612787,20.0,,,,,,
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261232,20261232.0,A,56.0,0.0006240383745633036,0.045701999647262403,29.0,,,,,,
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261232,20261232.0,B,56.0,-0.044217214673637595,0.07080455640898728,13.0,,,,,,
+per seed,"(b) centred canary, 3 seeds",m1_diag_centred_s20261232,20261232.0,C_primary,56.0,0.0346439658630208,0.12742537629482728,32.0,,,,,,
+across seeds,"(b) centred canary, 3 seeds",,,A,,-0.006061661346021363,,,3.0,0.037163261260705314,0.021456218892832606,-0.046113965737347946,0.027304943324720554,True
+across seeds,"(b) centred canary, 3 seeds",,,B,,-0.01684414890968383,,,3.0,0.03815116732854275,0.022026586727032612,-0.044217214673637595,0.02673465758174211,True
+across seeds,"(b) centred canary, 3 seeds",,,C_primary,,-0.0038164386029800996,,,3.0,0.03368100065900754,0.019445734797053967,-0.028047417938169755,0.0346439658630208,True
+reference,"failed canary (within-domain shuffle, 1 seed)",m1_canary,,A,,0.07226507210037801,0.08572828113783668,,,,,,,
+reference,"failed canary (within-domain shuffle, 1 seed)",m1_canary,,B,,0.12223502433980633,0.10301649744942531,,,,,,,
+reference,"failed canary (within-domain shuffle, 1 seed)",m1_canary,,C_primary,,0.1193106753080797,0.09774770176296312,,,,,,,
+reference,real M1 (1 seed),m1_1seed,,A,,0.7039893458007782,0.07450889933135121,,,,,,,
+reference,real M1 (1 seed),m1_1seed,,B,,0.6074788712733996,0.09011106160762682,,,,,,,
+reference,real M1 (1 seed),m1_1seed,,C_primary,,0.6038266447530644,0.08924449718565988,,,,,,,

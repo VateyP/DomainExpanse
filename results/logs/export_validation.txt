@@ -1,0 +1,21 @@
+wrote viewer/data/validation.json (74,439 bytes); every cross-check passed
+
+dev (nested, out-of-fold), all variants: mean per-domain rho (sd across 56 domains) | fold range (5 outer folds) | seed sd (3 seeds) | top-10% recall
+  M1 A: +0.7044 (0.0747) | +0.6987 to +0.7056 | 0.000410 | 0.2293
+  M1 B: +0.6079 (0.0905) | +0.5808 to +0.6130 | 0.000402 | 0.1623
+  M1 C: +0.6040 (0.0892) | +0.5899 to +0.6371 | 0.000824 | 0.1632
+  M2 A: +0.7876 (0.0559) | +0.7819 to +0.7900 | 0.000311 | 0.3336
+  M2 B: +0.6920 (0.0798) | +0.6687 to +0.6880 | 0.000471 | 0.2449
+  M2 C: +0.6784 (0.0811) | +0.6477 to +0.7147 | 0.000639 | 0.2294
+  B0 A: +0.4597 (0.1092) | +0.4516 to +0.4675 | none | 0.1861
+  B0 B: +0.4592 (0.1111) | +0.4327 to +0.4936 | none | 0.1896
+  B0 C: +0.4539 (0.1104) | +0.4302 to +0.5439 | none | 0.1913
+  B1 A: +0.1536 (0.0743) | +0.1376 to +0.1650 | none | 0.1063
+  B1 B: +0.1536 (0.0743) | +0.1353 to +0.1743 | none | 0.1063
+  B1 C: +0.1536 (0.0743) | +0.1184 to +0.1860 | none | 0.1063
+  B2 A: +0.2962 (0.1302) | +0.2853 to +0.3078 | none | 0.1635
+  B2 B: +0.2962 (0.1302) | +0.2594 to +0.3140 | none | 0.1635
+  B2 C: +0.2962 (0.1302) | +0.2474 to +0.4057 | none | 0.1635
+leakage gap A minus C primary (paired bootstrap over domains, 2000 resamples): M1 +0.1004 [+0.0891, +0.1124]; M2 +0.1092 [+0.0966, +0.1223]; B0 +0.0058 [+0.0033, +0.0086]; B1 +0.0000 [+0.0000, +0.0000]; B2 +0.0000 [+0.0000, +0.0000]
+sealed, scored once (spread across domains only): M1 A +0.6905 (sd 0.1468; 56 domains, 2000 variants; recall 0.2631); M1 B +0.5217 (sd 0.2929; 56 domains, 2035 variants; recall 0.2307); M1 C +0.6078 (sd 0.0720; 8 domains, 7306 variants; recall 0.1893); M2 A +0.7704 (sd 0.1186; 56 domains, 2000 variants; recall 0.3970); M2 B +0.5925 (sd 0.3126; 56 domains, 2035 variants; recall 0.2783); M2 C +0.6753 (sd 0.0798; 8 domains, 7306 variants; recall 0.2788)
+counts: C-primary folds fold 0: 10 domains 10252 variants, fold 1: 10 domains 10420 variants, fold 2: 10 domains 10197 variants, fold 3: 13 domains 10676 variants, fold 4: 13 domains 13001 variants; sealed C: 8 domains, 7306 variants

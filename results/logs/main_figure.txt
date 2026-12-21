@@ -1,0 +1,19 @@
+          method    regime  domains  rho_mean  rho_sd  recall_mean  recall_sd
+    B0 pair mean         A       56    0.4597  0.1092       0.1861     0.0481
+    B0 pair mean         B       56    0.4592  0.1111       0.1896     0.0498
+    B0 pair mean C_primary       56    0.4539  0.1104       0.1913     0.0494
+     B1 BLOSUM62         A       56    0.1536  0.0743       0.1063     0.0378
+     B1 BLOSUM62         B       56    0.1536  0.0743       0.1063     0.0378
+     B1 BLOSUM62 C_primary       56    0.1536  0.0743       0.1063     0.0378
+B2 burial x dHyd         A       56    0.2962  0.1302       0.1635     0.0668
+B2 burial x dHyd         B       56    0.2962  0.1302       0.1635     0.0668
+B2 burial x dHyd C_primary       56    0.2962  0.1302       0.1635     0.0668
+              M1         A       56    0.7044  0.0747       0.2293     0.0706
+              M1         B       56    0.6079  0.0905       0.1623     0.0633
+              M1 C_primary       56    0.6040  0.0892       0.1632     0.0652
+              M2         A       56    0.7876  0.0559       0.3336     0.0776
+              M2         B       56    0.6920  0.0798       0.2449     0.0855
+              M2 C_primary       56    0.6784  0.0811       0.2294     0.0901
+
+figure: results/figures/main_leakage.png
+plotted numbers: results/figures/main_leakage_values.csv

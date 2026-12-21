@@ -1,0 +1,8 @@
+accession resolved: 64 of 64 | >1 accession hit: 6 | SIFTS accession+chain match: 63 of 64
+construct range in UniProt numbering found: 63 | median construct length: 67.0
+Pfam in construct: domains with >=1: 60 | without: ['NUSA_ECOLI', 'NUSG_MYCTU', 'OBSCN_HUMAN', 'RFAH_ECOLI']
+CATH in construct: domains with >=1: 57 | without: ['CUE1_YEAST', 'MBD11_ARATH', 'PIN1_HUMAN', 'RCD1_ARATH', 'SOX30_HUMAN', 'SRBS1_HUMAN', 'TCRG1_MOUSE']
+SCOP: domains with an entry: 25 of 64
+     domain  pdb uniprot_acc                                            pfam_in_construct cath_topology_T
+ AMFR_HUMAN 4G3O      Q9UKV5                                           PF02845:CUE domain          1.10.8
+ ARGR_ECOLI 1AOY      P0A6D0               PF01316:Arginine repressor, DNA binding domain         1.10.10

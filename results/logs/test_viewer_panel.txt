@@ -1,0 +1,25 @@
+viewer panel test: old page (results/layout_check/index_before_uifix.html) against new page (viewer/index.html); 64 domains, 3666 positions, both models, every shown variant; Chrome headless, 3D library off
+  done: AMFR_HUMAN, ARGR_ECOLI, BBC1_YEAST, BCHB_CHLTE
+  done: CATR_CHLRE, CBPA2_HUMAN, CBX4_HUMAN, CSN4_MOUSE
+  done: CUE1_YEAST, DN7A_SACS2, DNJA1_HUMAN, DOCK1_MOUSE
+  done: EPHB2_HUMAN, FECA_ECOLI, FKBP3_HUMAN, HCP_LAMBD
+  done: HECD1_HUMAN, ILF3_HUMAN, ISDH_STAAW, MAFG_MOUSE
+  done: MBD11_ARATH, MYO3_YEAST, NKX31_HUMAN, NUSA_ECOLI
+  done: NUSG_MYCTU, OBSCN_HUMAN, ODP2_GEOSE, OTU7A_HUMAN
+  done: PIN1_HUMAN, PITX2_HUMAN, PKN1_HUMAN, POLG_PESV
+  done: PR40A_HUMAN, PSAE_PICP2, RAD_ANTMA, RBP1_HUMAN
+  done: RCD1_ARATH, RCRO_LAMBD, RD23A_HUMAN, RFAH_ECOLI
+  done: RL20_AQUAE, RPC1_BP434, RS15_GEOSE, SAV1_MOUSE
+  done: SBI_STAAM, SCIN_STAAR, SDA_BACSU, SOX30_HUMAN
+  done: SPA_STAAU, SPG2_STRSG, SPTN1_CHICK, SQSTM_MOUSE
+  done: SR43C_ARATH, SRBS1_HUMAN, TCRG1_MOUSE, THO1_YEAST
+  done: TNKS2_HUMAN, UBE4B_HUMAN, UBR5_HUMAN, VG08_BPP22
+  done: VILI_CHICK, VRPI_BPT7, YAIA_ECOLI, YNZC_BACSU
+position views 7332, variant views 61852, values compared as text 830208, mismatches 0
+  ok    Details toggle: found, opens both panels, keeps its state when another position is chosen, closes again
+  ok    1440 px wide: Measured, M1 and M2 in one row (tops [1008.27, 1008.27, 1008.27]) inside the panel (right edge 1407 of 1407)
+  ok    1000 px wide: Measured, M1 and M2 in one row (tops [1641.36, 1641.36, 1641.36]) inside the panel (right edge 967 of 967)
+  ok    type sizes: variant name 20 and measured value 22 (large) > prediction 17 (medium) > small text 12 px
+  ok    no em dash, no 'domain range' or 'of the way' text, no #means-note, no text 'null', 'undefined' or 'NaN', in 128 readings of the panel
+  ok    Details closed at first in every domain
+RESULT: PASS

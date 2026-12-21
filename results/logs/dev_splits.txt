@@ -1,0 +1,22 @@
+development set: 53,321 variants, 56 domains
+dev_splits.csv sha256 527f7e86ac8b85258a860adb7877f0a8c8ef2aefdb8c0a32fab25c13e9dc6b4f
+components 21 (singletons 14); sizes [13, 10, 6, 5, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; C-30 clusters 35 (largest 4)
+
+fold table (domains, variants, ratio to the regime's mean fold):
+A          | f0: 56 dom, 10,665 var, 1.000x | f1: 56 dom, 10,664 var, 1.000x | f2: 56 dom, 10,664 var, 1.000x | f3: 56 dom, 10,664 var, 1.000x | f4: 56 dom, 10,664 var, 1.000x | max/mean 1.000
+B          | f0: 56 dom, 10,669 var, 1.000x | f1: 56 dom, 10,656 var, 0.999x | f2: 56 dom, 10,677 var, 1.001x | f3: 56 dom, 10,643 var, 0.998x | f4: 56 dom, 10,676 var, 1.001x | max/mean 1.001
+C_primary  | f0: 10 dom, 9,992 var, 0.937x | f1: 10 dom, 10,235 var, 0.960x | f2: 13 dom, 13,000 var, 1.219x | f3: 11 dom, 10,074 var, 0.945x | f4: 12 dom, 10,020 var, 0.940x | max/mean 1.219
+C_whole    | f0: 12 dom, 11,110 var, 1.042x | f1: 11 dom, 10,553 var, 0.990x | f2: 11 dom, 10,545 var, 0.989x | f3: 11 dom, 10,552 var, 0.989x | f4: 11 dom, 10,561 var, 0.990x | max/mean 1.042
+C_30       | f0: 11 dom, 10,579 var, 0.992x | f1: 11 dom, 10,559 var, 0.990x | f2: 11 dom, 10,564 var, 0.991x | f3: 12 dom, 10,999 var, 1.031x | f4: 11 dom, 10,620 var, 0.996x | max/mean 1.031
+
+primary components of 2 or more domains:
+ component  domains  variants  share_of_dev  fold                                                                                                                                              members
+         0       13     13000      0.243806     2 BBC1_YEAST CBX4_HUMAN DN7A_SACS2 DOCK1_MOUSE HECD1_HUMAN MYO3_YEAST NUSG_MYCTU OBSCN_HUMAN PSAE_PICP2 RFAH_ECOLI SPTN1_CHICK SR43C_ARATH SRBS1_HUMAN
+         1       10     10235      0.191951     1                                        ARGR_ECOLI CSN4_MOUSE NKX31_HUMAN PITX2_HUMAN POLG_PESV PR40A_HUMAN RAD_ANTMA RCRO_LAMBD RPC1_BP434 SBI_STAAM
+         2        5      4891      0.091727     0                                                                                               DNJA1_HUMAN PKN1_HUMAN RS15_GEOSE SDA_BACSU YNZC_BACSU
+         3        6      4448      0.083419     4                                                                                 AMFR_HUMAN BCHB_CHLTE CUE1_YEAST OTU7A_HUMAN RD23A_HUMAN SQSTM_MOUSE
+         4        3      3421      0.064159     3                                                                                                                   EPHB2_HUMAN NUSA_ECOLI TNKS2_HUMAN
+         5        3      1850      0.034696     3                                                                                                                    PIN1_HUMAN SAV1_MOUSE TCRG1_MOUSE
+         6        2      1774      0.033270     4                                                                                                                               FKBP3_HUMAN THO1_YEAST
+
+assertions passed: every variant assigned; no held-out (domain, position)/bundle/cluster/domain in training; no shared Pfam clan/family or CATH topology across the C-primary boundary; no frozen bundle split

@@ -1,0 +1,9 @@
+Mainly Beta domains in all 64: 13
+bundles that contain at least one Mainly Beta domain:
+ bundle  domains  variants  share_of_all  mainly_beta_domains                                                                                                                             beta_members  eligible_for_sealing
+      0       13     13984      0.212242                   12 BBC1_YEAST CBX4_HUMAN DN7A_SACS2 DOCK1_MOUSE HECD1_HUMAN MYO3_YEAST NUSG_MYCTU OBSCN_HUMAN PSAE_PICP2 RFAH_ECOLI SPTN1_CHICK SR43C_ARATH                 False
+      7        3      1986      0.030143                    1                                                                                                                               SAV1_MOUSE                  True
+
+Mainly Beta domains in ELIGIBLE bundles (every bundle but the 13-domain one): 1 in 1 bundle(s); in the excluded bundle: 12
+The rule needs at least 2 sealed Mainly Beta domains: NOT FEASIBLE with the 13-domain bundle excluded
+Excluded bundle share of all variants: 21.2% (cap in the draft rule: 15%)

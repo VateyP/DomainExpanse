@@ -1,0 +1,96 @@
+viewer ranking test: 64 domains, both models, flagged variants excluded and included; Chrome headless, 3D library disabled for this part
+recall of the 56 development domains recomputed from the out-of-fold predictions and the measured values: 224 of 224 (domain x model x subset) equal the saved value (|difference| < 1e-12)
+  running 8 domains in the browser: AMFR_HUMAN ... CSN4_MOUSE
+  running 8 domains in the browser: CUE1_YEAST ... HCP_LAMBD
+  running 8 domains in the browser: HECD1_HUMAN ... NUSA_ECOLI
+  running 8 domains in the browser: NUSG_MYCTU ... POLG_PESV
+  running 8 domains in the browser: PR40A_HUMAN ... RFAH_ECOLI
+  running 8 domains in the browser: RL20_AQUAE ... SOX30_HUMAN
+  running 8 domains in the browser: SPA_STAAU ... THO1_YEAST
+  running 8 domains in the browser: TNKS2_HUMAN ... YNZC_BACSU
+
+domain        role      lists    rows    cells  matched  mismatches  row click
+AMFR_HUMAN    dev          13     718     4800     4800           0         ok
+ARGR_ECOLI    dev          13     902     5904     5904           0         ok
+BBC1_YEAST    dev          13     814     5376     5376           0         ok
+BCHB_CHLTE    dev          13     748     4980     4980           0         ok
+CATR_CHLRE    dev          13     914     5976     5976           0         ok
+CBPA2_HUMAN   dev          13     908     5940     5940           0         ok
+CBX4_HUMAN    dev          13     758     5040     5040           0         ok
+CSN4_MOUSE    dev          13     924     6036     6036           0         ok
+CUE1_YEAST    dev          13     768     5100     5100           0         ok
+DN7A_SACS2    dev          13     786     5208     5208           0         ok
+DNJA1_HUMAN   dev          13     870     5712     5712           0         ok
+DOCK1_MOUSE   dev          13     870     5712     5712           0         ok
+EPHB2_HUMAN   dev          13     846     5568     5568           0         ok
+FECA_ECOLI    dev          13     848     5580     5580           0         ok
+FKBP3_HUMAN   dev          13     880     5772     5772           0         ok
+HCP_LAMBD     dev          13     808     5340     5340           0         ok
+HECD1_HUMAN   dev          13     870     5712     5712           0         ok
+ILF3_HUMAN    sealed       13     950     6192     6192           0         ok
+ISDH_STAAW    sealed       13     790     5232     5232           0         ok
+MAFG_MOUSE    dev          13     708     4740     4740           0         ok
+MBD11_ARATH   dev          13     848     5580     5580           0         ok
+MYO3_YEAST    dev          13     764     5076     5076           0         ok
+NKX31_HUMAN   dev          13     852     5604     5604           0         ok
+NUSA_ECOLI    dev          13     910     5952     5952           0         ok
+NUSG_MYCTU    dev          13     790     5232     5232           0         ok
+OBSCN_HUMAN   dev          13     870     5712     5712           0         ok
+ODP2_GEOSE    dev          13     666     4488     4488           0         ok
+OTU7A_HUMAN   dev          13     654     4416     4416           0         ok
+PIN1_HUMAN    sealed       13     694     4656     4656           0         ok
+PITX2_HUMAN   dev          13     768     5100     5100           0         ok
+PKN1_HUMAN    dev          13     904     5916     5916           0         ok
+POLG_PESV     dev          13     790     5232     5232           0         ok
+PR40A_HUMAN   dev          13     852     5604     5604           0         ok
+PSAE_PICP2    dev          13     870     5712     5712           0         ok
+RAD_ANTMA     dev          13     700     4692     4692           0         ok
+RBP1_HUMAN    sealed       13     810     5352     5352           0         ok
+RCD1_ARATH    dev          13     786     5208     5208           0         ok
+RCRO_LAMBD    dev          13     856     5628     5628           0         ok
+RD23A_HUMAN   dev          13     712     4764     4764           0         ok
+RFAH_ECOLI    dev          13     768     5100     5100           0         ok
+RL20_AQUAE    dev          13     840     5532     5532           0         ok
+RPC1_BP434    dev          13     834     5496     5496           0         ok
+RS15_GEOSE    dev          13     868     5700     5700           0         ok
+SAV1_MOUSE    sealed       13     688     4620     4620           0         ok
+SBI_STAAM     dev          13     798     5280     5280           0         ok
+SCIN_STAAR    dev          13     872     5724     5724           0         ok
+SDA_BACSU     dev          13     728     4860     4860           0         ok
+SOX30_HUMAN   dev          13     796     5268     5268           0         ok
+SPA_STAAU     dev          13     806     5328     5328           0         ok
+SPG2_STRSG    sealed       13     828     5460     5460           0         ok
+SPTN1_CHICK   dev          13     802     5304     5304           0         ok
+SQSTM_MOUSE   dev          13     688     4620     4620           0         ok
+SR43C_ARATH   dev          13     748     4980     4980           0         ok
+SRBS1_HUMAN   dev          13     868     5700     5700           0         ok
+TCRG1_MOUSE   sealed       13     670     4512     4512           0         ok
+THO1_YEAST    dev          13     660     4452     4452           0         ok
+TNKS2_HUMAN   dev          13     840     5532     5532           0         ok
+UBE4B_HUMAN   dev          13     826     5448     5448           0         ok
+UBR5_HUMAN    dev          13     828     5460     5460           0         ok
+VG08_BPP22    dev          13     690     4632     4632           0         ok
+VILI_CHICK    dev          13     870     5712     5712           0         ok
+VRPI_BPT7     sealed       13     840     5532     5532           0         ok
+YAIA_ECOLI    dev          13     758     5040     5040           0         ok
+YNZC_BACSU    dev          13     688     4620     4620           0         ok
+global-list click (dev_oof): first row NUSA_ECOLI E1C -> page shows NUSA_ECOLI, position 1, mutant C -> ok
+global-list click (sealed_final): first row RBP1_HUMAN E1C -> page shows RBP1_HUMAN, position 1, mutant C -> ok
+global-list click (dev_oof): first row NUSA_ECOLI E1C -> page shows NUSA_ECOLI, position 1, mutant C -> ok
+global-list click (sealed_final): first row RBP1_HUMAN E1C -> page shows RBP1_HUMAN, position 1, mutant C -> ok
+global-list click (dev_oof): first row NUSA_ECOLI E1C -> page shows NUSA_ECOLI, position 1, mutant C -> ok
+global-list click (sealed_final): first row RBP1_HUMAN E1C -> page shows RBP1_HUMAN, position 1, mutant C -> ok
+global-list click (dev_oof): first row NUSA_ECOLI E1C -> page shows NUSA_ECOLI, position 1, mutant C -> ok
+global-list click (sealed_final): first row RBP1_HUMAN E1C -> page shows RBP1_HUMAN, position 1, mutant C -> ok
+global-list click (dev_oof): first row NUSA_ECOLI E1C -> page shows NUSA_ECOLI, position 1, mutant C -> ok
+global-list click (sealed_final): first row RBP1_HUMAN E1C -> page shows RBP1_HUMAN, position 1, mutant C -> ok
+global-list click (dev_oof): first row NUSA_ECOLI E1C -> page shows NUSA_ECOLI, position 1, mutant C -> ok
+global-list click (sealed_final): first row RBP1_HUMAN E1C -> page shows RBP1_HUMAN, position 1, mutant C -> ok
+global-list click (dev_oof): first row NUSA_ECOLI E1C -> page shows NUSA_ECOLI, position 1, mutant C -> ok
+global-list click (sealed_final): first row RBP1_HUMAN E1C -> page shows RBP1_HUMAN, position 1, mutant C -> ok
+global-list click (dev_oof): first row NUSA_ECOLI E1C -> page shows NUSA_ECOLI, position 1, mutant C -> ok
+global-list click (sealed_final): first row RBP1_HUMAN E1C -> page shows RBP1_HUMAN, position 1, mutant C -> ok
+
+total: 64 domains, 832 lists compared (per-domain views: 303872 variants ranked in total over the 4 views of each domain), 51378 rows, 339756 cells compared, 339756 matched, 0 mismatching; 16140 withheld-variant lookups (each variant withheld for the sealed set in a development domain, looked for in the per-domain list of each of the 4 views of that domain: none found); per-domain row click ok in 64 of 64
+wrote results/test_viewer_ranking.csv
+RESULT (ranking): ALL RANKINGS MATCH THE RECOMPUTATION FROM THE SOURCE FILES

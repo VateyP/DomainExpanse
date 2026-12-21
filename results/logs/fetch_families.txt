@@ -1,0 +1,8 @@
+new requests: 320 | status counts: {'200': 273, '404': 46, '503': 1}
+kind      status
+cath      404        7
+interpro  503        1
+scop      404       39
+dtype: int64
+new requests: 1 | status counts: {'200': 1}
+Series([], dtype: int64)

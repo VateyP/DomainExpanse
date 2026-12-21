@@ -1,0 +1,2 @@
+wrote viewer/data/glossary.json: 23 terms, 5 how-to-read items, 5 key items, 3 colour options, 206 interface labels; 105 source quotes, every one found in its file
+numbers read from the code: {"ensemble_members_per_seed": 10, "model_seeds": 3, "ensemble_members_total": 30, "near_limit_low": -0.5, "near_limit_high": 4.5, "neighbour_radius_angstrom": 5.0}

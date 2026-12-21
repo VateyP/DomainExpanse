@@ -1,0 +1,32 @@
+features.csv: 65,887 rows x 17 features; sha256 df73d2ec12683e328c344e5639e759353048fe4eb842e9f9e1582cc7ca10ab21
+
+missing values per feature (of 65,887 rows):
+rsa           28
+contacts10    28
+
+domains with any missing feature: 1 of 64
+            wt_hyd  mt_hyd  d_hyd  wt_vol  mt_vol  d_vol  wt_chg  mt_chg  d_chg  wt_pro  mt_pro  wt_gly  mt_gly  blosum62  rsa  contacts10  rel_pos
+domain                                                                                                                                             
+SCIN_STAAR       0       0      0       0       0      0       0       0      0       0       0       0       0         0   28          28        0
+
+summary (non-missing):
+              count     mean     std      min    max
+wt_hyd      65887.0   -0.645   3.084   -4.500    4.5
+mt_hyd      65887.0   -0.436   2.915   -4.500    4.5
+d_hyd       65887.0    0.209   4.323   -9.000    9.0
+wt_vol      65887.0  136.579  37.289   60.100  227.8
+mt_vol      65887.0  142.270  40.601   60.100  227.8
+d_vol       65887.0    5.691  56.113 -167.700  167.7
+wt_chg      65887.0   -0.001   0.546   -1.000    1.0
+mt_chg      65887.0    0.002   0.437   -1.000    1.0
+d_chg       65887.0    0.002   0.721   -2.000    2.0
+wt_pro      65887.0    0.038   0.191    0.000    1.0
+mt_pro      65887.0    0.044   0.204    0.000    1.0
+wt_gly      65887.0    0.059   0.235    0.000    1.0
+mt_gly      65887.0    0.049   0.215    0.000    1.0
+blosum62    65887.0   -1.304   1.517   -4.000    3.0
+rsa         65859.0    0.392   0.269    0.000    1.0
+contacts10  65859.0   13.662   4.712    3.000   31.0
+rel_pos     65887.0    0.508   0.290    0.014    1.0
+
+rows with rsa exactly 0 or 1: 4404 1151 | contacts10 range 3 31

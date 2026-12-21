@@ -1,0 +1,19 @@
+m1_diag_globalperm_s20261226: dev rows 54,546; features 17; seed 20261221; members 10
+global permutation: seed 20261226; share of rows whose target changed 1.0000
+A          outer fold 0: train 43,636 test 10,910; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0666; elapsed 51s
+A          outer fold 1: train 43,637 test 10,909; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0622; elapsed 102s
+A          outer fold 2: train 43,637 test 10,909; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 100}; inner MSE 1.0610; elapsed 153s
+A          outer fold 3: train 43,637 test 10,909; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0640; elapsed 204s
+A          outer fold 4: train 43,637 test 10,909; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0750; elapsed 256s
+B          outer fold 0: train 43,637 test 10,909; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 100}; inner MSE 1.0621; elapsed 310s
+B          outer fold 1: train 43,527 test 11,019; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0666; elapsed 363s
+B          outer fold 2: train 43,696 test 10,850; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0670; elapsed 417s
+B          outer fold 3: train 43,717 test 10,829; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0592; elapsed 469s
+B          outer fold 4: train 43,607 test 10,939; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0726; elapsed 522s
+C_primary  outer fold 0: train 44,294 test 10,252; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0671; elapsed 577s
+C_primary  outer fold 1: train 44,126 test 10,420; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 100}; inner MSE 1.0668; elapsed 634s
+C_primary  outer fold 2: train 44,349 test 10,197; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 100}; inner MSE 1.0632; elapsed 688s
+C_primary  outer fold 3: train 43,870 test 10,676; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 100}; inner MSE 1.0668; elapsed 734s
+C_primary  outer fold 4: train 41,545 test 13,001; chosen {'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 20}; inner MSE 1.0606; elapsed 780s
+
+outer-fold runs: 15; tuning fits: 480; member fits: 150; total 781s

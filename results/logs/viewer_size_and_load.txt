@@ -1,0 +1,8 @@
+viewer/data: 66 files, 23.89 MB (23,892,274 bytes); gzip level 6: 5.79 MB (5,785,154 bytes)
+viewer/structures: 64 files, 4.76 MB (4,759,959 bytes); gzip level 6: 1.09 MB (1,086,027 bytes)
+viewer/data: 64 domain files, total 23.84 MB (23,838,204 bytes); largest CBPA2_HUMAN.json 484,062 bytes; smallest TCRG1_MOUSE.json 227,507 bytes; index.json 23,852 bytes; glossary.json 30,218 bytes
+viewer/index.html: 39,557 bytes; whole viewer folder: 29.28 MB (29,276,349 bytes)
+
+localhost fetch (10 fetches each; request to last byte, then json.loads); times in milliseconds
+data/index.json: 23,852 bytes; fetch first 6.3, median 0.3, max 6.3; json.loads median 0.1, max 0.1
+data/CBPA2_HUMAN.json: 484,062 bytes; fetch first 0.7, median 0.4, max 0.9; json.loads median 1.8, max 2.0

@@ -1,0 +1,20 @@
+five outer-fold mean rho | plain mean of the five | all-domain mean per-domain rho (metrics file; recomputed from the per-domain file) | range in model_comparison.csv | inside?
+
+M1 A         folds [+0.7005 +0.7044 +0.7004 +0.6987 +0.7056]  plain mean +0.7019  all-domain +0.7044 (+0.7044)  table range [+0.6987, +0.7056]  inside: yes  (all-domain minus plain fold mean +0.0024)
+M1 B         folds [+0.6091 +0.6130 +0.6000 +0.5808 +0.5830]  plain mean +0.5972  all-domain +0.6079 (+0.6079)  table range [+0.5808, +0.6130]  inside: yes  (all-domain minus plain fold mean +0.0107)
+M1 C_primary folds [+0.6113 +0.6371 +0.5899 +0.5926 +0.5951]  plain mean +0.6052  all-domain +0.6040 (+0.6040)  table range [+0.5899, +0.6371]  inside: yes  (all-domain minus plain fold mean -0.0012)
+M2 A         folds [+0.7829 +0.7900 +0.7878 +0.7819 +0.7854]  plain mean +0.7856  all-domain +0.7876 (+0.7876)  table range [+0.7819, +0.7900]  inside: yes  (all-domain minus plain fold mean +0.0020)
+M2 B         folds [+0.6831 +0.6687 +0.6880 +0.6765 +0.6729]  plain mean +0.6778  all-domain +0.6920 (+0.6920)  table range [+0.6687, +0.6880]  inside: NO, outside by 0.0041  (all-domain minus plain fold mean +0.0142)
+M2 C_primary folds [+0.7055 +0.7147 +0.6495 +0.6825 +0.6477]  plain mean +0.6800  all-domain +0.6784 (+0.6784)  table range [+0.6477, +0.7147]  inside: yes  (all-domain minus plain fold mean -0.0016)
+
+checks of the table against its source files:
+  range in model_comparison.csv equals min and max of the five fold values in every cell: True
+  rho_mean in model_comparison.csv equals the metrics file in every cell: True
+  all-domain mean recomputed from the per-domain file equals the metrics file in every cell: True
+
+cells whose all-domain mean lies OUTSIDE the range of the five fold means: 1 of 6: M2 B
+sd across domains, fold-level (mean of the five folds) against all-domain: M1 A 0.084 vs 0.075; M1 B 0.158 vs 0.090; M1 C_primary 0.088 vs 0.089; M2 A 0.064 vs 0.056; M2 B 0.138 vs 0.080; M2 C_primary 0.074 vs 0.081
+
+READING (from the files): the table values are the numbers in the source files; no cell is a copying error. The two quantities are different estimators (definitions above), so the all-domain mean is not an average of the
+fold values and need not lie inside their range. The fold-level rho varies more across domains than the all-domain rho in: M1 A, M1 B, M2 A, M2 B; it does not in: M1 C_primary, M2 C_primary.
+NOT TESTED here: why the all-domain mean sits above the plain fold mean in regime B (M1 +0.0107, M2 +0.0142); a test would recompute per-domain rho from the saved predictions, which was outside this task.

@@ -1,0 +1,15 @@
+OK    1. page requests: every src, href, action, fetch() and url() is a relative path; no request to another address
+INFO  1. text of the page, not a request: SVG namespace string (not a request)
+INFO  1. text of the page, not a request: http://localhost:8000/ at line 453, text of the page's error message (p;&amp; python3 -m http.server 8000</code>, then open <code>http://localhost:8000/...)
+OK    1. data files: 68 files read; 64 structure file names, all relative (structures/...)
+INFO  1. web address inside the text of 64 data files (a citation, not a request): https://creativecommons.org/licenses/by/4.0/
+INFO  1. web address inside the text of 64 data files (a citation, not a request): https://www.wwpdb.org/about/usage-policies
+INFO  1. web address inside the text of 64 data files (a citation, not a request): https://zenodo.org/records/7992926
+INFO  1. third-party library files (not edited): 3Dmol-min.js has 14 web-address strings; whether the page makes any request to another address is tested by src/check_viewer_hosting.py
+OK    2. size: viewer/ holds 135 files, 29.5 MB in all; the largest is lib/3Dmol-min.js at 0.58 MB, 0.6% of the 100 MB per-file limit
+INFO  3. footer credit: 1 distinct text(s) across 64 domain files: Data: Tsuboyama et al. 2023, Nature 620, 434-444 (doi 10.1038/s41586-023-06328-6), CC BY 4.0, from the Zenodo record https://zenodo.org/records/7992926 (version v2_230420) via ProteinGym. Filtered to single substitutions and reformatted for this viewer. Licence: https://creativecommons.org/licenses/by/4.0/
+OK    3. footer credit has every required part
+OK    self-test: a fetch of an absolute path: reported
+OK    self-test: a script loaded from localhost: reported
+OK    self-test: the licence name removed from the credit: reported
+RESULT NO ABSOLUTE PATH OR OTHER ADDRESS REQUESTED; SIZE WITHIN THE LIMIT; FOOTER CREDIT COMPLETE

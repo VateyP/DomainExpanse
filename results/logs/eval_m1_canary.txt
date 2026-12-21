@@ -1,0 +1,41 @@
+metric self-check: B0 regime A rho_mean +0.459734434461 equals the logged value (|diff| 0.0e+00)
+m1_canary: predictions 163,638 rows, seeds 1; the 13-domain bundle is in C-primary fold 4
+
+== m1_canary: per-domain Spearman rho and top-10% recall (mean (sd across domains)), domains with undefined rho
+A          all        domains 56 undefined 0: rho +0.072 (0.086) median +0.068 | recall 0.101 (0.049)
+A          unflagged  domains 56 undefined 0: rho +0.068 (0.088) median +0.064 | recall 0.102 (0.049)
+B          all        domains 56 undefined 0: rho +0.122 (0.103) median +0.135 | recall 0.113 (0.056)
+B          unflagged  domains 56 undefined 0: rho +0.118 (0.104) median +0.131 | recall 0.114 (0.057)
+C_primary  all        domains 56 undefined 0: rho +0.119 (0.098) median +0.111 | recall 0.107 (0.062)
+C_primary  unflagged  domains 56 undefined 0: rho +0.116 (0.097) median +0.109 | recall 0.109 (0.062)
+
+spread of the headline over model seeds (mean per-domain rho, all variants):
+   regime  seeds  rho_mean_over_seeds  rho_mean_sd_over_seeds  recall_mean_over_seeds
+        A      1               0.0723                     NaN                  0.1008
+        B      1               0.1222                     NaN                  0.1127
+C_primary      1               0.1193                     NaN                  0.1067
+
+fold-level (fold 4 of C primary holds the 13-domain bundle; in A and B every fold holds variants of all 13 of its domains):
+   regime  outer_fold  domains  variants  rho_mean  rho_sd  rho_undefined  recall_mean  bundle13_domains_in_fold  holds_13_domain_bundle
+        A           0       56     10910    0.0565  0.1199              0       0.1165                        13                   False
+        A           1       56     10909    0.0993  0.1168              0       0.1106                        13                   False
+        A           2       56     10909    0.0503  0.1057              0       0.0974                        13                   False
+        A           3       56     10909    0.0835  0.1101              0       0.0969                        13                   False
+        A           4       56     10909    0.0626  0.1105              0       0.1074                        13                   False
+        B           0       56     10909    0.1251  0.2186              0       0.0993                        13                   False
+        B           1       56     11019    0.1949  0.2349              0       0.1289                        13                   False
+        B           2       56     10850   -0.0155  0.2141              0       0.0806                        13                   False
+        B           3       56     10829    0.0809  0.2046              0       0.1122                        13                   False
+        B           4       56     10939    0.1644  0.1846              0       0.1263                        13                   False
+C_primary           0       10     10252    0.1383  0.0854              0       0.1157                         0                   False
+C_primary           1       10     10420    0.1188  0.1277              0       0.1072                         0                   False
+C_primary           2       10     10197    0.1315  0.0963              0       0.0924                         0                   False
+C_primary           3       13     10676    0.1469  0.0832              0       0.0987                         0                   False
+C_primary           4       13     13001    0.0681  0.0902              0       0.1183                        13                    True
+
+leakage gap (A minus C primary, mean per-domain rho; paired bootstrap over domains):
+method    subset  domains     gap      lo      hi
+    M1       all       56 -0.0470 -0.0685 -0.0256
+    M1 unflagged       56 -0.0483 -0.0687 -0.0269
+
+CANARY: largest |mean per-domain rho| over regimes = 0.1222; rule <= 0.03 -> FAIL: STOP

@@ -1,0 +1,7 @@
+RCRO_LAMBD 1ORC | offset changes at target_pos: [(1, 2), (55, 1), (56, 0), (57, -1), (58, -2), (59, -3)] | icodes: ['A', 'B', 'C', 'D', 'E']
+SPTN1_CHICK 1TUD | offset changes at target_pos: [(1, 48), (15, -13)] | icodes: []
+ pdb             expdta  resolution  n_models chain
+2O2W POWDER DIFFRACTION         NaN         0     A
+[['DN7A_SACS2', '1JIC'], ['VG08_BPP22', '2GP8'], ['VRPI_BPT7', '2WNM']] (NMR entries with a single, unnumbered model)
+chain letters: {'A': 62, 'P': 1, 'X': 1} | entries with >1 chain: [['SPA_STAAU', '1LP1', 2]]
+helix_frac in domains with records: median 0.71

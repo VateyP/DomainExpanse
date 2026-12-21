@@ -1,0 +1,80 @@
+viewer validation test: 64 domain page(s); Chrome headless, 3D library disabled for this test
+recomputation of the saved summary numbers from the per-domain files: 387 of 387 equal (|difference| < 1e-9; rho mean, sd, recall mean, sd for 15 dev cells and 6 sealed cells, and the 5 leakage gaps)
+  running 8 domains in the browser: AMFR_HUMAN ... CSN4_MOUSE
+  running 8 domains in the browser: CUE1_YEAST ... HCP_LAMBD
+  running 8 domains in the browser: HECD1_HUMAN ... NUSA_ECOLI
+  running 8 domains in the browser: NUSG_MYCTU ... POLG_PESV
+  running 8 domains in the browser: PR40A_HUMAN ... RFAH_ECOLI
+  running 8 domains in the browser: RL20_AQUAE ... SOX30_HUMAN
+  running 8 domains in the browser: SPA_STAAU ... THO1_YEAST
+  running 8 domains in the browser: TNKS2_HUMAN ... YNZC_BACSU
+
+domain        role       items  matched  mismatches
+AMFR_HUMAN    dev        10638    10638           0   (domain-independent parts also read here)
+ARGR_ECOLI    dev        14821    14821           0
+BBC1_YEAST    dev        12493    12493           0
+BCHB_CHLTE    dev        10237    10237           0
+CATR_CHLRE    dev        15229    15229           0
+CBPA2_HUMAN   dev        15409    15409           0
+CBX4_HUMAN    dev        10537    10537           0
+CSN4_MOUSE    dev        15421    15421           0
+CUE1_YEAST    dev        12246    12246           0   (domain-independent parts also read here)
+DN7A_SACS2    dev        11593    11593           0
+DNJA1_HUMAN   dev        13993    13993           0
+DOCK1_MOUSE   dev        13981    13981           0
+EPHB2_HUMAN   dev        14269    14269           0
+FECA_ECOLI    dev        13813    13813           0
+FKBP3_HUMAN   dev        14257    14257           0
+HCP_LAMBD     dev        11977    11977           0
+HECD1_HUMAN   dev        15330    15330           0   (domain-independent parts also read here)
+ILF3_HUMAN    sealed     16309    16309           0
+ISDH_STAAW    sealed     11641    11641           0
+MAFG_MOUSE    dev         8965     8965           0
+MBD11_ARATH   dev        13285    13285           0
+MYO3_YEAST    dev        10909    10909           0
+NKX31_HUMAN   dev        13225    13225           0
+NUSA_ECOLI    dev        15037    15037           0
+NUSG_MYCTU    dev        12930    12930           0   (domain-independent parts also read here)
+OBSCN_HUMAN   dev        13957    13957           0
+ODP2_GEOSE    dev         7777     7777           0
+OTU7A_HUMAN   dev         7501     7501           0
+PIN1_HUMAN    sealed      8593     8593           0
+PITX2_HUMAN   dev        10825    10825           0
+PKN1_HUMAN    dev        14977    14977           0
+POLG_PESV     dev        11449    11449           0
+PR40A_HUMAN   dev        14598    14598           0   (domain-independent parts also read here)
+PSAE_PICP2    dev        14029    14029           0
+RAD_ANTMA     dev         8965     8965           0
+RBP1_HUMAN    sealed     12061    12061           0
+RCD1_ARATH    dev        11437    11437           0
+RCRO_LAMBD    dev        13753    13753           0
+RD23A_HUMAN   dev         9181     9181           0
+RFAH_ECOLI    dev        11149    11149           0
+RL20_AQUAE    dev        14118    14118           0   (domain-independent parts also read here)
+RPC1_BP434    dev        12937    12937           0
+RS15_GEOSE    dev        13753    13753           0
+SAV1_MOUSE    sealed      8509     8509           0
+SBI_STAAM     dev        11857    11857           0
+SCIN_STAAR    dev        13969    13969           0
+SDA_BACSU     dev         9577     9577           0
+SOX30_HUMAN   dev        11653    11653           0
+SPA_STAAU     dev        13122    13122           0   (domain-independent parts also read here)
+SPG2_STRSG    sealed     12709    12709           0
+SPTN1_CHICK   dev        12085    12085           0
+SQSTM_MOUSE   dev         8341     8341           0
+SR43C_ARATH   dev        10213    10213           0
+SRBS1_HUMAN   dev        13933    13933           0
+TCRG1_MOUSE   sealed      7813     7813           0
+THO1_YEAST    dev         7729     7729           0
+TNKS2_HUMAN   dev        14082    14082           0   (domain-independent parts also read here)
+UBE4B_HUMAN   dev        12877    12877           0
+UBR5_HUMAN    dev        12601    12601           0
+VG08_BPP22    dev         8521     8521           0
+VILI_CHICK    dev        13837    13837           0
+VRPI_BPT7     sealed     12925    12925           0
+YAIA_ECOLI    dev        10693    10693           0
+YNZC_BACSU    dev         8413     8413           0
+
+total: 64 domains, 775064 numbers and texts compared with the source files, 775064 matched, 0 mismatching; domain-independent parts read in 8 pages; scatter points compared: 123704 (both models)
+wrote results/test_viewer_validation.csv
+RESULT: EVERY NUMBER IN THE VALIDATION PANEL MATCHES THE SOURCE FILES

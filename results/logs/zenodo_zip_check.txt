@@ -1,0 +1,32 @@
+                                                  file      bytes                              md5                                                           sha256               owner_supplied_md5 md5_matches_owner
+                              Data_tables_for_figs.zip   24125970 c4b6a64345e30e1b9e2e40a266d14a68 69f6d5a68ba961759879ab60b3f168b8fad1bce0b0b810ac490fe85001515890 c4b6a64345e30e1b9e2e40a266d14a68              True
+domainexpanse/data/raw/zenodo/Data_tables_for_figs.zip   24125970 c4b6a64345e30e1b9e2e40a266d14a68 69f6d5a68ba961759879ab60b3f168b8fad1bce0b0b810ac490fe85001515890 c4b6a64345e30e1b9e2e40a266d14a68              True
+                                     K50_dG_tables.zip  449818840 1cd1e460db6aa907e17c1249b35fbb82 61c6f9bf1c9c4342a1362352390982dcbf24d96a8df7bae9fb15464b2ef96541                              NaN              None
+                         Processed_K50_dG_datasets.zip 1013678473 f7e8c553efee734cf161ee6f2b0a09cf e1c52e14d27b18b846cd87c719eb3f3adae6f736e700962bb7da82fd031488e9                              NaN              None
+
+                                     zip                                                                 member  bytes_uncompressed  bytes_compressed  unsafe_path
+                Data_tables_for_figs.zip                                                  Data_tables_for_figs/                   0                 0        False
+                Data_tables_for_figs.zip           Data_tables_for_figs/dG_GEMME_non_redundant_natural_Fig6.csv             4688572           1964030        False
+                Data_tables_for_figs.zip                    Data_tables_for_figs/dG_for_double_mutants_Fig4.csv            20261650           6918873        False
+                Data_tables_for_figs.zip                            Data_tables_for_figs/dG_extdG_data_Fig1.csv              159186             27587        False
+                Data_tables_for_figs.zip                 Data_tables_for_figs/dG_non_redundant_natural_Fig5.csv             2109536            939602        False
+                Data_tables_for_figs.zip                          Data_tables_for_figs/dG_site_feature_Fig3.csv            31400444          14272198        False
+data/raw/zenodo/Data_tables_for_figs.zip                                                  Data_tables_for_figs/                   0                 0        False
+data/raw/zenodo/Data_tables_for_figs.zip           Data_tables_for_figs/dG_GEMME_non_redundant_natural_Fig6.csv             4688572           1964030        False
+data/raw/zenodo/Data_tables_for_figs.zip                    Data_tables_for_figs/dG_for_double_mutants_Fig4.csv            20261650           6918873        False
+data/raw/zenodo/Data_tables_for_figs.zip                            Data_tables_for_figs/dG_extdG_data_Fig1.csv              159186             27587        False
+data/raw/zenodo/Data_tables_for_figs.zip                 Data_tables_for_figs/dG_non_redundant_natural_Fig5.csv             2109536            939602        False
+data/raw/zenodo/Data_tables_for_figs.zip                          Data_tables_for_figs/dG_site_feature_Fig3.csv            31400444          14272198        False
+                       K50_dG_tables.zip                                                         K50_dG_tables/                   0                 0        False
+                       K50_dG_tables.zip                                           K50_dG_tables/Lib3_K50dG.csv           529739914         186980751        False
+                       K50_dG_tables.zip                                           K50_dG_tables/Lib4_K50dG.csv           195430243          68968400        False
+                       K50_dG_tables.zip                                           K50_dG_tables/Lib2_K50dG.csv           367370933         134449394        False
+                       K50_dG_tables.zip                                           K50_dG_tables/Lib1_K50dG.csv           156440347          59417637        False
+           Processed_K50_dG_datasets.zip                                             Processed_K50_dG_datasets/                   0                 0        False
+           Processed_K50_dG_datasets.zip Processed_K50_dG_datasets/Tsuboyama2023_Dataset2_Dataset3_20230416.csv           697658024         209854627        False
+           Processed_K50_dG_datasets.zip          Processed_K50_dG_datasets/Tsuboyama2023_Dataset1_20230416.csv          1284629306         446873715        False
+           Processed_K50_dG_datasets.zip                          Processed_K50_dG_datasets/Triple_DMS_list.csv                1563               606        False
+           Processed_K50_dG_datasets.zip                          Processed_K50_dG_datasets/Single_DMS_list.csv              425270            197283        False
+           Processed_K50_dG_datasets.zip                          Processed_K50_dG_datasets/Double_DMS_list.csv               85739             37869        False
+           Processed_K50_dG_datasets.zip                     Processed_K50_dG_datasets/Heat_maps_double_DMS.zip            89055076          88905561        False
+           Processed_K50_dG_datasets.zip                     Processed_K50_dG_datasets/Heat_maps_single_DMS.zip           267946536         267802782        False

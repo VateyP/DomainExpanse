@@ -1,0 +1,90 @@
+=== self-test with format check on devcheck_predictions_m1.csv ===
+1. refusal without --confirm
+DRY RUN: --confirm not given. Nothing was read and nothing was written. The sealed set is scored once, for both models; pass --confirm, --predictions-m1 and --predictions-m2 to do it.
+  [PASS] no --confirm: exit code 2, sealed path never touched, no run log, no output
+2. refusal on a wrong sealed hash
+REFUSED: the sealed file's sha256 d341d23dbf6c0f53acf783036a84827b85150644f37d5578970ac593884973fe differs from the frozen value in config.py
+  [PASS] wrong hash: exit code 3, no START line, no output
+3. a complete run, then refusal after a completed run
+  [PASS] run with the right hash: exit code 0, START then DONE in the log, both outputs written
+  [PASS] START line carries the sealed hash and both predictions hashes
+REFUSED: the run log already holds a completed run; the sealed set is scored once.
+  [PASS] second run: exit code 3, log and outputs unchanged
+4. per-regime prediction column and hand-computed values (end-to-end result files)
+  [PASS] M1 uses prediction_A for A (+1), prediction_B for B (-1), prediction_C_primary for C (+1); M2 the mirror image
+  [PASS] domains and variants per regime: A 1 domain 40, B 1 domain 40, C 2 domains 80
+  [PASS] unflagged subset drops the 4 flagged variants of each domain (A: 36 variants)
+  [PASS] sealed C also summarised without SAV1_MOUSE (1 domain, 40 variants)
+  [PASS] toy case, 5 variants: rho = 1 - 6*4/(5*24) = 0.8 and top-1 recall = 0 by hand  (computed rho 0.800000, recall 0.0)
+  [PASS] toy case, 20 variants: rho = 1 - 12/7980 = 0.998496 and top-2 recall = 1 by hand  (computed rho 0.998496, recall 1.0)
+  [PASS] constant predictions give an undefined rho (NaN), not a number
+5. broken inputs are caught
+  [PASS] an identifier without a score is caught
+  [PASS] a duplicated identifier is caught
+  [PASS] a predictions file with a missing row is caught
+  [PASS] a predictions file with a missing value is caught
+  [PASS] a predictions file without a regime column is caught
+6. a crash partway through leaves nothing that trips the one-run guard
+  [PASS] crash during scoring: START in the log, no DONE, no output file
+NOTE: the run log holds an earlier START without DONE (an incomplete run); this run recomputes everything and overwrites any partial output.
+  [PASS] rerun after it: runs to the end (exit 0), DONE written, both outputs present
+  [PASS] crash while writing the second temporary file: no final output, no temporary file left, no DONE  (files with out_ or .tmp: [])
+NOTE: the run log holds an earlier START without DONE (an incomplete run); this run recomputes everything and overwrites any partial output.
+  [PASS] rerun after it: exit 0 and DONE written
+  [PASS] crash between the two renames: one output file exists, no temporary file left, still no DONE (guard not tripped)  (files with out_ or .tmp: ['out_sealed.csv'])
+NOTE: the run log holds an earlier START without DONE (an incomplete run); this run recomputes everything and overwrites any partial output.
+REFUSED: the run log already holds a completed run; the sealed set is scored once.
+  [PASS] rerun after it: exit 0, both outputs rewritten, DONE written; a further run is then refused
+7. layout of a predictions file written by predict_sealed.py --dev-check, against what this script reads
+  [PASS] columns are exactly domain, mutant, prediction_A, prediction_B, prediction_C_primary, in this order  (found ['domain', 'mutant', 'prediction_A', 'prediction_B', 'prediction_C_primary'])
+  [PASS] the identifier file has the sealed layout (domain, position, mutant, regime)  (found ['domain', 'position', 'mutant', 'regime'])
+  [PASS] attach_predictions accepts the file (one row per identifier, no missing value, no duplicates)
+  [PASS] the column chosen for each row is the column of its regime
+  [PASS] the numeric columns are finite and the domain names match the scores table's names (no DMS file suffix)
+
+self-test: 28 of 28 checks passed
+=== self-test with format check on devcheck_predictions_m2.csv ===
+1. refusal without --confirm
+DRY RUN: --confirm not given. Nothing was read and nothing was written. The sealed set is scored once, for both models; pass --confirm, --predictions-m1 and --predictions-m2 to do it.
+  [PASS] no --confirm: exit code 2, sealed path never touched, no run log, no output
+2. refusal on a wrong sealed hash
+REFUSED: the sealed file's sha256 d341d23dbf6c0f53acf783036a84827b85150644f37d5578970ac593884973fe differs from the frozen value in config.py
+  [PASS] wrong hash: exit code 3, no START line, no output
+3. a complete run, then refusal after a completed run
+  [PASS] run with the right hash: exit code 0, START then DONE in the log, both outputs written
+  [PASS] START line carries the sealed hash and both predictions hashes
+REFUSED: the run log already holds a completed run; the sealed set is scored once.
+  [PASS] second run: exit code 3, log and outputs unchanged
+4. per-regime prediction column and hand-computed values (end-to-end result files)
+  [PASS] M1 uses prediction_A for A (+1), prediction_B for B (-1), prediction_C_primary for C (+1); M2 the mirror image
+  [PASS] domains and variants per regime: A 1 domain 40, B 1 domain 40, C 2 domains 80
+  [PASS] unflagged subset drops the 4 flagged variants of each domain (A: 36 variants)
+  [PASS] sealed C also summarised without SAV1_MOUSE (1 domain, 40 variants)
+  [PASS] toy case, 5 variants: rho = 1 - 6*4/(5*24) = 0.8 and top-1 recall = 0 by hand  (computed rho 0.800000, recall 0.0)
+  [PASS] toy case, 20 variants: rho = 1 - 12/7980 = 0.998496 and top-2 recall = 1 by hand  (computed rho 0.998496, recall 1.0)
+  [PASS] constant predictions give an undefined rho (NaN), not a number
+5. broken inputs are caught
+  [PASS] an identifier without a score is caught
+  [PASS] a duplicated identifier is caught
+  [PASS] a predictions file with a missing row is caught
+  [PASS] a predictions file with a missing value is caught
+  [PASS] a predictions file without a regime column is caught
+6. a crash partway through leaves nothing that trips the one-run guard
+  [PASS] crash during scoring: START in the log, no DONE, no output file
+NOTE: the run log holds an earlier START without DONE (an incomplete run); this run recomputes everything and overwrites any partial output.
+  [PASS] rerun after it: runs to the end (exit 0), DONE written, both outputs present
+  [PASS] crash while writing the second temporary file: no final output, no temporary file left, no DONE  (files with out_ or .tmp: [])
+NOTE: the run log holds an earlier START without DONE (an incomplete run); this run recomputes everything and overwrites any partial output.
+  [PASS] rerun after it: exit 0 and DONE written
+  [PASS] crash between the two renames: one output file exists, no temporary file left, still no DONE (guard not tripped)  (files with out_ or .tmp: ['out_sealed.csv'])
+NOTE: the run log holds an earlier START without DONE (an incomplete run); this run recomputes everything and overwrites any partial output.
+REFUSED: the run log already holds a completed run; the sealed set is scored once.
+  [PASS] rerun after it: exit 0, both outputs rewritten, DONE written; a further run is then refused
+7. layout of a predictions file written by predict_sealed.py --dev-check, against what this script reads
+  [PASS] columns are exactly domain, mutant, prediction_A, prediction_B, prediction_C_primary, in this order  (found ['domain', 'mutant', 'prediction_A', 'prediction_B', 'prediction_C_primary'])
+  [PASS] the identifier file has the sealed layout (domain, position, mutant, regime)  (found ['domain', 'position', 'mutant', 'regime'])
+  [PASS] attach_predictions accepts the file (one row per identifier, no missing value, no duplicates)
+  [PASS] the column chosen for each row is the column of its regime
+  [PASS] the numeric columns are finite and the domain names match the scores table's names (no DMS file suffix)
+
+self-test: 28 of 28 checks passed

@@ -1,0 +1,8 @@
+site folder viewer/: 135 files, 29.5 MB; files of 100 MB or more: none; names starting with _: none; loaded from another web address: nothing
+served at /domainexpanse/viewer/, 3 runs, 64 domains each: requests [134, 134, 134]; missing none; wrong letter case none; views that never became ready 0
+first load: 1.3 MB requested before the first domain is ready
+data folder missing: error message shown, says to start the server, no file chooser -> yes
+3D renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)
+first load: 3 timings; median 140 ms, slowest 206 ms
+change of domain: 189 timings; median 26 ms, slowest 56 ms
+RESULT: THE VIEWER LOADS FROM A SUB-ADDRESS WITH EVERY FILE FOUND

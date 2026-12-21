@@ -1,0 +1,5 @@
+{'ok': 64} | total MB 76.8
+Empty DataFrame
+Columns: [pdb, fmt, status, bytes]
+Index: []
+final format per entry: {'pdb': 64} | entries obtained: 64 of 64

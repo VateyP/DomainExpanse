@@ -1,0 +1,40 @@
+group                                sealed_C_domains (wholly sealed)   dev_domains  all 64 domains
+domains                                                         8.000     56.000000       64.000000
+variants_min                                                  621.000    635.000000      621.000000
+variants_q25                                                  684.250    925.250000      910.250000
+variants_median                                               957.500   1067.500000     1037.500000
+variants_q75                                                 1033.500   1212.250000     1211.250000
+variants_max                                                 1329.000   1357.000000     1357.000000
+variants_mean                                                 913.250   1046.089286     1029.484375
+seq_len_min                                                    37.000     39.000000       37.000000
+seq_len_q25                                                    42.000     52.000000       52.000000
+seq_len_median                                                 53.500     59.000000       57.000000
+seq_len_q75                                                    56.000     66.000000       66.000000
+seq_len_max                                                    71.000     72.000000       72.000000
+seq_len_mean                                                   51.125     58.160714       57.281250
+variants_total                                               7306.000  58581.000000    65887.000000
+pfam_clan                                                       5.000     40.000000       45.000000
+pfam_family                                                     3.000     12.000000       15.000000
+pfam_none                                                       0.000      4.000000        4.000000
+cath_labelled                                                   6.000     51.000000       57.000000
+cath_unlabelled                                                 2.000      5.000000        7.000000
+cath_class_Mainly Alpha                                         2.000     31.000000       33.000000
+cath_class_Mainly Beta                                          1.000     12.000000       13.000000
+cath_class_Alpha Beta                                           3.000      6.000000        9.000000
+cath_class_Few Secondary Structures                             0.000      2.000000        2.000000
+cath_class_none                                                 2.000      5.000000        7.000000
+
+other CATH class labels (not in the table rows above): []
+
+Sealed variants inside the dev domains (B + A): per-domain sealed share min / median / max = 0.059 / 0.068 / 0.080; sealed variants 4035
+
+Sealed C domains:
+     domain  variants  seq_len pfam_label_type         pfam_clan cath_topology_T   cath_class
+ ILF3_HUMAN      1329       71            clan       CL0196:DSRM        3.30.160   Alpha Beta
+ ISDH_STAAW       940       55          family PF20861:(no clan)         1.20.58 Mainly Alpha
+ PIN1_HUMAN       686       39            clan         CL0680:WW                         none
+ RBP1_HUMAN       975       52          family PF20924:(no clan)         1.20.58 Mainly Alpha
+ SAV1_MOUSE       679       43            clan         CL0680:WW         2.20.70  Mainly Beta
+ SPG2_STRSG      1029       56            clan  CL0072:Ubiquitin         3.10.20   Alpha Beta
+TCRG1_MOUSE       621       37            clan         CL0680:WW                         none
+  VRPI_BPT7      1047       56          family PF16857:(no clan)         3.10.20   Alpha Beta

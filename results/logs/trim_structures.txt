@@ -1,0 +1,13 @@
+trim_structures: 64 domains; Biopython 1.88; rule: viewer copy: first model only, exported chain only, protein atoms only (ATOM, and HETATM of modified amino acids); water, ligands, other chains and other models removed
+
+originals (data/raw/structures): 64 files, 76,799,826 bytes; SHA-256 unchanged after trimming in 64 of 64
+trimmed copies (viewer/structures): 64 files, 4,759,959 bytes (4.76 MB); 6.2% of the originals; largest 2D1U 123,654 bytes
+atoms kept 58,535; dropped: other models 865,222, other chains 530, water/ligands 1,271; ANISOU/TER lines 4,486
+checks: same residues, residue names and atom counts as the original first model and chain: 64 of 64; every position map row resolves to the same amino acid in the trimmed file: 64 of 64 domains (3666 of 3666 positions); 5 A neighbour sets equal: 64 of 64
+   RCRO_LAMBD (insertion codes at positions 55 to 59): chain A, source 70,065 -> trimmed 40,791 bytes, 63 of 63 positions resolve, modified residues kept 0, neighbours equal True
+   PITX2_HUMAN (chain P): chain P, source 1,940,598 -> trimmed 95,952 bytes, 52 of 52 positions resolve, modified residues kept 0, neighbours equal True
+   VILI_CHICK (chain X): chain X, source 75,411 -> trimmed 43,788 bytes, 65 of 65 positions resolve, modified residues kept 0, neighbours equal True
+   SCIN_STAAR (modified residues MSE at 42 and 53): chain A, source 90,963 -> trimmed 50,835 bytes, 70 of 70 positions resolve, modified residues kept 2, neighbours equal True
+   SPA_STAAU (2 chains in the source file): chain A, source 123,687 -> trimmed 35,283 bytes, 55 of 55 positions resolve, modified residues kept 0, neighbours equal True
+   SPTN1_CHICK (numbering jump 62 to 2): chain A, source 68,202 -> trimmed 39,576 bytes, 60 of 60 positions resolve, modified residues kept 0, neighbours equal True
+RESULT: ALL CHECKS PASSED

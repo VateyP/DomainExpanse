@@ -1,0 +1,7 @@
+INFO  check_header_only_edit.py: not in the copy made before the edit (written after it); not compared
+INFO  check_fresh_copy.py: code edited on purpose after the header edit; not compared here (only: the path is gone from its header)
+INFO  list_script_order.py: code edited on purpose after the header edit; not compared here (only: the path is gone from its header)
+OK    changed scripts compared: 28 of 28 differ from the copy only in header lines where the path became python (37 lines in all); the code outside the header has an identical syntax tree; line counts equal
+OK    kept scripts: 27 of 27 are byte-for-byte the copy made before the edit
+INFO  scripts in src/: 113; changed 30; kept with the path 27; the rest never held the path in a header or are not listed
+RESULT ONLY THE PATH IN THE HEADERS OF THE CHANGED SCRIPTS DIFFERS; THE KEPT SCRIPTS ARE UNTOUCHED

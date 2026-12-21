@@ -1,0 +1,37 @@
+regime,fold,variants,domains
+A random variants,0,13178,64
+A random variants,1,13178,64
+A random variants,2,13177,64
+A random variants,3,13177,64
+A random variants,4,13177,64
+"B (domain,position)",0,13229,64
+"B (domain,position)",1,13260,64
+"B (domain,position)",2,13167,64
+"B (domain,position)",3,13147,64
+"B (domain,position)",4,13084,64
+C single-linkage stricter (pre-stated),-1,-1,-1
+C single-linkage PRIMARY (pre-stated),0,54072,53
+C single-linkage PRIMARY (pre-stated),1,2540,2
+C single-linkage PRIMARY (pre-stated),2,5093,5
+C single-linkage PRIMARY (pre-stated),3,2123,2
+C single-linkage PRIMARY (pre-stated),4,2059,2
+C single-linkage looser (pre-stated),0,14384,14
+C single-linkage looser (pre-stated),1,15207,13
+C single-linkage looser (pre-stated),2,12492,12
+C single-linkage looser (pre-stated),3,12176,13
+C single-linkage looser (pre-stated),4,11628,12
+C post hoc: average-linkage id_short>=0.30,0,16073,16
+C post hoc: average-linkage id_short>=0.30,1,14142,14
+C post hoc: average-linkage id_short>=0.30,2,10077,10
+C post hoc: average-linkage id_short>=0.30,3,16163,16
+C post hoc: average-linkage id_short>=0.30,4,9432,8
+C post hoc: single-linkage id_aln >= null 99.9th pct (0.265),0,14208,14
+C post hoc: single-linkage id_aln >= null 99.9th pct (0.265),1,12891,12
+C post hoc: single-linkage id_aln >= null 99.9th pct (0.265),2,12289,11
+C post hoc: single-linkage id_aln >= null 99.9th pct (0.265),3,15100,15
+C post hoc: single-linkage id_aln >= null 99.9th pct (0.265),4,11399,12
+C post hoc: single-linkage id_aln >= 0.30,0,14602,14
+C post hoc: single-linkage id_aln >= 0.30,1,14009,12
+C post hoc: single-linkage id_aln >= 0.30,2,11607,12
+C post hoc: single-linkage id_aln >= 0.30,3,12735,13
+C post hoc: single-linkage id_aln >= 0.30,4,12934,13

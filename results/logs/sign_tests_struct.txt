@@ -1,0 +1,28 @@
+variants joined: 65887 of 65887 | helix-interior positions: 1124 of 3666 | domains with helix interior: 51
+
+== A. Proline (domains that have HELIX records only)
+Pro in helix interior (+-3 residues inside helix)              n=   812 mean= -2.082 median= -2.044
+Pro outside helices (non-terminal)                             n=   846 mean= -1.575 median= -1.578
+all non-Pro substitutions in helix interior (reference)        n= 19144 mean= -0.702 median= -0.409
+Ala in helix interior (reference)                              n=   962 mean= -0.581 median= -0.264
+Mann-Whitney Pro-helix-interior vs Pro-outside: p = 4.21e-17
+same-site Pro - Ala in helix interior: mean -1.596, Pro lower at 95.9% of 716 sites
+per-domain mean Pro-in-helix-interior: domains 51 | median of domain means -2.150 | all < 0: True | min -4.509 max -0.067
+
+== B. Buried (RSA < 0.20) large hydrophobic wt (I L V F M W) -> ...
+buried hydrophobic -> D/E/K/R (charged)                        n=  1828 mean= -2.224 median= -2.223
+buried hydrophobic -> I/L/V/F/M (hydrophobic)                  n=  2330 mean= -0.960 median= -0.813
+buried hydrophobic -> A/S/T/G/N/Q (small/polar)                n=  2935 mean= -2.043 median= -2.001
+EXPOSED (RSA>0.5) hydrophobic -> D/E/K/R (charged) (control)   n=   624 mean= -0.301 median= -0.135
+EXPOSED (RSA>0.5) hydrophobic -> I/L/V/F/M (hydrophobic) (control) n=   642 mean= -0.098 median= -0.038
+same buried site: charged lower than hydrophobic at 97.0% of 528 sites | mean difference -1.394
+
+== C. Mean score vs burial, all substitutions
+            mean  median  count
+rsa_bin                        
+<0.10     -1.592  -1.557  11795
+0.10-0.20 -1.013  -0.872   7486
+0.20-0.35 -0.742  -0.540  11153
+0.35-0.50 -0.485  -0.275  12342
+>0.50     -0.316  -0.152  23083
+Spearman(RSA, DMS_score) over all variants: 0.409 (expected positive: buried sites are less stable on mutation)

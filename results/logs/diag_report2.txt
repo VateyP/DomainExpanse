@@ -1,0 +1,29 @@
+per seed: mean per-domain rho (all variants) | domains with rho > 0 of 56
+(a) global permutation, 5 seeds    seed 20261225: A +0.043 (40.0/56) | B +0.025 (33.0/56) | C_primary +0.042 (36.0/56)
+(a) global permutation, 5 seeds    seed 20261226: A -0.002 (27.0/56) | B -0.012 (24.0/56) | C_primary -0.012 (24.0/56)
+(a) global permutation, 5 seeds    seed 20261227: A -0.076 (9.0/56) | B -0.076 (10.0/56) | C_primary -0.057 (12.0/56)
+(a) global permutation, 5 seeds    seed 20261228: A +0.111 (54.0/56) | B +0.093 (47.0/56) | C_primary +0.057 (44.0/56)
+(a) global permutation, 5 seeds    seed 20261229: A -0.139 (1.0/56) | B -0.135 (2.0/56) | C_primary -0.134 (3.0/56)
+(b) centred canary, 3 seeds        seed 20261230: A -0.046 (11.0/56) | B +0.027 (34.0/56) | C_primary -0.018 (22.0/56)
+(b) centred canary, 3 seeds        seed 20261231: A +0.027 (42.0/56) | B -0.033 (16.0/56) | C_primary -0.028 (20.0/56)
+(b) centred canary, 3 seeds        seed 20261232: A +0.001 (29.0/56) | B -0.044 (13.0/56) | C_primary +0.035 (32.0/56)
+
+mean over seeds and spread across seeds (sd), limit 0.03 on the mean over seeds:
+(a) global permutation, 5 seeds    A          mean -0.0125  sd across seeds 0.0982  se of the mean 0.0439  range [-0.139, +0.111]  limit 0.03: MET
+(a) global permutation, 5 seeds    B          mean -0.0211  sd across seeds 0.0881  se of the mean 0.0394  range [-0.135, +0.093]  limit 0.03: MET
+(a) global permutation, 5 seeds    C_primary  mean -0.0208  sd across seeds 0.0779  se of the mean 0.0348  range [-0.134, +0.057]  limit 0.03: MET
+(b) centred canary, 3 seeds        A          mean -0.0061  sd across seeds 0.0372  se of the mean 0.0215  range [-0.046, +0.027]  limit 0.03: MET
+(b) centred canary, 3 seeds        B          mean -0.0168  sd across seeds 0.0382  se of the mean 0.0220  range [-0.044, +0.027]  limit 0.03: MET
+(b) centred canary, 3 seeds        C_primary  mean -0.0038  sd across seeds 0.0337  se of the mean 0.0194  range [-0.028, +0.035]  limit 0.03: MET
+
+PLAIN STATEMENT: a mean-across-seeds check cannot detect a leak smaller than about the across-seed standard error of the mean (se = sd / sqrt(seeds)), shown above;
+a single seed cannot detect one smaller than about the across-seed sd. A mean inside the 0.03 limit is therefore not evidence of no leak below that size.
+The mean-across-seeds limit was introduced AFTER the original canary (single seed, within-domain shuffle) failed; the original canary stays FAILED.
+
+beside:
+failed canary (within-domain shuffle, 1 seed)    A          +0.072
+failed canary (within-domain shuffle, 1 seed)    B          +0.122
+failed canary (within-domain shuffle, 1 seed)    C_primary  +0.119
+real M1 (1 seed)                                 A          +0.704
+real M1 (1 seed)                                 B          +0.607
+real M1 (1 seed)                                 C_primary  +0.604

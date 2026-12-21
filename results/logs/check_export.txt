@@ -1,0 +1,541 @@
+check_export: 64 domains in index.json (AMFR_HUMAN, ARGR_ECOLI, BBC1_YEAST, BCHB_CHLTE, CATR_CHLRE, CBPA2_HUMAN, CBX4_HUMAN, CSN4_MOUSE, CUE1_YEAST, DN7A_SACS2, DNJA1_HUMAN, DOCK1_MOUSE, EPHB2_HUMAN, FECA_ECOLI, FKBP3_HUMAN, HCP_LAMBD, HECD1_HUMAN, ILF3_HUMAN, ISDH_STAAW, MAFG_MOUSE, MBD11_ARATH, MYO3_YEAST, NKX31_HUMAN, NUSA_ECOLI, NUSG_MYCTU, OBSCN_HUMAN, ODP2_GEOSE, OTU7A_HUMAN, PIN1_HUMAN, PITX2_HUMAN, PKN1_HUMAN, POLG_PESV, PR40A_HUMAN, PSAE_PICP2, RAD_ANTMA, RBP1_HUMAN, RCD1_ARATH, RCRO_LAMBD, RD23A_HUMAN, RFAH_ECOLI, RL20_AQUAE, RPC1_BP434, RS15_GEOSE, SAV1_MOUSE, SBI_STAAM, SCIN_STAAR, SDA_BACSU, SOX30_HUMAN, SPA_STAAU, SPG2_STRSG, SPTN1_CHICK, SQSTM_MOUSE, SR43C_ARATH, SRBS1_HUMAN, TCRG1_MOUSE, THO1_YEAST, TNKS2_HUMAN, UBE4B_HUMAN, UBR5_HUMAN, VG08_BPP22, VILI_CHICK, VRPI_BPT7, YAIA_ECOLI, YNZC_BACSU); tolerance 1e-06
+
+rho recomputed from the JSON vs logged value
+domain      role         model subset     n json n logged      rho json    rho logged  difference  within 1e-6
+AMFR_HUMAN  dev_oof      M1    all           755      755   0.507723035   0.507723035    0.00e+00  yes
+AMFR_HUMAN  dev_oof      M1    unflagged     728      728   0.464923103   0.464923103    0.00e+00  yes
+AMFR_HUMAN  dev_oof      M2    all           755      755   0.777975023   0.777975023    0.00e+00  yes
+AMFR_HUMAN  dev_oof      M2    unflagged     728      728   0.758915956   0.758915956    0.00e+00  yes
+ARGR_ECOLI  dev_oof      M1    all          1205     1205   0.629918404   0.629918404    0.00e+00  yes
+ARGR_ECOLI  dev_oof      M1    unflagged    1194     1194   0.622423255   0.622423255    0.00e+00  yes
+ARGR_ECOLI  dev_oof      M2    all          1205     1205   0.665981311   0.665981311    0.00e+00  yes
+ARGR_ECOLI  dev_oof      M2    unflagged    1194     1194   0.658071078   0.658071078    0.00e+00  yes
+BBC1_YEAST  dev_oof      M1    all          1011     1011   0.482426553   0.482426553    0.00e+00  yes
+BBC1_YEAST  dev_oof      M1    unflagged     941      941   0.389359153   0.389359153    0.00e+00  yes
+BBC1_YEAST  dev_oof      M2    all          1011     1011   0.538300334   0.538300334    0.00e+00  yes
+BBC1_YEAST  dev_oof      M2    unflagged     941      941   0.453450835   0.453450835    0.00e+00  yes
+BCHB_CHLTE  dev_oof      M1    all           823      823   0.619132326   0.619132326    0.00e+00  yes
+BCHB_CHLTE  dev_oof      M1    unflagged     801      801   0.620147688   0.620147688    0.00e+00  yes
+BCHB_CHLTE  dev_oof      M2    all           823      823   0.531831053   0.531831053    0.00e+00  yes
+BCHB_CHLTE  dev_oof      M2    unflagged     801      801   0.526934793   0.526934793    0.00e+00  yes
+CATR_CHLRE  dev_oof      M1    all          1239     1239   0.529899167   0.529899167    0.00e+00  yes
+CATR_CHLRE  dev_oof      M1    unflagged    1223     1223   0.511529352   0.511529352    0.00e+00  yes
+CATR_CHLRE  dev_oof      M2    all          1239     1239   0.643723402   0.643723402    0.00e+00  yes
+CATR_CHLRE  dev_oof      M2    unflagged    1223     1223   0.629832966   0.629832966    0.00e+00  yes
+CBPA2_HUMAN dev_oof      M1    all          1254     1254   0.639953004   0.639953004    0.00e+00  yes
+CBPA2_HUMAN dev_oof      M1    unflagged    1172     1172   0.697215520   0.697215520    0.00e+00  yes
+CBPA2_HUMAN dev_oof      M2    all          1254     1254   0.673655466   0.673655466    0.00e+00  yes
+CBPA2_HUMAN dev_oof      M2    unflagged    1172     1172   0.734689365   0.734689365    0.00e+00  yes
+CBX4_HUMAN  dev_oof      M1    all           848      848   0.594000068   0.594000068    0.00e+00  yes
+CBX4_HUMAN  dev_oof      M1    unflagged     832      832   0.573532933   0.573532933    0.00e+00  yes
+CBX4_HUMAN  dev_oof      M2    all           848      848   0.731121547   0.731121547    0.00e+00  yes
+CBX4_HUMAN  dev_oof      M2    unflagged     832      832   0.717725698   0.717725698    0.00e+00  yes
+CSN4_MOUSE  dev_oof      M1    all          1255     1255   0.694251161   0.694251161    0.00e+00  yes
+CSN4_MOUSE  dev_oof      M1    unflagged    1255     1255   0.694251161   0.694251161    0.00e+00  yes
+CSN4_MOUSE  dev_oof      M2    all          1255     1255   0.757407653   0.757407653    0.00e+00  yes
+CSN4_MOUSE  dev_oof      M2    unflagged    1255     1255   0.757407653   0.757407653    0.00e+00  yes
+CUE1_YEAST  dev_oof      M1    all           889      889   0.718511059   0.718511059    0.00e+00  yes
+CUE1_YEAST  dev_oof      M1    unflagged     846      846   0.682734426   0.682734426    0.00e+00  yes
+CUE1_YEAST  dev_oof      M2    all           889      889   0.781455294   0.781455294    0.00e+00  yes
+CUE1_YEAST  dev_oof      M2    unflagged     846      846   0.751868228   0.751868228    0.00e+00  yes
+DN7A_SACS2  dev_oof      M1    all           936      936   0.704779674   0.704779674    0.00e+00  yes
+DN7A_SACS2  dev_oof      M1    unflagged     886      886   0.734209185   0.734209185    0.00e+00  yes
+DN7A_SACS2  dev_oof      M2    all           936      936   0.675848393   0.675848393    0.00e+00  yes
+DN7A_SACS2  dev_oof      M2    unflagged     886      886   0.697319635   0.697319635    0.00e+00  yes
+DNJA1_HUMAN dev_oof      M1    all          1136     1136   0.629589252   0.629589252    0.00e+00  yes
+DNJA1_HUMAN dev_oof      M1    unflagged    1110     1110   0.622279045   0.622279045    0.00e+00  yes
+DNJA1_HUMAN dev_oof      M2    all          1136     1136   0.737726246   0.737726246    0.00e+00  yes
+DNJA1_HUMAN dev_oof      M2    unflagged    1110     1110   0.732952514   0.732952514    0.00e+00  yes
+DOCK1_MOUSE dev_oof      M1    all          1135     1135   0.588680968   0.588680968    0.00e+00  yes
+DOCK1_MOUSE dev_oof      M1    unflagged    1108     1108   0.565489425   0.565489425    0.00e+00  yes
+DOCK1_MOUSE dev_oof      M2    all          1135     1135   0.620526020   0.620526020    0.00e+00  yes
+DOCK1_MOUSE dev_oof      M2    unflagged    1108     1108   0.597581826   0.597581826    0.00e+00  yes
+EPHB2_HUMAN dev_oof      M1    all          1159     1159   0.733116687   0.733116687    0.00e+00  yes
+EPHB2_HUMAN dev_oof      M1    unflagged     961      961   0.785835243   0.785835243    0.00e+00  yes
+EPHB2_HUMAN dev_oof      M2    all          1159     1159   0.788300154   0.788300154    0.00e+00  yes
+EPHB2_HUMAN dev_oof      M2    unflagged     961      961   0.833695261   0.833695261    0.00e+00  yes
+FECA_ECOLI  dev_oof      M1    all          1121     1121   0.591853932   0.591853932    0.00e+00  yes
+FECA_ECOLI  dev_oof      M1    unflagged    1005     1005   0.520250312   0.520250312    0.00e+00  yes
+FECA_ECOLI  dev_oof      M2    all          1121     1121   0.737963434   0.737963434    0.00e+00  yes
+FECA_ECOLI  dev_oof      M2    unflagged    1005     1005   0.685113367   0.685113367    0.00e+00  yes
+FKBP3_HUMAN dev_oof      M1    all          1158     1158   0.567249380   0.567249380    0.00e+00  yes
+FKBP3_HUMAN dev_oof      M1    unflagged    1137     1137   0.544861861   0.544861861    0.00e+00  yes
+FKBP3_HUMAN dev_oof      M2    all          1158     1158   0.553187071   0.553187071    0.00e+00  yes
+FKBP3_HUMAN dev_oof      M2    unflagged    1137     1137   0.530746511   0.530746511    0.00e+00  yes
+HCP_LAMBD   dev_oof      M1    all           968      968   0.739148125   0.739148125    0.00e+00  yes
+HCP_LAMBD   dev_oof      M1    unflagged     961      961   0.733858123   0.733858123    0.00e+00  yes
+HCP_LAMBD   dev_oof      M2    all           968      968   0.751705641   0.751705641    0.00e+00  yes
+HCP_LAMBD   dev_oof      M2    unflagged     961      961   0.746681912   0.746681912    0.00e+00  yes
+HECD1_HUMAN dev_oof      M1    all          1146     1146   0.593050367   0.593050367    0.00e+00  yes
+HECD1_HUMAN dev_oof      M1    unflagged    1094     1094   0.551510326   0.551510326    0.00e+00  yes
+HECD1_HUMAN dev_oof      M2    all          1146     1146   0.644818754   0.644818754    0.00e+00  yes
+HECD1_HUMAN dev_oof      M2    unflagged    1094     1094   0.611804920   0.611804920    0.00e+00  yes
+ILF3_HUMAN  sealed_final M1    all          1329     1329   0.607017445   0.607017445    0.00e+00  yes
+ILF3_HUMAN  sealed_final M1    unflagged    1318     1318   0.598081197   0.598081197    0.00e+00  yes
+ILF3_HUMAN  sealed_final M2    all          1329     1329   0.598838737   0.598838737    0.00e+00  yes
+ILF3_HUMAN  sealed_final M2    unflagged    1318     1318   0.589681871   0.589681871    0.00e+00  yes
+ISDH_STAAW  sealed_final M1    all           940      940   0.676611969   0.676611969    0.00e+00  yes
+ISDH_STAAW  sealed_final M1    unflagged     909      909   0.651239569   0.651239569    0.00e+00  yes
+ISDH_STAAW  sealed_final M2    all           940      940   0.667372503   0.667372503    0.00e+00  yes
+ISDH_STAAW  sealed_final M2    unflagged     909      909   0.643381725   0.643381725    0.00e+00  yes
+MAFG_MOUSE  dev_oof      M1    all           717      717   0.456800747   0.456800747    0.00e+00  yes
+MAFG_MOUSE  dev_oof      M1    unflagged     712      712   0.445773705   0.445773705    0.00e+00  yes
+MAFG_MOUSE  dev_oof      M2    all           717      717   0.697872184   0.697872184    0.00e+00  yes
+MAFG_MOUSE  dev_oof      M2    unflagged     712      712   0.691646671   0.691646671    0.00e+00  yes
+MBD11_ARATH dev_oof      M1    all          1077     1077   0.540408002   0.540408002    0.00e+00  yes
+MBD11_ARATH dev_oof      M1    unflagged    1052     1052   0.515531927   0.515531927    0.00e+00  yes
+MBD11_ARATH dev_oof      M2    all          1077     1077   0.590225944   0.590225944    0.00e+00  yes
+MBD11_ARATH dev_oof      M2    unflagged    1052     1052   0.565180280   0.565180280    0.00e+00  yes
+MYO3_YEAST  dev_oof      M1    all           879      879   0.538489445   0.538489445    0.00e+00  yes
+MYO3_YEAST  dev_oof      M1    unflagged     834      834   0.498283328   0.498283328    0.00e+00  yes
+MYO3_YEAST  dev_oof      M2    all           879      879   0.615739255   0.615739255    0.00e+00  yes
+MYO3_YEAST  dev_oof      M2    unflagged     834      834   0.578057686   0.578057686    0.00e+00  yes
+NKX31_HUMAN dev_oof      M1    all          1072     1072   0.601994453   0.601994453    0.00e+00  yes
+NKX31_HUMAN dev_oof      M1    unflagged    1072     1072   0.601994453   0.601994453    0.00e+00  yes
+NKX31_HUMAN dev_oof      M2    all          1072     1072   0.757686502   0.757686502    0.00e+00  yes
+NKX31_HUMAN dev_oof      M2    unflagged    1072     1072   0.757686502   0.757686502    0.00e+00  yes
+NUSA_ECOLI  dev_oof      M1    all          1223     1223   0.738700247   0.738700247    0.00e+00  yes
+NUSA_ECOLI  dev_oof      M1    unflagged    1217     1217   0.735802187   0.735802187    0.00e+00  yes
+NUSA_ECOLI  dev_oof      M2    all          1223     1223   0.760544267   0.760544267    0.00e+00  yes
+NUSA_ECOLI  dev_oof      M2    unflagged    1217     1217   0.757251759   0.757251759    0.00e+00  yes
+NUSG_MYCTU  dev_oof      M1    all           946      946   0.649933314   0.649933314    0.00e+00  yes
+NUSG_MYCTU  dev_oof      M1    unflagged     897      897   0.669650788   0.669650788    0.00e+00  yes
+NUSG_MYCTU  dev_oof      M2    all           946      946   0.743803384   0.743803384    0.00e+00  yes
+NUSG_MYCTU  dev_oof      M2    unflagged     897      897   0.745692686   0.745692686    0.00e+00  yes
+OBSCN_HUMAN dev_oof      M1    all          1133     1133   0.680493190   0.680493190    0.00e+00  yes
+OBSCN_HUMAN dev_oof      M1    unflagged    1107     1107   0.661623056   0.661623056    0.00e+00  yes
+OBSCN_HUMAN dev_oof      M2    all          1133     1133   0.730134696   0.730134696    0.00e+00  yes
+OBSCN_HUMAN dev_oof      M2    unflagged    1107     1107   0.714265917   0.714265917    0.00e+00  yes
+ODP2_GEOSE  dev_oof      M1    all           618      618   0.643617433   0.643617433    0.00e+00  yes
+ODP2_GEOSE  dev_oof      M1    unflagged     608      608   0.631759891   0.631759891    0.00e+00  yes
+ODP2_GEOSE  dev_oof      M2    all           618      618   0.579274926   0.579274926    0.00e+00  yes
+ODP2_GEOSE  dev_oof      M2    unflagged     608      608   0.565955895   0.565955895    0.00e+00  yes
+OTU7A_HUMAN dev_oof      M1    all           595      595   0.517692633   0.517692633    0.00e+00  yes
+OTU7A_HUMAN dev_oof      M1    unflagged     561      561   0.476427633   0.476427633    0.00e+00  yes
+OTU7A_HUMAN dev_oof      M2    all           595      595   0.732462576   0.732462576    0.00e+00  yes
+OTU7A_HUMAN dev_oof      M2    unflagged     561      561   0.696315339   0.696315339    0.00e+00  yes
+PIN1_HUMAN  sealed_final M1    all           686      686   0.637213221   0.637213221    0.00e+00  yes
+PIN1_HUMAN  sealed_final M1    unflagged     679      679   0.626873468   0.626873468    0.00e+00  yes
+PIN1_HUMAN  sealed_final M2    all           686      686   0.742306466   0.742306466    0.00e+00  yes
+PIN1_HUMAN  sealed_final M2    unflagged     679      679   0.735401757   0.735401757    0.00e+00  yes
+PITX2_HUMAN dev_oof      M1    all           872      872   0.563171400   0.563171400    0.00e+00  yes
+PITX2_HUMAN dev_oof      M1    unflagged     853      853   0.535255737   0.535255737    0.00e+00  yes
+PITX2_HUMAN dev_oof      M2    all           872      872   0.738559547   0.738559547    0.00e+00  yes
+PITX2_HUMAN dev_oof      M2    unflagged     853      853   0.721697278   0.721697278    0.00e+00  yes
+PKN1_HUMAN  dev_oof      M1    all          1218     1218   0.482569891   0.482569891    0.00e+00  yes
+PKN1_HUMAN  dev_oof      M1    unflagged    1198     1198   0.458852415   0.458852415    0.00e+00  yes
+PKN1_HUMAN  dev_oof      M2    all          1218     1218   0.627239425   0.627239425    0.00e+00  yes
+PKN1_HUMAN  dev_oof      M2    unflagged    1198     1198   0.609222911   0.609222911    0.00e+00  yes
+POLG_PESV   dev_oof      M1    all           924      924   0.623675312   0.623675312    0.00e+00  yes
+POLG_PESV   dev_oof      M1    unflagged     918      918   0.621859636   0.621859636    0.00e+00  yes
+POLG_PESV   dev_oof      M2    all           924      924   0.663885015   0.663885015    0.00e+00  yes
+POLG_PESV   dev_oof      M2    unflagged     918      918   0.657765774   0.657765774    0.00e+00  yes
+PR40A_HUMAN dev_oof      M1    all          1085     1085   0.670047455   0.670047455    0.00e+00  yes
+PR40A_HUMAN dev_oof      M1    unflagged    1067     1067   0.655366920   0.655366920    0.00e+00  yes
+PR40A_HUMAN dev_oof      M2    all          1085     1085   0.680001328   0.680001328    0.00e+00  yes
+PR40A_HUMAN dev_oof      M2    unflagged    1067     1067   0.665493734   0.665493734    0.00e+00  yes
+PSAE_PICP2  dev_oof      M1    all          1139     1139   0.505558917   0.505558917    0.00e+00  yes
+PSAE_PICP2  dev_oof      M1    unflagged    1108     1108   0.466573026   0.466573026    0.00e+00  yes
+PSAE_PICP2  dev_oof      M2    all          1139     1139   0.516507250   0.516507250    0.00e+00  yes
+PSAE_PICP2  dev_oof      M2    unflagged    1108     1108   0.479898335   0.479898335    0.00e+00  yes
+RAD_ANTMA   dev_oof      M1    all           717      717   0.271719170   0.271719170    0.00e+00  yes
+RAD_ANTMA   dev_oof      M1    unflagged     676      676   0.172957657   0.172957657    0.00e+00  yes
+RAD_ANTMA   dev_oof      M2    all           717      717   0.600034580   0.600034580    0.00e+00  yes
+RAD_ANTMA   dev_oof      M2    unflagged     676      676   0.531215353   0.531215353    0.00e+00  yes
+RBP1_HUMAN  sealed_final M1    all           975      975   0.608763099   0.608763099    0.00e+00  yes
+RBP1_HUMAN  sealed_final M1    unflagged     969      969   0.602077181   0.602077181    0.00e+00  yes
+RBP1_HUMAN  sealed_final M2    all           975      975   0.732901738   0.732901738    0.00e+00  yes
+RBP1_HUMAN  sealed_final M2    unflagged     969      969   0.728273360   0.728273360    0.00e+00  yes
+RCD1_ARATH  dev_oof      M1    all           923      923   0.491474475   0.491474475    0.00e+00  yes
+RCD1_ARATH  dev_oof      M1    unflagged     893      893   0.452178525   0.452178525    0.00e+00  yes
+RCD1_ARATH  dev_oof      M2    all           923      923   0.630743214   0.630743214    0.00e+00  yes
+RCD1_ARATH  dev_oof      M2    unflagged     893      893   0.599180378   0.599180378    0.00e+00  yes
+RCRO_LAMBD  dev_oof      M1    all          1116     1116   0.722735540   0.722735540    0.00e+00  yes
+RCRO_LAMBD  dev_oof      M1    unflagged    1053     1053   0.738430547   0.738430547    0.00e+00  yes
+RCRO_LAMBD  dev_oof      M2    all          1116     1116   0.733562485   0.733562485    0.00e+00  yes
+RCRO_LAMBD  dev_oof      M2    unflagged    1053     1053   0.739131282   0.739131282    0.00e+00  yes
+RD23A_HUMAN dev_oof      M1    all           735      735   0.731598079   0.731598079    0.00e+00  yes
+RD23A_HUMAN dev_oof      M1    unflagged     720      720   0.716839764   0.716839764    0.00e+00  yes
+RD23A_HUMAN dev_oof      M2    all           735      735   0.842113868   0.842113868    0.00e+00  yes
+RD23A_HUMAN dev_oof      M2    unflagged     720      720   0.832840695   0.832840695    0.00e+00  yes
+RFAH_ECOLI  dev_oof      M1    all           899      899   0.550423708   0.550423708    0.00e+00  yes
+RFAH_ECOLI  dev_oof      M1    unflagged     837      837   0.491701562   0.491701562    0.00e+00  yes
+RFAH_ECOLI  dev_oof      M2    all           899      899   0.576623288   0.576623288    0.00e+00  yes
+RFAH_ECOLI  dev_oof      M2    unflagged     837      837   0.517873464   0.517873464    0.00e+00  yes
+RL20_AQUAE  dev_oof      M1    all          1045     1045   0.628127212   0.628127212    0.00e+00  yes
+RL20_AQUAE  dev_oof      M1    unflagged    1044     1044   0.629393506   0.629393506    0.00e+00  yes
+RL20_AQUAE  dev_oof      M2    all          1045     1045   0.654568421   0.654568421    0.00e+00  yes
+RL20_AQUAE  dev_oof      M2    unflagged    1044     1044   0.655293416   0.655293416    0.00e+00  yes
+RPC1_BP434  dev_oof      M1    all          1048     1048   0.712189099   0.712189099    0.00e+00  yes
+RPC1_BP434  dev_oof      M1    unflagged    1018     1018   0.694776192   0.694776192    0.00e+00  yes
+RPC1_BP434  dev_oof      M2    all          1048     1048   0.827906717   0.827906717    0.00e+00  yes
+RPC1_BP434  dev_oof      M2    unflagged    1018     1018   0.815670842   0.815670842    0.00e+00  yes
+RS15_GEOSE  dev_oof      M1    all          1116     1116   0.645409384   0.645409384    0.00e+00  yes
+RS15_GEOSE  dev_oof      M1    unflagged    1115     1115   0.644485299   0.644485299    0.00e+00  yes
+RS15_GEOSE  dev_oof      M2    all          1116     1116   0.742433261   0.742433261    0.00e+00  yes
+RS15_GEOSE  dev_oof      M2    unflagged    1115     1115   0.741787428   0.741787428    0.00e+00  yes
+SAV1_MOUSE  sealed_final M1    all           679      679   0.509040954   0.509040954    0.00e+00  yes
+SAV1_MOUSE  sealed_final M1    unflagged     653      653   0.478124396   0.478124396    0.00e+00  yes
+SAV1_MOUSE  sealed_final M2    all           679      679   0.607792027   0.607792027    0.00e+00  yes
+SAV1_MOUSE  sealed_final M2    unflagged     653      653   0.567686225   0.567686225    0.00e+00  yes
+SBI_STAAM   dev_oof      M1    all           958      958   0.623303720   0.623303720    0.00e+00  yes
+SBI_STAAM   dev_oof      M1    unflagged     926      926   0.608748454   0.608748454    0.00e+00  yes
+SBI_STAAM   dev_oof      M2    all           958      958   0.629526757   0.629526757    0.00e+00  yes
+SBI_STAAM   dev_oof      M2    unflagged     926      926   0.629260923   0.629260923    0.00e+00  yes
+SCIN_STAAR  dev_oof      M1    all          1134     1134   0.548211062   0.548211062    0.00e+00  yes
+SCIN_STAAR  dev_oof      M1    unflagged    1112     1112   0.525574388   0.525574388    0.00e+00  yes
+SCIN_STAAR  dev_oof      M2    all          1134     1134   0.619300683   0.619300683    0.00e+00  yes
+SCIN_STAAR  dev_oof      M2    unflagged    1112     1112   0.599873023   0.599873023    0.00e+00  yes
+SDA_BACSU   dev_oof      M1    all           768      768   0.592688029   0.592688029    0.00e+00  yes
+SDA_BACSU   dev_oof      M1    unflagged     764      764   0.596277452   0.596277452    0.00e+00  yes
+SDA_BACSU   dev_oof      M2    all           768      768   0.600358206   0.600358206    0.00e+00  yes
+SDA_BACSU   dev_oof      M2    unflagged     764      764   0.605001868   0.605001868    0.00e+00  yes
+SOX30_HUMAN dev_oof      M1    all           941      941   0.528994091   0.528994091    0.00e+00  yes
+SOX30_HUMAN dev_oof      M1    unflagged     929      929   0.514948091   0.514948091    0.00e+00  yes
+SOX30_HUMAN dev_oof      M2    all           941      941   0.537679666   0.537679666    0.00e+00  yes
+SOX30_HUMAN dev_oof      M2    unflagged     929      929   0.525009564   0.525009564    0.00e+00  yes
+SPA_STAAU   dev_oof      M1    all           962      962   0.572026867   0.572026867    0.00e+00  yes
+SPA_STAAU   dev_oof      M1    unflagged     956      956   0.564043463   0.564043463    0.00e+00  yes
+SPA_STAAU   dev_oof      M2    all           962      962   0.638305842   0.638305842    0.00e+00  yes
+SPA_STAAU   dev_oof      M2    unflagged     956      956   0.631506800   0.631506800    0.00e+00  yes
+SPG2_STRSG  sealed_final M1    all          1029     1029   0.494766405   0.494766405    0.00e+00  yes
+SPG2_STRSG  sealed_final M1    unflagged    1008     1008   0.492612147   0.492612147    0.00e+00  yes
+SPG2_STRSG  sealed_final M2    all          1029     1029   0.553070674   0.553070674    0.00e+00  yes
+SPG2_STRSG  sealed_final M2    unflagged    1008     1008   0.553781079   0.553781079    0.00e+00  yes
+SPTN1_CHICK dev_oof      M1    all           977      977   0.570148632   0.570148632    0.00e+00  yes
+SPTN1_CHICK dev_oof      M1    unflagged     924      924   0.542131991   0.542131991    0.00e+00  yes
+SPTN1_CHICK dev_oof      M2    all           977      977   0.614340752   0.614340752    0.00e+00  yes
+SPTN1_CHICK dev_oof      M2    unflagged     924      924   0.592685092   0.592685092    0.00e+00  yes
+SQSTM_MOUSE dev_oof      M1    all           665      665   0.676689648   0.676689648    0.00e+00  yes
+SQSTM_MOUSE dev_oof      M1    unflagged     664      664   0.675285813   0.675285813    0.00e+00  yes
+SQSTM_MOUSE dev_oof      M2    all           665      665   0.820360532   0.820360532    0.00e+00  yes
+SQSTM_MOUSE dev_oof      M2    unflagged     664      664   0.819595724   0.819595724    0.00e+00  yes
+SR43C_ARATH dev_oof      M1    all           821      821   0.611648430   0.611648430    0.00e+00  yes
+SR43C_ARATH dev_oof      M1    unflagged     802      802   0.587096549   0.587096549    0.00e+00  yes
+SR43C_ARATH dev_oof      M2    all           821      821   0.664619780   0.664619780    0.00e+00  yes
+SR43C_ARATH dev_oof      M2    unflagged     802      802   0.642306773   0.642306773    0.00e+00  yes
+SRBS1_HUMAN dev_oof      M1    all          1131     1131   0.667138838   0.667138838    0.00e+00  yes
+SRBS1_HUMAN dev_oof      M1    unflagged    1100     1100   0.650058037   0.650058037    0.00e+00  yes
+SRBS1_HUMAN dev_oof      M2    all          1131     1131   0.747666386   0.747666386    0.00e+00  yes
+SRBS1_HUMAN dev_oof      M2    unflagged    1100     1100   0.732118640   0.732118640    0.00e+00  yes
+TCRG1_MOUSE sealed_final M1    all           621      621   0.634457608   0.634457608    0.00e+00  yes
+TCRG1_MOUSE sealed_final M1    unflagged     618      618   0.629651827   0.629651827    0.00e+00  yes
+TCRG1_MOUSE sealed_final M2    all           621      621   0.742234729   0.742234729    0.00e+00  yes
+TCRG1_MOUSE sealed_final M2    unflagged     618      618   0.738779247   0.738779247    0.00e+00  yes
+THO1_YEAST  dev_oof      M1    all           614      614   0.443448619   0.443448619    0.00e+00  yes
+THO1_YEAST  dev_oof      M1    unflagged     578      578   0.375974561   0.375974561    0.00e+00  yes
+THO1_YEAST  dev_oof      M2    all           614      614   0.592177330   0.592177330    0.00e+00  yes
+THO1_YEAST  dev_oof      M2    unflagged     578      578   0.531114510   0.531114510    0.00e+00  yes
+TNKS2_HUMAN dev_oof      M1    all          1042     1042   0.719184345   0.719184345    0.00e+00  yes
+TNKS2_HUMAN dev_oof      M1    unflagged    1042     1042   0.719184345   0.719184345    0.00e+00  yes
+TNKS2_HUMAN dev_oof      M2    all          1042     1042   0.771027867   0.771027867    0.00e+00  yes
+TNKS2_HUMAN dev_oof      M2    unflagged    1042     1042   0.771027867   0.771027867    0.00e+00  yes
+UBE4B_HUMAN dev_oof      M1    all          1043     1043   0.679627486   0.679627486    0.00e+00  yes
+UBE4B_HUMAN dev_oof      M1    unflagged     971      971   0.639256315   0.639256315    0.00e+00  yes
+UBE4B_HUMAN dev_oof      M2    all          1043     1043   0.760098245   0.760098245    0.00e+00  yes
+UBE4B_HUMAN dev_oof      M2    unflagged     971      971   0.720035254   0.720035254    0.00e+00  yes
+UBR5_HUMAN  dev_oof      M1    all          1020     1020   0.645776668   0.645776668    0.00e+00  yes
+UBR5_HUMAN  dev_oof      M1    unflagged    1020     1020   0.645776668   0.645776668    0.00e+00  yes
+UBR5_HUMAN  dev_oof      M2    all          1020     1020   0.680598818   0.680598818    0.00e+00  yes
+UBR5_HUMAN  dev_oof      M2    unflagged    1020     1020   0.680598818   0.680598818    0.00e+00  yes
+VG08_BPP22  dev_oof      M1    all           680      680   0.553450439   0.553450439    0.00e+00  yes
+VG08_BPP22  dev_oof      M1    unflagged     668      668   0.534967808   0.534967808    0.00e+00  yes
+VG08_BPP22  dev_oof      M2    all           680      680   0.728254094   0.728254094    0.00e+00  yes
+VG08_BPP22  dev_oof      M2    unflagged     668      668   0.715448954   0.715448954    0.00e+00  yes
+VILI_CHICK  dev_oof      M1    all          1123     1123   0.612184850   0.612184850    0.00e+00  yes
+VILI_CHICK  dev_oof      M1    unflagged    1117     1117   0.606148834   0.606148834    0.00e+00  yes
+VILI_CHICK  dev_oof      M2    all          1123     1123   0.666347378   0.666347378    0.00e+00  yes
+VILI_CHICK  dev_oof      M2    unflagged    1117     1117   0.661203177   0.661203177    0.00e+00  yes
+VRPI_BPT7   sealed_final M1    all          1047     1047   0.694214799   0.694214799    0.00e+00  yes
+VRPI_BPT7   sealed_final M1    unflagged    1045     1045   0.692472630   0.692472630    0.00e+00  yes
+VRPI_BPT7   sealed_final M2    all          1047     1047   0.758115102   0.758115102    0.00e+00  yes
+VRPI_BPT7   sealed_final M2    unflagged    1045     1045   0.756733082   0.756733082    0.00e+00  yes
+YAIA_ECOLI  dev_oof      M1    all           861      861   0.614390847   0.614390847    0.00e+00  yes
+YAIA_ECOLI  dev_oof      M1    unflagged     814      814   0.607090059   0.607090059    0.00e+00  yes
+YAIA_ECOLI  dev_oof      M2    all           861      861   0.630213964   0.630213964    0.00e+00  yes
+YAIA_ECOLI  dev_oof      M2    unflagged     814      814   0.624327979   0.624327979    0.00e+00  yes
+YNZC_BACSU  dev_oof      M1    all           671      671   0.633474169   0.633474169    0.00e+00  yes
+YNZC_BACSU  dev_oof      M1    unflagged     656      656   0.618773321   0.618773321    0.00e+00  yes
+YNZC_BACSU  dev_oof      M2    all           671      671   0.636004364   0.636004364    0.00e+00  yes
+YNZC_BACSU  dev_oof      M2    unflagged     656      656   0.616810514   0.616810514    0.00e+00  yes
+
+rho comparison: 256 values (64 domains x 2 models x 2 subsets); maximum absolute difference 0.00e+00 (AMFR_HUMAN M1 all); values outside 1e-06 or with a different n: 0
+64-domain index: ids equal the 64 inventory domains, 56 dev_oof, 8 sealed_final equal to the 8 in sealed_bundles.csv -> ok
+
+per-domain table (rho, all variants, recomputed from the JSON | logged | difference)
+domain      role              n    M1 json  M1 logged    M2 json  M2 logged  max diff
+AMFR_HUMAN  dev_oof         755     0.5077     0.5077     0.7780     0.7780   0.0e+00
+ARGR_ECOLI  dev_oof        1205     0.6299     0.6299     0.6660     0.6660   0.0e+00
+BBC1_YEAST  dev_oof        1011     0.4824     0.4824     0.5383     0.5383   0.0e+00
+BCHB_CHLTE  dev_oof         823     0.6191     0.6191     0.5318     0.5318   0.0e+00
+CATR_CHLRE  dev_oof        1239     0.5299     0.5299     0.6437     0.6437   0.0e+00
+CBPA2_HUMAN dev_oof        1254     0.6400     0.6400     0.6737     0.6737   0.0e+00
+CBX4_HUMAN  dev_oof         848     0.5940     0.5940     0.7311     0.7311   0.0e+00
+CSN4_MOUSE  dev_oof        1255     0.6943     0.6943     0.7574     0.7574   0.0e+00
+CUE1_YEAST  dev_oof         889     0.7185     0.7185     0.7815     0.7815   0.0e+00
+DN7A_SACS2  dev_oof         936     0.7048     0.7048     0.6758     0.6758   0.0e+00
+DNJA1_HUMAN dev_oof        1136     0.6296     0.6296     0.7377     0.7377   0.0e+00
+DOCK1_MOUSE dev_oof        1135     0.5887     0.5887     0.6205     0.6205   0.0e+00
+EPHB2_HUMAN dev_oof        1159     0.7331     0.7331     0.7883     0.7883   0.0e+00
+FECA_ECOLI  dev_oof        1121     0.5919     0.5919     0.7380     0.7380   0.0e+00
+FKBP3_HUMAN dev_oof        1158     0.5672     0.5672     0.5532     0.5532   0.0e+00
+HCP_LAMBD   dev_oof         968     0.7391     0.7391     0.7517     0.7517   0.0e+00
+HECD1_HUMAN dev_oof        1146     0.5931     0.5931     0.6448     0.6448   0.0e+00
+ILF3_HUMAN  sealed_final   1329     0.6070     0.6070     0.5988     0.5988   0.0e+00
+ISDH_STAAW  sealed_final    940     0.6766     0.6766     0.6674     0.6674   0.0e+00
+MAFG_MOUSE  dev_oof         717     0.4568     0.4568     0.6979     0.6979   0.0e+00
+MBD11_ARATH dev_oof        1077     0.5404     0.5404     0.5902     0.5902   0.0e+00
+MYO3_YEAST  dev_oof         879     0.5385     0.5385     0.6157     0.6157   0.0e+00
+NKX31_HUMAN dev_oof        1072     0.6020     0.6020     0.7577     0.7577   0.0e+00
+NUSA_ECOLI  dev_oof        1223     0.7387     0.7387     0.7605     0.7605   0.0e+00
+NUSG_MYCTU  dev_oof         946     0.6499     0.6499     0.7438     0.7438   0.0e+00
+OBSCN_HUMAN dev_oof        1133     0.6805     0.6805     0.7301     0.7301   0.0e+00
+ODP2_GEOSE  dev_oof         618     0.6436     0.6436     0.5793     0.5793   0.0e+00
+OTU7A_HUMAN dev_oof         595     0.5177     0.5177     0.7325     0.7325   0.0e+00
+PIN1_HUMAN  sealed_final    686     0.6372     0.6372     0.7423     0.7423   0.0e+00
+PITX2_HUMAN dev_oof         872     0.5632     0.5632     0.7386     0.7386   0.0e+00
+PKN1_HUMAN  dev_oof        1218     0.4826     0.4826     0.6272     0.6272   0.0e+00
+POLG_PESV   dev_oof         924     0.6237     0.6237     0.6639     0.6639   0.0e+00
+PR40A_HUMAN dev_oof        1085     0.6700     0.6700     0.6800     0.6800   0.0e+00
+PSAE_PICP2  dev_oof        1139     0.5056     0.5056     0.5165     0.5165   0.0e+00
+RAD_ANTMA   dev_oof         717     0.2717     0.2717     0.6000     0.6000   0.0e+00
+RBP1_HUMAN  sealed_final    975     0.6088     0.6088     0.7329     0.7329   0.0e+00
+RCD1_ARATH  dev_oof         923     0.4915     0.4915     0.6307     0.6307   0.0e+00
+RCRO_LAMBD  dev_oof        1116     0.7227     0.7227     0.7336     0.7336   0.0e+00
+RD23A_HUMAN dev_oof         735     0.7316     0.7316     0.8421     0.8421   0.0e+00
+RFAH_ECOLI  dev_oof         899     0.5504     0.5504     0.5766     0.5766   0.0e+00
+RL20_AQUAE  dev_oof        1045     0.6281     0.6281     0.6546     0.6546   0.0e+00
+RPC1_BP434  dev_oof        1048     0.7122     0.7122     0.8279     0.8279   0.0e+00
+RS15_GEOSE  dev_oof        1116     0.6454     0.6454     0.7424     0.7424   0.0e+00
+SAV1_MOUSE  sealed_final    679     0.5090     0.5090     0.6078     0.6078   0.0e+00
+SBI_STAAM   dev_oof         958     0.6233     0.6233     0.6295     0.6295   0.0e+00
+SCIN_STAAR  dev_oof        1134     0.5482     0.5482     0.6193     0.6193   0.0e+00
+SDA_BACSU   dev_oof         768     0.5927     0.5927     0.6004     0.6004   0.0e+00
+SOX30_HUMAN dev_oof         941     0.5290     0.5290     0.5377     0.5377   0.0e+00
+SPA_STAAU   dev_oof         962     0.5720     0.5720     0.6383     0.6383   0.0e+00
+SPG2_STRSG  sealed_final   1029     0.4948     0.4948     0.5531     0.5531   0.0e+00
+SPTN1_CHICK dev_oof         977     0.5701     0.5701     0.6143     0.6143   0.0e+00
+SQSTM_MOUSE dev_oof         665     0.6767     0.6767     0.8204     0.8204   0.0e+00
+SR43C_ARATH dev_oof         821     0.6116     0.6116     0.6646     0.6646   0.0e+00
+SRBS1_HUMAN dev_oof        1131     0.6671     0.6671     0.7477     0.7477   0.0e+00
+TCRG1_MOUSE sealed_final    621     0.6345     0.6345     0.7422     0.7422   0.0e+00
+THO1_YEAST  dev_oof         614     0.4434     0.4434     0.5922     0.5922   0.0e+00
+TNKS2_HUMAN dev_oof        1042     0.7192     0.7192     0.7710     0.7710   0.0e+00
+UBE4B_HUMAN dev_oof        1043     0.6796     0.6796     0.7601     0.7601   0.0e+00
+UBR5_HUMAN  dev_oof        1020     0.6458     0.6458     0.6806     0.6806   0.0e+00
+VG08_BPP22  dev_oof         680     0.5535     0.5535     0.7283     0.7283   0.0e+00
+VILI_CHICK  dev_oof        1123     0.6122     0.6122     0.6663     0.6663   0.0e+00
+VRPI_BPT7   sealed_final   1047     0.6942     0.6942     0.7581     0.7581   0.0e+00
+YAIA_ECOLI  dev_oof         861     0.6144     0.6144     0.6302     0.6302   0.0e+00
+YNZC_BACSU  dev_oof         671     0.6335     0.6335     0.6360     0.6360   0.0e+00
+
+JSON-internal checks
+AMFR_HUMAN: 17 of 17 internal checks passed
+ARGR_ECOLI: 17 of 17 internal checks passed
+BBC1_YEAST: 17 of 17 internal checks passed
+BCHB_CHLTE: 17 of 17 internal checks passed
+CATR_CHLRE: 17 of 17 internal checks passed
+CBPA2_HUMAN: 17 of 17 internal checks passed
+CBX4_HUMAN: 17 of 17 internal checks passed
+CSN4_MOUSE: 17 of 17 internal checks passed
+CUE1_YEAST: 17 of 17 internal checks passed
+DN7A_SACS2: 17 of 17 internal checks passed
+DNJA1_HUMAN: 17 of 17 internal checks passed
+DOCK1_MOUSE: 17 of 17 internal checks passed
+EPHB2_HUMAN: 17 of 17 internal checks passed
+FECA_ECOLI: 17 of 17 internal checks passed
+FKBP3_HUMAN: 17 of 17 internal checks passed
+HCP_LAMBD: 17 of 17 internal checks passed
+HECD1_HUMAN: 17 of 17 internal checks passed
+ILF3_HUMAN: 17 of 17 internal checks passed
+ISDH_STAAW: 17 of 17 internal checks passed
+MAFG_MOUSE: 17 of 17 internal checks passed
+MBD11_ARATH: 17 of 17 internal checks passed
+MYO3_YEAST: 17 of 17 internal checks passed
+NKX31_HUMAN: 17 of 17 internal checks passed
+NUSA_ECOLI: 17 of 17 internal checks passed
+NUSG_MYCTU: 17 of 17 internal checks passed
+OBSCN_HUMAN: 17 of 17 internal checks passed
+ODP2_GEOSE: 17 of 17 internal checks passed
+OTU7A_HUMAN: 17 of 17 internal checks passed
+PIN1_HUMAN: 17 of 17 internal checks passed
+PITX2_HUMAN: 17 of 17 internal checks passed
+PKN1_HUMAN: 17 of 17 internal checks passed
+POLG_PESV: 17 of 17 internal checks passed
+PR40A_HUMAN: 17 of 17 internal checks passed
+PSAE_PICP2: 17 of 17 internal checks passed
+RAD_ANTMA: 17 of 17 internal checks passed
+RBP1_HUMAN: 17 of 17 internal checks passed
+RCD1_ARATH: 17 of 17 internal checks passed
+RCRO_LAMBD: 17 of 17 internal checks passed
+RD23A_HUMAN: 17 of 17 internal checks passed
+RFAH_ECOLI: 17 of 17 internal checks passed
+RL20_AQUAE: 17 of 17 internal checks passed
+RPC1_BP434: 17 of 17 internal checks passed
+RS15_GEOSE: 17 of 17 internal checks passed
+SAV1_MOUSE: 17 of 17 internal checks passed
+SBI_STAAM: 17 of 17 internal checks passed
+SCIN_STAAR: 17 of 17 internal checks passed
+SDA_BACSU: 17 of 17 internal checks passed
+SOX30_HUMAN: 17 of 17 internal checks passed
+SPA_STAAU: 17 of 17 internal checks passed
+SPG2_STRSG: 17 of 17 internal checks passed
+SPTN1_CHICK: 17 of 17 internal checks passed
+SQSTM_MOUSE: 17 of 17 internal checks passed
+SR43C_ARATH: 17 of 17 internal checks passed
+SRBS1_HUMAN: 17 of 17 internal checks passed
+TCRG1_MOUSE: 17 of 17 internal checks passed
+THO1_YEAST: 17 of 17 internal checks passed
+TNKS2_HUMAN: 17 of 17 internal checks passed
+UBE4B_HUMAN: 17 of 17 internal checks passed
+UBR5_HUMAN: 17 of 17 internal checks passed
+VG08_BPP22: 17 of 17 internal checks passed
+VILI_CHICK: 17 of 17 internal checks passed
+VRPI_BPT7: 17 of 17 internal checks passed
+YAIA_ECOLI: 17 of 17 internal checks passed
+YNZC_BACSU: 17 of 17 internal checks passed
+
+glossary.json (viewer text) and the key
+  ok    glossary.json exists and has schema_version 1
+  ok    every required term is defined (wild type, mutant, RSA, residues within 5 A, ensemble spread, withheld, flagged, held-out fold, sealed, and the rest)
+  ok    every definition, colour option, how-to item and key item has text and at least one source with a file and a quote (36 entries)
+  ok    key items are, in order: wild type, PDB number, mutant, hatched, flag
+  ok    colour options are measured, predicted, error
+  ok    the error explanation gives the sign: measured minus predicted, positive = measured above predicted = model predicted too low (orange), negative = predicted too high (blue)
+  ok    glossary.json holds no colour: no palette entry and no hex or rgb value anywhere in it
+  ok    numbers in the text equal the code and the data: ensemble members equal the JSON, flag limits equal config.py, neighbour radius 5.0
+  ok    every interface label the viewer asks for exists in glossary.json (175 used)
+  ok    the viewer file holds no definition text of its own (no PDB / RSA / ensemble definitions typed in it)
+  ok    3D library is vendored: lib/3Dmol-min.js header names 3dmol v3.0.0; lib/3Dmol.LICENSE.txt names BSD-3-Clause
+  ok    colours: none outside the THEME block of index.html (no hex, rgb(), hsl(), 0x colour or colour name); every variable used is defined there; both scales have their stops; the sealed and out-of-fold badges differ in colour and border style
+  ok    index.html loads its only script from lib/ and no script from a network address
+  key range for AMFR_HUMAN: first residue 452, last residue 498, 47 positions (domain length 47)
+  ok    AMFR_HUMAN: the number of positions equals the domain length
+  key range for ARGR_ECOLI: first residue 7, last residue 75, 69 positions (domain length 69)
+  ok    ARGR_ECOLI: the number of positions equals the domain length
+  key range for BBC1_YEAST: first residue 3, last residue 66, 64 positions (domain length 64)
+  ok    BBC1_YEAST: the number of positions equals the domain length
+  key range for BCHB_CHLTE: first residue 3, last residue 54, 52 positions (domain length 52)
+  ok    BCHB_CHLTE: the number of positions equals the domain length
+  key range for CATR_CHLRE: first residue 3, last residue 74, 72 positions (domain length 72)
+  ok    CATR_CHLRE: the number of positions equals the domain length
+  key range for CBPA2_HUMAN: first residue 8, last residue 79, 72 positions (domain length 72)
+  ok    CBPA2_HUMAN: the number of positions equals the domain length
+  key range for CBX4_HUMAN: first residue 7, last residue 56, 50 positions (domain length 50)
+  ok    CBX4_HUMAN: the number of positions equals the domain length
+  key range for CSN4_MOUSE: first residue 293, last residue 364, 72 positions (domain length 72)
+  ok    CSN4_MOUSE: the number of positions equals the domain length
+  key range for CUE1_YEAST: first residue 61, last residue 112, 52 positions (domain length 52)
+  ok    CUE1_YEAST: the number of positions equals the domain length
+  key range for DN7A_SACS2: first residue 2, last residue 56, 55 positions (domain length 55)
+  ok    DN7A_SACS2: the number of positions equals the domain length
+  key range for DNJA1_HUMAN: first residue 6, last residue 70, 65 positions (domain length 65)
+  ok    DNJA1_HUMAN: the number of positions equals the domain length
+  key range for DOCK1_MOUSE: first residue 4, last residue 69, 66 positions (domain length 66)
+  ok    DOCK1_MOUSE: the number of positions equals the domain length
+  key range for EPHB2_HUMAN: first residue 10, last residue 75, 66 positions (domain length 66)
+  ok    EPHB2_HUMAN: the number of positions equals the domain length
+  key range for FECA_ECOLI: first residue 2, last residue 73, 72 positions (domain length 72)
+  ok    FECA_ECOLI: the number of positions equals the domain length
+  key range for FKBP3_HUMAN: first residue 24, last residue 92, 69 positions (domain length 69)
+  ok    FKBP3_HUMAN: the number of positions equals the domain length
+  key range for HCP_LAMBD: first residue 2, last residue 56, 55 positions (domain length 55)
+  ok    HCP_LAMBD: the number of positions equals the domain length
+  key range for HECD1_HUMAN: first residue 1267, last residue 1338, 72 positions (domain length 72)
+  ok    HECD1_HUMAN: the number of positions equals the domain length
+  key range for ILF3_HUMAN: first residue 11, last residue 81, 71 positions (domain length 71)
+  ok    ILF3_HUMAN: the number of positions equals the domain length
+  key range for ISDH_STAAW: first residue 475, last residue 529, 55 positions (domain length 55)
+  ok    ISDH_STAAW: the number of positions equals the domain length
+  key range for MAFG_MOUSE: first residue 24, last residue 64, 41 positions (domain length 41)
+  ok    MAFG_MOUSE: the number of positions equals the domain length
+  key range for MBD11_ARATH: first residue 29, last residue 94, 66 positions (domain length 66)
+  ok    MBD11_ARATH: the number of positions equals the domain length
+  key range for MYO3_YEAST: first residue 1122, last residue 1182, 61 positions (domain length 61)
+  ok    MYO3_YEAST: the number of positions equals the domain length
+  key range for NKX31_HUMAN: first residue 8, last residue 68, 61 positions (domain length 61)
+  ok    NKX31_HUMAN: the number of positions equals the domain length
+  key range for NUSA_ECOLI: first residue 351, last residue 419, 69 positions (domain length 69)
+  ok    NUSA_ECOLI: the number of positions equals the domain length
+  key range for NUSG_MYCTU: first residue 8, last residue 62, 55 positions (domain length 55)
+  ok    NUSG_MYCTU: the number of positions equals the domain length
+  key range for OBSCN_HUMAN: first residue 2, last residue 66, 65 positions (domain length 65)
+  ok    OBSCN_HUMAN: the number of positions equals the domain length
+  key range for ODP2_GEOSE: first residue 126, last residue 169, 44 positions (domain length 44)
+  ok    ODP2_GEOSE: the number of positions equals the domain length
+  key range for OTU7A_HUMAN: first residue 24, last residue 65, 42 positions (domain length 42)
+  ok    OTU7A_HUMAN: the number of positions equals the domain length
+  key range for PIN1_HUMAN: first residue 1, last residue 39, 39 positions (domain length 39)
+  ok    PIN1_HUMAN: the number of positions equals the domain length
+  key range for PITX2_HUMAN: first residue 6, last residue 57, 52 positions (domain length 52)
+  ok    PITX2_HUMAN: the number of positions equals the domain length
+  key range for PKN1_HUMAN: first residue 119, last residue 189, 71 positions (domain length 71)
+  ok    PKN1_HUMAN: the number of positions equals the domain length
+  key range for POLG_PESV: first residue 950, last residue 1002, 53 positions (domain length 53)
+  ok    POLG_PESV: the number of positions equals the domain length
+  key range for PR40A_HUMAN: first residue 8, last residue 70, 63 positions (domain length 63)
+  ok    PR40A_HUMAN: the number of positions equals the domain length
+  key range for PSAE_PICP2: first residue 1, last residue 68, 68 positions (domain length 68)
+  ok    PSAE_PICP2: the number of positions equals the domain length
+  key range for RAD_ANTMA: first residue 10, last residue 63, 54 positions (domain length 54)
+  ok    RAD_ANTMA: the number of positions equals the domain length
+  key range for RBP1_HUMAN: first residue 393, last residue 444, 52 positions (domain length 52)
+  ok    RBP1_HUMAN: the number of positions equals the domain length
+  key range for RCD1_ARATH: first residue 511, last residue 567, 57 positions (domain length 57)
+  ok    RCD1_ARATH: the number of positions equals the domain length
+  key range for RCRO_LAMBD: first residue 3, last residue 60, 63 positions (domain length 63)
+  ok    RCRO_LAMBD: the number of positions equals the domain length
+  key range for RD23A_HUMAN: first residue 161, last residue 204, 44 positions (domain length 44)
+  ok    RD23A_HUMAN: the number of positions equals the domain length
+  key range for RFAH_ECOLI: first residue 108, last residue 162, 55 positions (domain length 55)
+  ok    RFAH_ECOLI: the number of positions equals the domain length
+  key range for RL20_AQUAE: first residue 59, last residue 117, 59 positions (domain length 59)
+  ok    RL20_AQUAE: the number of positions equals the domain length
+  key range for RPC1_BP434: first residue 1, last residue 61, 61 positions (domain length 61)
+  ok    RPC1_BP434: the number of positions equals the domain length
+  key range for RS15_GEOSE: first residue 23, last residue 85, 63 positions (domain length 63)
+  ok    RS15_GEOSE: the number of positions equals the domain length
+  key range for SAV1_MOUSE: first residue 7, last residue 49, 43 positions (domain length 43)
+  ok    SAV1_MOUSE: the number of positions equals the domain length (43 expected for SAV1_MOUSE)
+  key range for SBI_STAAM: first residue 205, last residue 260, 56 positions (domain length 56)
+  ok    SBI_STAAM: the number of positions equals the domain length
+  key range for SCIN_STAAR: first residue 11, last residue 80, 70 positions (domain length 70)
+  ok    SCIN_STAAR: the number of positions equals the domain length
+  key range for SDA_BACSU: first residue 1, last residue 44, 44 positions (domain length 44)
+  ok    SDA_BACSU: the number of positions equals the domain length
+  key range for SOX30_HUMAN: first residue 339, last residue 395, 57 positions (domain length 57)
+  ok    SOX30_HUMAN: the number of positions equals the domain length
+  key range for SPA_STAAU: first residue 4, last residue 58, 55 positions (domain length 55)
+  ok    SPA_STAAU: the number of positions equals the domain length
+  key range for SPG2_STRSG: first residue 1, last residue 56, 56 positions (domain length 56)
+  ok    SPG2_STRSG: the number of positions equals the domain length
+  key range for SPTN1_CHICK: first residue 49, last residue 47, 60 positions (domain length 60)
+  ok    SPTN1_CHICK: the number of positions equals the domain length
+  key range for SQSTM_MOUSE: first residue 10, last residue 49, 40 positions (domain length 40)
+  ok    SQSTM_MOUSE: the number of positions equals the domain length
+  key range for SR43C_ARATH: first residue 53, last residue 100, 48 positions (domain length 48)
+  ok    SR43C_ARATH: the number of positions equals the domain length
+  key range for SRBS1_HUMAN: first residue 818, last residue 884, 67 positions (domain length 67)
+  ok    SRBS1_HUMAN: the number of positions equals the domain length
+  key range for TCRG1_MOUSE: first residue 1, last residue 37, 37 positions (domain length 37)
+  ok    TCRG1_MOUSE: the number of positions equals the domain length
+  key range for THO1_YEAST: first residue 2, last residue 42, 41 positions (domain length 41)
+  ok    THO1_YEAST: the number of positions equals the domain length
+  key range for TNKS2_HUMAN: first residue 876, last residue 934, 59 positions (domain length 59)
+  ok    TNKS2_HUMAN: the number of positions equals the domain length
+  key range for UBE4B_HUMAN: first residue 1227, last residue 1295, 69 positions (domain length 69)
+  ok    UBE4B_HUMAN: the number of positions equals the domain length
+  key range for UBR5_HUMAN: first residue 1009, last residue 1066, 58 positions (domain length 58)
+  ok    UBR5_HUMAN: the number of positions equals the domain length
+  key range for VG08_BPP22: first residue 264, last residue 303, 40 positions (domain length 40)
+  ok    VG08_BPP22: the number of positions equals the domain length
+  key range for VILI_CHICK: first residue 12, last residue 76, 65 positions (domain length 65)
+  ok    VILI_CHICK: the number of positions equals the domain length
+  key range for VRPI_BPT7: first residue 28, last residue 83, 56 positions (domain length 56)
+  ok    VRPI_BPT7: the number of positions equals the domain length
+  key range for YAIA_ECOLI: first residue 8, last residue 59, 52 positions (domain length 52)
+  ok    YAIA_ECOLI: the number of positions equals the domain length
+  key range for YNZC_BACSU: first residue 1, last residue 39, 39 positions (domain length 39)
+  ok    YNZC_BACSU: the number of positions equals the domain length
+
+RESULT: ALL DIFFERENCES WITHIN TOLERANCE AND ALL INTERNAL CHECKS PASSED

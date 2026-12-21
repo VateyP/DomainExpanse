@@ -1,0 +1,9 @@
+method,subset,gap,lo,hi
+RANDOM,all,0.0,0.0,0.0
+RANDOM,unflagged,0.0,0.0,0.0
+B0 pair mean,all,0.005814142091645517,0.0032744348646661326,0.008630110026387082
+B0 pair mean,unflagged,0.00572382302294112,0.0033328216884841223,0.008369078781446418
+B1 BLOSUM62,all,0.0,0.0,0.0
+B1 BLOSUM62,unflagged,0.0,0.0,0.0
+B2 burial x dHyd,all,0.0,0.0,0.0
+B2 burial x dHyd,unflagged,0.0,0.0,0.0

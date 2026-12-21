@@ -1,0 +1,79 @@
+viewer substitution table test: 64 domains, 3666 positions, both models; Chrome headless, 3D library disabled for this test
+  running 8 domains in the browser: AMFR_HUMAN ... CSN4_MOUSE
+  running 8 domains in the browser: CUE1_YEAST ... HCP_LAMBD
+  running 8 domains in the browser: HECD1_HUMAN ... NUSA_ECOLI
+  running 8 domains in the browser: NUSG_MYCTU ... POLG_PESV
+  running 8 domains in the browser: PR40A_HUMAN ... RFAH_ECOLI
+  running 8 domains in the browser: RL20_AQUAE ... SOX30_HUMAN
+  running 8 domains in the browser: SPA_STAAU ... THO1_YEAST
+  running 8 domains in the browser: TNKS2_HUMAN ... YNZC_BACSU
+
+domain        role     positions  views    rows   shown   empty  of which sealed-set    cells  matched  mismatches
+AMFR_HUMAN    dev             47     94    1786    1510     276                  130     9612     9612           0
+ARGR_ECOLI    dev             69    138    2622    2410     212                  164    14884    14884           0
+BBC1_YEAST    dev             64    128    2432    2022     410                  146    12952    12952           0
+BCHB_CHLTE    dev             52    104    1976    1646     330                  134    10536    10536           0
+CATR_CHLRE    dev             72    144    2736    2478     258                  202    15384    15384           0
+CBPA2_HUMAN   dev             72    144    2736    2508     228                  206    15504    15504           0
+CBX4_HUMAN    dev             50    100    1900    1696     204                  138    10584    10584           0
+CSN4_MOUSE    dev             72    144    2736    2510     226                  196    15512    15512           0
+CUE1_YEAST    dev             52    104    1976    1778     198                  132    11064    11064           0
+DN7A_SACS2    dev             55    110    2090    1872     218                  144    11668    11668           0
+DNJA1_HUMAN   dev             65    130    2470    2272     198                  160    14028    14028           0
+DOCK1_MOUSE   dev             66    132    2508    2270     238                  156    14096    14096           0
+EPHB2_HUMAN   dev             66    132    2508    2318     190                  160    14288    14288           0
+FECA_ECOLI    dev             72    144    2736    2242     494                  196    14440    14440           0
+FKBP3_HUMAN   dev             69    138    2622    2316     306                  158    14508    14508           0
+HCP_LAMBD     dev             55    110    2090    1936     154                  144    11924    11924           0
+HECD1_HUMAN   dev             72    144    2736    2292     444                  196    14640    14640           0
+ILF3_HUMAN    sealed          71    142    2698    2658      40                    0    16028    16028           0
+ISDH_STAAW    sealed          55    110    2090    1880     210                    0    11700    11700           0
+MAFG_MOUSE    dev             41     82    1558    1434     124                   90     8852     8852           0
+MBD11_ARATH   dev             66    132    2508    2154     354                  156    13632    13632           0
+MYO3_YEAST    dev             61    122    2318    1758     560                  136    11668    11668           0
+NKX31_HUMAN   dev             61    122    2318    2144     174                  154    13212    13212           0
+NUSA_ECOLI    dev             69    138    2622    2446     176                  166    15028    15028           0
+NUSG_MYCTU    dev             55    110    2090    1892     198                  146    11748    11748           0
+OBSCN_HUMAN   dev             65    130    2470    2266     204                  160    14004    14004           0
+ODP2_GEOSE    dev             44     88    1672    1236     436                  102     8288     8288           0
+OTU7A_HUMAN   dev             42     84    1596    1190     406                   80     7952     7952           0
+PIN1_HUMAN    sealed          39     78    1482    1372     110                    0     8452     8452           0
+PITX2_HUMAN   dev             52    104    1976    1744     232                  132    10928    10928           0
+PKN1_HUMAN    dev             71    142    2698    2436     262                  166    15140    15140           0
+POLG_PESV     dev             53    106    2014    1848     166                  142    11420    11420           0
+PR40A_HUMAN   dev             63    126    2394    2170     224                  156    13468    13468           0
+PSAE_PICP2    dev             68    136    2584    2278     306                  160    14280    14280           0
+RAD_ANTMA     dev             54    108    2052    1434     618                  114     9840     9840           0
+RBP1_HUMAN    sealed          52    104    1976    1950      26                    0    11752    11752           0
+RCD1_ARATH    dev             57    114    2166    1846     320                  130    11716    11716           0
+RCRO_LAMBD    dev             63    126    2394    2232     162                  158    13716    13716           0
+RD23A_HUMAN   dev             44     88    1672    1470     202                  126     9224     9224           0
+RFAH_ECOLI    dev             55    110    2090    1798     292                  140    11372    11372           0
+RL20_AQUAE    dev             59    118    2242    2090     152                  152    12844    12844           0
+RPC1_BP434    dev             61    122    2318    2096     222                  152    13020    13020           0
+RS15_GEOSE    dev             63    126    2394    2232     162                  158    13716    13716           0
+SAV1_MOUSE    sealed          43     86    1634    1358     276                    0     8700     8700           0
+SBI_STAAM     dev             56    112    2128    1916     212                  134    11920    11920           0
+SCIN_STAAR    dev             70    140    2660    2268     392                  156    14392    14392           0
+SDA_BACSU     dev             44     88    1672    1536     136                  132     9488     9488           0
+SOX30_HUMAN   dev             57    114    2166    1882     284                  138    11860    11860           0
+SPA_STAAU     dev             55    110    2090    1924     166                  146    11876    11876           0
+SPG2_STRSG    sealed          56    112    2128    2058      70                    0    12488    12488           0
+SPTN1_CHICK   dev             60    120    2280    1954     326                  148    12376    12376           0
+SQSTM_MOUSE   dev             40     80    1520    1330     190                   84     8360     8360           0
+SR43C_ARATH   dev             48     96    1824    1642     182                  136    10216    10216           0
+SRBS1_HUMAN   dev             67    134    2546    2262     284                  160    14140    14140           0
+TCRG1_MOUSE   sealed          37     74    1406    1242     164                    0     7780     7780           0
+THO1_YEAST    dev             41     82    1558    1228     330                   84     8028     8028           0
+TNKS2_HUMAN   dev             59    118    2242    2084     158                  152    12820    12820           0
+UBE4B_HUMAN   dev             69    138    2622    2086     536                  150    13588    13588           0
+UBR5_HUMAN    dev             58    116    2204    2040     164                  148    12568    12568           0
+VG08_BPP22    dev             40     80    1520    1360     160                   86     8480     8480           0
+VILI_CHICK    dev             65    130    2470    2246     224                  158    13924    13924           0
+VRPI_BPT7     sealed          56    112    2128    2094      34                    0    12632    12632           0
+YAIA_ECOLI    dev             52    104    1976    1722     254                  134    10840    10840           0
+YNZC_BACSU    dev             39     78    1482    1342     140                   86     8332     8332           0
+
+total: 3666 positions, 7332 views (position x model), 139308 table rows: 123704 with a variant, 15604 with none (8070 of these are variants withheld for the sealed set in development domains); 773432 cells compared, 773432 matched, 0 mismatching
+wrote results/test_viewer_table.csv
+RESULT: ALL CELLS MATCH THE SOURCE FILES

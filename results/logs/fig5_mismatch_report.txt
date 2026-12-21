@@ -1,0 +1,55 @@
+rows matched to Fig5 with the same wild-type letter and a value: 62,632 of 65,887 (Day 3b: 62,632); equal within 1e-9: 93.0658% (Day 3b: 93.07%); mismatching rows: 4,343 (6.93%)
+rows not matched: 3,255, of which mutant is Cys 3,255; other 0
+
+size of the difference among mismatching rows: median 0.07053, 90th percentile 0.267, max 3.248; |diff| < 0.01: 345; 0.01 to 0.1: 2,385; 0.1 to 1: 1,584; >= 1: 29; mean signed diff (Fig5 - implied) -0.03204
+
+BY DOMAIN (64 domains; results/fig5_mismatch_by_domain.csv)
+domains with 0 mismatching rows: 14; with more than 50% mismatching: 0; share of domain mismatching: median 0.058, max 0.262
+the 5 domains with most mismatching rows hold 25.3% of all mismatching rows; the 10 hold 41.5%
+             rows  mismatching  share_of_domain  share_of_all_mismatches  median_abs_diff_mismatching
+domain                                                                                               
+MYO3_YEAST    887          232            0.262                    0.053                        0.091
+POLG_PESV     943          211            0.224                    0.049                        0.077
+HECD1_HUMAN  1184          256            0.216                    0.059                        0.111
+UBE4B_HUMAN  1050          209            0.199                    0.048                        0.052
+SPTN1_CHICK   991          191            0.193                    0.044                        0.046
+YNZC_BACSU    685          124            0.181                    0.029                        0.072
+OBSCN_HUMAN  1148          188            0.164                    0.043                        0.061
+CBX4_HUMAN    872          121            0.139                    0.028                        0.103
+YAIA_ECOLI    877          116            0.132                    0.027                        0.067
+DOCK1_MOUSE  1150          151            0.131                    0.035                        0.152
+ISDH_STAAW    886          104            0.117                    0.024                        0.070
+AMFR_HUMAN    778           88            0.113                    0.020                        0.162
+
+BY MUTANT AMINO ACID (share of rows mismatching; results/fig5_mismatch_by_mutant_aa.csv)
+mt                  L         A         V         G         I         M         H        N        Q         K         S         T         F         W         Y         E         R         D         P
+rows         3267.000  3269.000  3363.000  3213.000  3418.000  3543.000  3441.000  3297.00  3320.00  3111.000  3275.000  3325.000  3477.000  3523.000  3457.000  3088.000  3234.000  3142.000  2869.000
+mismatching   249.000   246.000   245.000   231.000   245.000   252.000   243.000   232.00   233.00   216.000   226.000   229.000   239.000   242.000   237.000   199.000   203.000   197.000   179.000
+share           0.076     0.075     0.073     0.072     0.072     0.071     0.071     0.07     0.07     0.069     0.069     0.069     0.069     0.069     0.069     0.064     0.063     0.063     0.062
+
+BY WILD-TYPE AMINO ACID
+wt                 W         R         D         Y         E         F         T         S         K         Q         H         N         M         V         I         L         G         A       P     C
+rows         886.000  3701.000  3492.000  1919.000  5865.000  1889.000  3568.000  3751.000  5637.000  3108.000  1100.000  2717.000  1349.000  3814.000  3116.000  5714.000  3676.000  4911.000  2381.0  38.0
+mismatching  174.000   616.000   519.000   258.000   671.000   211.000   349.000   359.000   408.000   195.000    69.000   147.000    52.000   137.000    44.000    71.000    31.000    32.000     0.0   0.0
+share          0.196     0.166     0.149     0.134     0.114     0.112     0.098     0.096     0.072     0.063     0.063     0.054     0.039     0.036     0.014     0.012     0.008     0.007     0.0   0.0
+
+BY BAND OF IMPLIED dG (kcal/mol; flagged = below -0.5 or above 4.5)
+            rows  mismatching  share
+band                                
+< -0.5      1328          152  0.114
+-0.5 to 0   2735          360  0.132
+0 to 1      9818         1298  0.132
+1 to 2     16103         1268  0.079
+2 to 3     18304          891  0.049
+3 to 4     11184          350  0.031
+4 to 4.5    2653           18  0.007
+> 4.5        507            6  0.012
+
+wt_dg_by_domain.csv wt_dg_med vs Single_DMS_list.csv read directly by name: domains found 64 of 64; max |difference| 0.00e+00
+Fig5 value in the wild-type's own column, per domain: sites with a value 3,664, sites without 2; within-domain sd max 0.00e+00; |domain median - Single_DMS_list wt_dg_med|: max 6.94e-02, domains with a difference above 1e-9: 32 of 64
+
+FLAGGED VARIANTS (near the assay limit, implied dG below -0.5 or above 4.5)
+flagged in total 1,885; of these matched to Fig5 1,835 (Cys or unmatched 50); in a MISMATCHING row 158 (8.6% of the matched flagged); flagged and equal within 1e-9 1,677
+mismatching rows that are flagged: 158 of 4,343 (3.64%); equal rows that are flagged: 1,677 of 58,289 (2.88%)
+if the Fig5 value were used instead of implied dG (NOT done; flags unchanged): flagged 1,960 vs 1,835 now; flagged now but not by Fig5 18; flagged by Fig5 but not now 143; all of these are in mismatching rows: True
+Fig5 value range on matched rows: -1.00 to 4.99; implied dG range: -1.00 to 4.99
