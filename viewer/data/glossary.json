@@ -1,7 +1,7 @@
 {
  "schema_version": "1",
  "built_by": "src/export_glossary.py",
- "export_date": "2026-12-20",
+ "export_date": "2026-12-21",
  "numbers": {
   "ensemble_members_per_seed": 10,
   "model_seeds": 3,
@@ -369,7 +369,7 @@
   {
    "id": "measured",
    "label": "measured mean",
-   "explanation": "The measured value (ΔΔG, kcal/mol; higher = more stable) averaged over the variants shown at each position. Darker = less stable, lighter = more stable.",
+   "explanation": "The measured value (ΔΔG, kcal/mol; higher = more stable) averaged over the variants shown at each position. Red = less stable, blue = more stable, with magenta and purple between.",
    "sources": [
     {
      "file": "PROJECT_BRIEF.md",
@@ -409,7 +409,7 @@
   }
  ],
  "legend": {
-  "value": "Scale: {lo} (darkest) is the lowest plotted position mean and {hi} (lightest) the highest; units kcal/mol; higher = more stable.",
+  "value": "Scale: {lo} (red) is the lowest plotted position mean and {hi} (blue) the highest; units kcal/mol; higher = more stable.",
   "error": "Scale: {lo} (blue) to {hi} (orange), symmetric around 0 (white); units kcal/mol. Blue: measured below predicted, model too high. Orange: measured above predicted, model too low.",
   "domain": "All shown variants of this domain: measured {mmin} to {mmax}; M1 predictions {a1} to {b1}; M2 predictions {a2} to {b2} (kcal/mol)."
  },

@@ -127,7 +127,7 @@ def build():
              sources=[Q(BR, "matches / length of the shorter sequence, global BLOSUM62 alignment (gap open -10, extend -0.5)"), Q("src/nearest_identity.py", "sealed domains = the 56 development domains"), Q(PL, "The real distribution is almost the same as the null"), Q(PL, "Identity near a threshold is therefore uncertain by a few percentage points.")]),
     ]
     colour_by = [
-        dict(id="measured", label="measured mean", explanation="The measured value (ΔΔG, kcal/mol; higher = more stable) averaged over the variants shown at each position. Darker = less stable, lighter = more stable.", sources=[Qsign, Q(EJ, "Position means (measured, predicted and error) are taken over all shown variants")]),
+        dict(id="measured", label="measured mean", explanation="The measured value (ΔΔG, kcal/mol; higher = more stable) averaged over the variants shown at each position. Red = less stable, blue = more stable, with magenta and purple between.", sources=[Qsign, Q(EJ, "Position means (measured, predicted and error) are taken over all shown variants")]),
         dict(id="predicted", label="predicted mean", explanation="The chosen model's prediction averaged over the same variants, on the same scale as the measured mean, so the two can be compared by eye.", sources=[Qpred, Qkind]),
         dict(id="error", label="error (measured − predicted)", explanation="The mean of measured minus predicted over the same variants. Orange (positive): measured is above predicted, so the model predicted too low. Blue (negative): measured is below predicted, so the model predicted too high. Near white: the prediction is close.", sources=[Qresid])]
     how = [
@@ -194,7 +194,7 @@ def build():
               rank_global_recall="Saved mean top-10% recall over the {domains} domains of this set, {model}, {subset}: {mean} (sd {sd} across domains). Each domain has its own k = ceil(0.10 × its variants); this is not the recall of the list shown, and no recall of a pooled list was computed.",
               rank_unavailable="The ranking file (data/ranking.json) could not be read, so no ranking is shown.", rank_open="Show this variant in the position panel",
               position_means_missing="Statement about flagged variants in the position means is MISSING from the data file.")
-    legend = dict(value="Scale: {lo} (darkest) is the lowest plotted position mean and {hi} (lightest) the highest; units kcal/mol; higher = more stable.",
+    legend = dict(value="Scale: {lo} (red) is the lowest plotted position mean and {hi} (blue) the highest; units kcal/mol; higher = more stable.",
                   error="Scale: {lo} (blue) to {hi} (orange), symmetric around 0 (white); units kcal/mol. Blue: measured below predicted, model too high. Orange: measured above predicted, model too low.",
                   domain="All shown variants of this domain: measured {mmin} to {mmax}; M1 predictions {a1} to {b1}; M2 predictions {a2} to {b2} (kcal/mol).")
     context = dict(template="domain range {min} to {max}; {pct}% of the way from lowest to highest", single="domain range is a single value", rsa="scale 0 (buried) to 1 (exposed); {pct}% of the way",

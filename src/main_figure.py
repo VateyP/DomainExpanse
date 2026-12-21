@@ -13,9 +13,9 @@ from config import RESULTS, TOPK_FRAC
 import no_sealed; no_sealed.install()
 
 REGIMES = {"A": "A\nrandom variants\nheld out", "B": "B\nwhole positions\nheld out", "C_primary": "C\nwhole domain bundles\nheld out"}
-# saved method name -> (label in the figure, colour, marker, sideways offset). Colours run from blue (lowest-scoring baseline) through purple to red (best model), the colours of the viewer theme; each method also has its own marker shape, so colour is never the only cue.
-METHODS = {"B1 BLOSUM62": ("B1: amino-acid similarity", "#0072B2", "s", -0.12), "B2 burial x dHyd": ("B2: burial × hydrophobicity", "#5A55C8", "^", -0.06),
-           "B0 pair mean": ("B0: average for this swap", "#7200D5", "D", 0.0), "M1": ("M1: structure features", "#B2338F", "o", 0.06), "M2": ("M2: M1 + ESM-2", "#D9342B", "o", 0.12)}
+# saved method name -> (label in the figure, colour, marker, sideways offset). Colours run from blue (lowest-scoring baseline) through purple to red (best model), a blue, indigo, purple, plum and red ramp picked by the owner from the project logo; each method also has its own marker shape, so colour is never the only cue.
+METHODS = {"B1 BLOSUM62": ("B1: amino-acid similarity", "#4a8ae8", "s", -0.12), "B2 burial x dHyd": ("B2: burial × hydrophobicity", "#3a2fb4", "^", -0.06),
+           "B0 pair mean": ("B0: average for this swap", "#9060d6", "D", 0.0), "M1": ("M1: structure features", "#b82a96", "o", 0.06), "M2": ("M2: M1 + ESM-2", "#cc4a3c", "o", 0.12)}
 PANELS = [("rho_mean", "rho_sd", "Rank agreement (Spearman rho)", 0.0), ("recall_mean", "recall_sd", f"Share of the best {TOPK_FRAC:.0%} found (top-{TOPK_FRAC:.0%} recall)", TOPK_FRAC)]
 
 SUBS = {"rho_mean": "How well each method ranks mutations (0 = chance)", "recall_mean": "How many of the top 10% of mutations are found (0.10 = chance)"}   # short subheading above each chart
