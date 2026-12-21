@@ -13,9 +13,9 @@ from config import RESULTS, TOPK_FRAC
 import no_sealed; no_sealed.install()
 
 REGIMES = {"A": "A\nrandom variants\nheld out", "B": "B\nwhole positions\nheld out", "C_primary": "C\nwhole protein groups\nheld out"}
-# saved method name -> (label in the figure, colour, marker, sideways offset). Colours are from the Okabe-Ito colour-blind-safe set; each method also has its own marker shape.
-METHODS = {"B1 BLOSUM62": ("B1: amino-acid similarity", "#7f7f7f", "s", -0.12), "B2 burial x dHyd": ("B2: burial × hydrophobicity", "#CC79A7", "^", -0.06),
-           "B0 pair mean": ("B0: average for this swap", "#009E73", "D", 0.0), "M1": ("M1: structure features", "#D55E00", "o", 0.06), "M2": ("M2: M1 + ESM-2", "#0072B2", "o", 0.12)}
+# saved method name -> (label in the figure, colour, marker, sideways offset). Colours run from blue (lowest-scoring baseline) through purple to red (best model), the colours of the viewer theme; each method also has its own marker shape, so colour is never the only cue.
+METHODS = {"B1 BLOSUM62": ("B1: amino-acid similarity", "#0072B2", "s", -0.12), "B2 burial x dHyd": ("B2: burial × hydrophobicity", "#5A55C8", "^", -0.06),
+           "B0 pair mean": ("B0: average for this swap", "#7200D5", "D", 0.0), "M1": ("M1: structure features", "#B2338F", "o", 0.06), "M2": ("M2: M1 + ESM-2", "#D9342B", "o", 0.12)}
 PANELS = [("rho_mean", "rho_sd", "Rank agreement (Spearman rho)", 0.0), ("recall_mean", "recall_sd", f"Share of the best {TOPK_FRAC:.0%} found (top-{TOPK_FRAC:.0%} recall)", TOPK_FRAC)]
 
 def load():
