@@ -401,7 +401,7 @@ glossary.json (viewer text) and the key
   ok    every definition, colour option, how-to item and key item has text and at least one source with a file and a quote (36 entries)
   ok    key items are, in order: wild type, PDB number, mutant, hatched, flag
   ok    colour options are measured, predicted, error
-  ok    the error explanation gives the sign: measured minus predicted, positive = measured above predicted = model predicted too low (orange), negative = predicted too high (blue)
+  ok    the error explanation gives the sign: measured minus predicted, positive = measured above predicted = model predicted too low (purple), negative = predicted too high (blue)
   ok    glossary.json holds no colour: no palette entry and no hex or rgb value anywhere in it
   ok    numbers in the text equal the code and the data: ensemble members equal the JSON, flag limits equal config.py, neighbour radius 5.0
   ok    every interface label the viewer asks for exists in glossary.json (175 used)

@@ -399,7 +399,7 @@
   {
    "id": "error",
    "label": "error (measured − predicted)",
-   "explanation": "The mean of measured minus predicted over the same variants. Orange (positive): measured is above predicted, so the model predicted too low. Blue (negative): measured is below predicted, so the model predicted too high. Near white: the prediction is close.",
+   "explanation": "The mean of measured minus predicted over the same variants. Purple (positive): measured is above predicted, so the model predicted too low. Blue (negative): measured is below predicted, so the model predicted too high. Near white (light grey): the prediction is close.",
    "sources": [
     {
      "file": "docs/viewer_schema.md",
@@ -410,7 +410,7 @@
  ],
  "legend": {
   "value": "Scale: {lo} (red) is the lowest plotted position mean and {hi} (blue) the highest; units kcal/mol; higher = more stable.",
-  "error": "Scale: {lo} (blue) to {hi} (orange), symmetric around 0 (white); units kcal/mol. Blue: measured below predicted, model too high. Orange: measured above predicted, model too low.",
+  "error": "Scale: {lo} (blue) to {hi} (purple), symmetric around 0 (white); units kcal/mol. Blue: measured below predicted, model too high. Purple: measured above predicted, model too low.",
   "domain": "All shown variants of this domain: measured {mmin} to {mmax}; M1 predictions {a1} to {b1}; M2 predictions {a2} to {b2} (kcal/mol)."
  },
  "context": {
@@ -881,11 +881,11 @@
   {
    "id": "baseline_caveat",
    "label": "Caveat on the baseline scores",
-   "definition": "The Day 4 baseline scores (B0, B1, B2, random, same-position mean) on the old 64-domain splits were seen before the sealed-set design was chosen. No trained-model score existed then, and the sealing rules were written before the draw.",
+   "definition": "The first baseline scores (B0, B1, B2, random, same-position mean) on the old 64-domain splits were seen before the sealed-set design was chosen. No trained-model score existed then, and the sealing rules were written before the draw.",
    "sources": [
     {
      "file": "docs/analysis_plan.md",
-     "quote": "The Day 4 baseline scores (B0, B1, B2, random, same-position mean) on the old 64-domain splits were seen before this decision"
+     "quote": "The first baseline scores (B0, B1, B2, random, same-position mean) on the old 64-domain splits were seen before this decision"
     },
     {
      "file": "docs/analysis_plan.md",

@@ -1,162 +1,183 @@
-"""List the scripts that are uploaded in src/, in the order the project Log first names them, with what each does and where its output is.
+"""Write the run guide for the scripts in src/: docs/script_order.md and results/script_order.csv.
 
-What:    for every script in src/ that is part of the upload list (git: tracked or untracked, not ignored), finds the first line of the Log (section "## 12. Log" of the project brief) that names it
-         ("src/<name>.py" or "<name>.py"), takes the date of that Log entry, and reads the script's own header (docstring): the first sentence for "what it does" and the "Outputs:" lines for
-         "where the output is". When a header has no "Outputs:" line, the output column lists (a) the files the code writes with to_csv / write_text / savefig / write_bytes where the path can be
-         read from the code (fixed folder names and the path constants of src/config.py; computed names such as f-strings are not resolved) and (b) the saved printout results/logs/<script>.txt if it exists.
-         Sorted by (date, line of first mention). Scripts the Log never names are listed last, in alphabetical order. The order is the order of FIRST MENTION in the Log,
-         which is when a script was written or first run; it is not a tested run order, and some scripts (for example the viewer tests) are run many times.
-         Nothing in the Log other than script names and entry dates is used, and the dates only decide the order; they are not written to the outputs. A schedule label such as "Day 5:" at the start of a header sentence is removed.
-Inputs:  src/*.py (headers), the project brief file (--brief; default: PROJECT_BRIEF.md one folder above the repository), the repository's .gitignore (through git).
-Outputs: results/script_order.csv (order, script, what, outputs), docs/script_order.md (the same as a markdown table), results/logs/list_script_order.txt.
-Run:     python -I src/list_script_order.py [--brief PATH]
+What:    lists every script of src/ that is part of the repository, grouped by pipeline stage and in the order the stages are run, with a one-line purpose and the files each script
+         writes. The purpose and output texts are kept in STAGES below; the script checks that every script in src/ appears exactly once, that no script named here is missing, and that every
+         listed output path under results/, viewer/, docs/ or notebooks/ exists in the repository (paths with a <placeholder> are checked by their folder).
+Inputs:  src/*.py (names only), the repository file list (through git).
+Outputs: docs/script_order.md (the run guide), results/script_order.csv (stage, order, script, purpose, output), results/logs/list_script_order.txt.
+Run:     python -I src/list_script_order.py
 Test:    python -I src/list_script_order.py --self-test
 """
-import sys, re, ast, csv, argparse, subprocess, tempfile, pathlib
+import sys, csv, argparse, subprocess, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATE = re.compile(r"^\s*(?:-\s+|#{3}\s+)?\**\s*(\d{4}-\d{2}-\d{2})\b")      # "- 2026-12-11", "### 2026-12-12 (Day 3 ...", "**2026-12-15, Day 11 ..."
-LABEL = re.compile(r"^\s*([A-Za-z][A-Za-z /-]{0,20}):\s")
+LIB = "Library, imported by other scripts (no command line). "
+
+INTRO = """# Script order
+
+Run each script from the repository root with the project's Python environment, for example `python -I src/inventory.py`. The stages below are in the order the pipeline is run, and a script reads files that earlier stages write. Raw inputs (`data/raw/`) and derived tables (`data/processed/`) are not in the repository; the header of each script lists its inputs and options (`Run:` or `Usage:` line). Most scripts also save their printout in `results/logs/<script>.txt`.
+
+Two scripts must not be run again: `src/seal_heldout.py` makes the sealed draw once, and `src/final_eval.py` scores the sealed set once and refuses a second run. Their saved outputs are in `results/`. `src/config.py` holds the constants shared by all scripts and needs no command.
+"""
+
+STAGES = [
+ ("1. Data tables and checks", [
+  ("config", LIB + "Constants shared by all scripts: paths, seeds, limits and the frozen file hashes.", "none"),
+  ("load", LIB + "Loads and filters the Tsuboyama 2023 assays of ProteinGym.", "none"),
+  ("inventory", "Inventories the assays, classifies the mutants and writes the single-substitution table.", "data/processed/inventory.csv, data/processed/single_substitutions.csv.gz"),
+  ("flags", "Flags variants near the assay limits.", "data/processed/variant_flags.csv"),
+  ("zip_remote_list", "Lists the members of a remote zip file with HTTP range requests (reads the central directory only).", "printout only"),
+  ("zip_remote_fetch", "Fetches one member of a remote zip file by HTTP range request and inflates it locally.", "the fetched member, in the folder given on the command line"),
+  ("match_wt_dg", "Matches the 64 domains to the Zenodo domain list by wild-type sequence and compares the wild-type stability with the score floor.", "data/processed/wt_dg_by_domain.csv"),
+  ("fig5_mismatch_report", "Reports where the rows that differ from the published Fig5 values concentrate.", "results/fig5_mismatch_by_domain.csv, results/fig5_mismatch_by_mutant_aa.csv, results/fig5_mismatch_summary.csv"),
+ ]),
+ ("2. Structures", [
+  ("fetch_structures", "Downloads the PDB entry named by each assay from RCSB.", "data/processed/structure_fetch_log.csv"),
+  ("mapping", "Maps assay positions to PDB residues by sequence alignment.", "data/processed/position_maps.csv, data/processed/mapping_summary.csv"),
+  ("qa_structures", "Checks each position map, the experiment type of each structure and which domains pass.", "data/processed/mapping_summary.csv"),
+  ("trim_structures", "Writes the trimmed structure copies used by the viewer.", "viewer/structures/<PDB>.pdb, results/structure_trim.csv"),
+ ]),
+ ("3. Domain labels and sequence identity", [
+  ("fetch_families", "Downloads family and fold annotation for the 64 domains from public EBI and UniProt services.", "data/processed/families_fetch_log.csv"),
+  ("fetch_clans", "Downloads the Pfam clan of every Pfam family found in the constructs from InterPro.", "cached raw JSON in data/raw/"),
+  ("label_domains", "Parses the cached annotation into one label table per domain.", "data/processed/domain_labels.csv"),
+  ("label_groups", "Groups domains by shared Pfam family, Pfam clan, CATH topology, CATH superfamily and SCOP fold.", "results/label_shared_groups.csv, results/label_group_summary.csv, results/label_fold_preview.csv"),
+  ("identity", "Computes pairwise global sequence identity of the 64 domains and a shuffled-sequence null.", "data/processed/pairwise_identity.csv, results/null_identity.csv.gz"),
+  ("clusters", "Clusters domains by identity threshold, checks chaining, previews fold sizes and plots real against null identity.", "results/cluster_summary.csv, results/fold_preview.csv, results/figures/identity_vs_null.png"),
+  ("nearest_identity", "Computes the identity of every held-out domain to its nearest training domain.", "results/nearest_identity.csv, results/nearest_identity_summary.csv"),
+  ("nearest_identity_null", "Computes a shuffled reference for the nearest-training-domain identity.", "results/nearest_identity_null_dist.csv.gz, results/nearest_identity_null_summary.csv, results/nearest_identity_null_domains.csv"),
+ ]),
+ ("4. Splits and the sealed set", [
+  ("split_tools", LIB + "Split logic shared by the sealed draw and the development splits.", "none"),
+  ("no_sealed", LIB + "Guard that makes the sealed identifier file unreadable from development and baseline code.", "none"),
+  ("seal_heldout", "Draws the sealed set once (regime C bundles and random variants) and writes the development set. Run once.", "data/processed/dev_set.csv, results/sealed_summary.csv, results/sealed_per_domain.csv, results/sealed_bundles.csv"),
+  ("dev_splits", "Builds the cross-validation regimes A, B and C on the development set only.", "data/processed/dev_splits.csv, results/dev_fold_table.csv, results/dev_components.csv"),
+  ("check_splits_independent", "Independent audit of the sealed set and the development splits.", "printout only"),
+  ("sealed_vs_dev_descriptive", "Describes the sealed set against the development set (variants, length, labels).", "results/sealed_vs_dev_per_domain.csv, results/sealed_vs_dev_summary.csv"),
+  ("write_plan", "Writes the analysis plan from saved outputs.", "docs/analysis_plan.md"),
+ ]),
+ ("5. Baselines", [
+  ("baselines", LIB + "Baseline predictions B0, B1, B2, random and position mean.", "none"),
+  ("baseline_metrics", "Per-domain Spearman rho and top-10% recall for the baselines.", "results/baselines_metrics.csv, results/baselines_per_domain.csv"),
+  ("baseline_bootstrap", "Leakage gap of the baselines (regime A minus regime C) with a paired bootstrap over domains.", "results/baselines_leakage_gap.csv"),
+  ("baseline_figure", "Leakage comparison figure for the baselines.", "results/figures/baselines_leakage.png"),
+  ("evaluate", "Runs baseline_metrics.py, baseline_bootstrap.py and baseline_figure.py in order.", "the outputs of those three scripts"),
+  ("baselines_folds", "Fold-level results for the baselines.", "results/baselines_folds.csv"),
+  ("compare_baselines", "Compares the baseline results on the first draft splits, the first development set and the current development set.", "results/baselines_old_vs_new.csv, results/baselines_gap_old_vs_new.csv"),
+ ]),
+ ("6. Model M1 (17 features)", [
+  ("features", "Builds the 17 M1 features for every single substitution from sequence and structure.", "data/processed/features.csv, results/features_missing.csv"),
+  ("train_m1", "Trains M1 (gradient boosting with a bootstrap ensemble) on the development set and writes out-of-fold predictions.", "results/m1_oof_predictions.csv, results/m1_tuning.csv"),
+  ("eval_m1", "Evaluates the M1 out-of-fold predictions: per-domain rho, top-10% recall, folds and leakage gap.", "results/m1_metrics.csv, results/m1_per_domain.csv, results/m1_folds.csv, results/m1_leakage_gap.csv"),
+  ("uncertainty_m1", "Tests whether the M1 ensemble spread is related to the error.", "results/m1_uncertainty.csv, results/m1_uncertainty_deciles.csv"),
+  ("count_m1_runs", "Counts every outer-fold M1 run from the saved result files.", "results/m1_run_counts.csv"),
+  ("feature_provenance", "Records the provenance of the 17 M1 and 9 M2 features and checks that none reads the measured score.", "results/feature_provenance.csv, results/feature_domain_identification.csv"),
+ ]),
+ ("7. Model M2 (M1 plus ESM-2 features)", [
+  ("embed_wt", "Computes the ESM-2 35M wild-type features, one pass per domain, and caches them.", "data/processed/esm2_cache/, results/esm2_model_record.csv"),
+  ("features_m2", "Builds the M2 features: the 17 M1 features plus 9 ESM-2 features.", "data/processed/features_m2.csv, results/features_m2_report.csv"),
+  ("train_m2", "Trains M2 on the development set and writes out-of-fold predictions.", "results/m2_oof_predictions.csv, results/m2_tuning.csv"),
+  ("eval_m2", "Evaluates the M2 out-of-fold predictions with the same code as M1.", "results/m2_metrics.csv, results/m2_per_domain.csv, results/m2_folds.csv, results/m2_leakage_gap.csv"),
+ ]),
+ ("8. Diagnostics", [
+  ("diag_common", LIB + "Shared M1 pipeline for the diagnostics.", "none"),
+  ("diag_domain_mean", "Diagnostic 1: predicts with the domain-mean target.", "results/m1_diag_domainmean_oof_predictions.csv, results/m1_diag_domainmean_tuning.csv"),
+  ("diag_global_permutation", "Diagnostic 2: fits M1 on a globally permuted target.", "results/m1_diag_globalperm_oof_predictions.csv, results/m1_diag_globalperm_tuning.csv"),
+  ("diag_report", "Reports diagnostics 1 and 2.", "results/m1_diagnostics_summary.csv"),
+  ("diag_centred_canary", "Centred canary for M1: the same pipeline on a target centred within each domain.", "results/m1_diag_centred_s<seed>_oof_predictions.csv"),
+  ("diag_report2", "Reports the centred canary for M1 per seed and across seeds.", "results/m1_diagnostics_round2.csv"),
+  ("diag_centred_canary_m2", "Centred canary for M2.", "results/m2_diag_centred_s<seed>_oof_predictions.csv"),
+  ("canary_report_m2", "Reports the M2 centred canary per seed and across seeds.", "results/m2_centred_canary.csv"),
+  ("canary_report_m2_5seed", "Reports the M2 centred canary over five seeds.", "results/m2_centred_canary_5seed.csv"),
+ ]),
+ ("9. Model comparison and main figure", [
+  ("compare_models", "Writes one comparison table of baselines, M1 and M2 from saved results.", "results/model_comparison.csv"),
+  ("check_fold_ranges", "Checks the fold-level ranges in the comparison table against the all-domain means.", "results/fold_range_check.csv"),
+  ("main_figure", "Draws the main figure and saves every plotted value.", "results/figures/main_leakage.png, results/figures/main_leakage_values.csv"),
+ ]),
+ ("10. Sealed set", [
+  ("predict_sealed", "Fits M1 or M2 on the full development set with the frozen settings and predicts every variant outside it.", "results/sealed_predictions_m1.csv, results/sealed_predictions_m2.csv"),
+  ("final_eval", "Scores M1 and M2 on the sealed set once. Run once; it refuses a second run.", "results/final_eval_sealed.csv, results/final_eval_summary.csv"),
+  ("report_sealed", "Writes the sealed-set tables S1 to S3 and the facts that go with them.", "results/sealed_report.md"),
+ ]),
+ ("11. Viewer", [
+  ("export_json", "Exports the viewer data for the domains (use --all for all 64).", "viewer/data/index.json, viewer/data/<domain>.json, viewer/structures/<PDB>.pdb"),
+  ("export_glossary", "Writes the viewer text that is not in the domain files: introduction, key, colour options, legend and definitions.", "viewer/data/glossary.json"),
+  ("export_ranking", "Writes the numbers of the viewer's ranking panels.", "viewer/data/ranking.json"),
+  ("export_validation", "Writes the numbers of the viewer's validation panel.", "viewer/data/validation.json"),
+  ("check_export", "Checks the exported viewer data against the saved results.", "results/logs/check_export.txt"),
+  ("check_empty_positions", "Explains why a position has no shown variant.", "results/empty_positions.csv"),
+  ("test_viewer_linking", "Tests the link between the sequence strip and the 3D view in headless Chrome.", "results/test_viewer_linking.csv"),
+  ("test_viewer_table", "Tests the substitution table for every position of all 64 domains in headless Chrome.", "results/test_viewer_table.csv"),
+  ("test_viewer_ranking", "Tests the ranking panels and the legend under the strip in headless Chrome.", "results/test_viewer_ranking.csv, results/test_viewer_legend.csv"),
+  ("test_viewer_validation", "Tests the validation panel in headless Chrome.", "results/test_viewer_validation.csv"),
+  ("test_viewer_panel", "Tests that the selected-position panel shows the same values as the data files.", "results/test_viewer_panel.csv"),
+  ("audit_traceability", "Traces every number the viewer shows to a saved file.", "results/traceability.csv"),
+ ]),
+ ("12. Notebook, README and reproducibility checks", [
+  ("build_notebook", "Builds the results notebook: tables 1 to 5 with their source files named.", "notebooks/results_overview.ipynb"),
+  ("check_readme", "Checks the README against the project files.", "results/logs/check_readme.txt"),
+  ("check_fresh_copy", "Copies the repository files to a new folder and checks that the main figure rebuilds there with the same plotted values.", "results/logs/check_fresh_copy.txt"),
+  ("list_script_order", "Writes this run guide.", "docs/script_order.md, results/script_order.csv"),
+ ]),
+]
 
 
-def upload_scripts(root):
-    out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "src"], cwd=root, capture_output=True, text=True, check=True).stdout.split("\n")
-    return sorted(pathlib.PurePosixPath(p).stem for p in out if p.endswith(".py") and p.count("/") == 1)
-
-
-def log_mentions(brief_text, names):
-    """name -> (date, line number) of the first mention inside the Log section."""
-    lines = brief_text.split("\n"); start = next((i for i, l in enumerate(lines) if re.match(r"^##\s+12\.\s+Log", l)), None)
-    if start is None: raise SystemExit("no '## 12. Log' heading found in the brief")
-    first = {}; date = "unknown"
-    pats = {n: re.compile(r"(?<![A-Za-z0-9_])" + re.escape(n) + r"\.py(?![A-Za-z0-9_])") for n in names}
-    for i in range(start + 1, len(lines)):
-        m = DATE.match(lines[i]); date = m.group(1) if m else date
-        for n, p in pats.items():
-            if n not in first and p.search(lines[i]): first[n] = (date, i + 1)
-    return first
-
-
-SEALED_NAME = "sealed" + "_held" + "out"                    # the sealed identifier file must not be named in any generated document
-
-
-def redact(text):
-    text = re.sub(r"(?:data/processed/)?" + SEALED_NAME + r"(?:\.csv)?", "the sealed identifier file", text)
-    return text
-
-
-def neutral(text):
-    """Remove the schedule label ("Day 5:", "Day 8 step 6 (viewer clarity pass):") that some headers start with; nothing else is changed."""
-    return re.sub(r"^Day \d+[^:]{0,70}:\s*", "", text)
-
-
-def header(path):
-    doc = ast.get_docstring(ast.parse(path.read_text())) or ""
-    lines = doc.split("\n"); first = lines[0].strip() if lines else ""
-    m = re.match(r"^(.*?[.!?])(\s|$)", first); what = (m.group(1) if m else first)
-    if len(what) > 230: what = what[:227].rstrip() + "..."
-    outs = []; grab = False
-    for l in lines[1:]:
-        lab = LABEL.match(l)
-        if lab: grab = lab.group(1).strip().lower() in ("outputs", "output"); l = l[lab.end() - 1:] if grab else l
-        elif not l.strip() or not l.startswith((" ", "\t")): grab = False if not l.strip() else grab
-        if grab and l.strip(): outs.append(l.strip())
-    if not outs:                                                    # "Inputs: ... Outputs: ..." written on one line
-        m = re.search(r"\bOutputs?:\s*([^\n]+)", doc)
-        if m: outs = [m.group(1).strip()]
-    text = " ".join(outs).replace("|", "/")
-    if len(text) > 260: text = text[:257].rstrip() + "..."
-    return neutral(redact(what.replace("|", "/"))), redact(text) or "not stated in the script header"
-
-
-def _chain(node, env):
-    """Relative path text of  NAME / "a" / "b"  or a plain string, or None when it cannot be read from the code."""
-    if isinstance(node, ast.Constant) and isinstance(node.value, str): return node.value
-    if isinstance(node, ast.Name): return env.get(node.id)
-    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-        a, b = _chain(node.left, env), _chain(node.right, env)
-        return None if a is None or b is None else (a + "/" + b).lstrip("/")
-    return None
-
-
-def config_paths(root):
-    env = {"ROOT": ""}
-    for node in ast.parse((root / "src" / "config.py").read_text()).body:
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            v = _chain(node.value, env)
-            if v is not None: env[node.targets[0].id] = v
-    return env
-
-
-def written_files(path, env):
-    out = []; tree = ast.parse(path.read_text()); env = dict(env)
-    for node in ast.walk(tree):                                   # local path constants, for example RESULTS = ROOT / "results"
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            v = _chain(node.value, env)
-            if v is not None and node.targets[0].id not in env: env[node.targets[0].id] = v
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("to_csv", "write_text", "write_bytes", "savefig", "to_json") and node.args:
-            v = _chain(node.args[0], env)
-            if node.func.attr in ("write_text", "write_bytes") and isinstance(node.func.value, (ast.BinOp, ast.Name)): v = _chain(node.func.value, env)
-            if v and "/" in v and not v.startswith("superseded/") and v not in out: out.append(v)
+def rows():
+    out, n = [], 0
+    for stage, items in STAGES:
+        for name, purpose, outputs in items:
+            n += 1; out.append(dict(stage=stage, order=n, script=f"src/{name}.py", purpose=purpose, outputs=outputs))
     return out
 
 
-def build(root, brief_text):
-    names = upload_scripts(root); first = log_mentions(brief_text, names); rows = []
-    for n in names:
-        what, outs = header(root / "src" / f"{n}.py"); d = first.get(n)
-        if outs == "not stated in the script header":
-            found = written_files(root / "src" / f"{n}.py", config_paths(root)); log = f"results/logs/{n}.txt"; parts = []
-            if found: parts.append("writes " + ", ".join(found[:6]) + (" and more" if len(found) > 6 else "") + " (read from the code)")
-            if (root / log).exists(): parts.append("printout " + log)
-            outs = "; ".join(parts).replace("|", "/") if parts else outs
-        rows.append(dict(first_logged=d[0] if d else "not named in the Log", line=d[1] if d else 10**9, script=f"src/{n}.py", what=what, outputs=outs))
-    rows.sort(key=lambda r: (r["first_logged"] == "not named in the Log", r["first_logged"], r["line"], r["script"]))
-    for i, r in enumerate(rows, 1): r["order"] = i
-    return rows
+def upload_scripts(root):
+    ls = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "src"], cwd=root, capture_output=True, text=True, check=True).stdout.split("\n")
+    return sorted(pathlib.Path(p).stem for p in ls if p.startswith("src/") and p.endswith(".py") and "/" not in p[4:])
 
 
-def write(root, rows):
+def problems(root):
+    """Every script listed once, none missing, and every listed output path (outside data/) found in the repository."""
+    bad, R = [], rows(); listed = [r["script"][4:-3] for r in R]; have = upload_scripts(root)
+    bad += [f"listed twice: {n}" for n in sorted({n for n in listed if listed.count(n) > 1})]
+    bad += [f"in src/ but not listed: {n}" for n in have if n not in listed]
+    bad += [f"listed but not in src/: {n}" for n in listed if n not in have]
+    for r in R:
+        for o in [x.strip() for x in r["outputs"].split(",")]:
+            if not o.startswith(("results/", "viewer/", "docs/", "notebooks/")): continue
+            p = o.split("<")[0]
+            if not ((root / o).exists() if "<" not in o else (root / p).parent.exists()): bad.append(f"{r['script']}: output not found: {o}")
+    return bad
+
+
+def write(root):
+    R = rows()
     with open(root / "results" / "script_order.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["order", "script", "what", "outputs"])
-        for r in rows: w.writerow([r["order"], r["script"], r["what"], r["outputs"]])
-    md = ["| # | Script | What it does | Where its output is |", "|---|---|---|---|"]
-    for r in rows: md.append(f"| {r['order']} | `{r['script']}` | {r['what']} | {r['outputs']} |")
-    (root / "docs" / "script_order.md").write_text("\n".join(md) + "\n")
+        w = csv.writer(f); w.writerow(["stage", "order", "script", "purpose", "output"])
+        for r in R: w.writerow([r["stage"], r["order"], r["script"], r["purpose"], r["outputs"]])
+    md = [INTRO]
+    for stage, _ in STAGES:
+        md += ["", f"## {stage}", "", "| # | Script | What it does | Output |", "|---|---|---|---|"]
+        md += [f"| {r['order']} | `{r['script']}` | {r['purpose']} | {r['outputs']} |" for r in R if r["stage"] == stage]
+    text = "\n".join(md) + "\n"
+    (root / "docs" / "script_order.md").write_text(text)
+    return text
 
 
 def self_test():
-    with tempfile.TemporaryDirectory() as t:
-        root = pathlib.Path(t); (root / "src").mkdir(); (root / "docs").mkdir(); (root / "results").mkdir()
-        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-        (root / ".gitignore").write_text("src/hidden.py\n")
-        for n, doc in [("alpha", "Day 1: do alpha. More.\n\nOutputs: results/a.csv\n         and results/a.txt\nRun:     x"), ("beta", "Does beta."), ("hidden", "Hidden."), ("gamma", "Gamma one.\nOutputs: g.csv")]:
-            (root / "src" / f"{n}.py").write_text(f'"""{doc}"""\n' + ("x.to_csv(RESULTS / 'b.csv')\n" if n == "beta" else ""))
-        (root / "src" / "config.py").write_text('"""Config."""\nROOT = Path(__file__).resolve().parents[1]\nRESULTS = ROOT / "results"\n')
-        brief = "## 11. x\nsrc/gamma.py here\n## 12. Log\n- 2026-12-02 (b) uses src/beta.py\n- 2026-12-03 (a) src/alpha.py then alpha.py_x\nmore src/gamma.py\n"
-        rows = build(root, brief); write(root, rows)
-        got = [(r["script"], r["first_logged"]) for r in rows if r["script"] != "src/config.py"]
-        want = [("src/beta.py", "2026-12-02"), ("src/alpha.py", "2026-12-03"), ("src/gamma.py", "2026-12-03")]
-        ok_order = got == want
-        alpha = next(r for r in rows if r["script"] == "src/alpha.py")
-        ok_text = alpha["what"] == "do alpha." and alpha["outputs"] == "results/a.csv and results/a.txt"
-        ok_none = next(r for r in rows if r["script"] == "src/beta.py")["outputs"] == "writes results/b.csv (read from the code)" and next(r for r in rows if r["script"] == "src/config.py")["outputs"] == "not stated in the script header"
-        ok_hidden = all("hidden" not in r["script"] for r in rows) and redact("writes data/processed/" + SEALED_NAME + ".csv (x)") == "writes the sealed identifier file (x)"
-        for name, ok in [("order by first mention in the Log (mention before the Log heading ignored)", ok_order), ("first sentence read with its schedule label removed; continued Outputs lines read", ok_text), ("missing Outputs: files written are read from the code, otherwise stated as not stated", ok_none), ("ignored script left out; the sealed identifier file name is redacted", ok_hidden)]:
-            print(f"self-test: {name}: {'PASS' if ok else 'FAIL'}")
-        return ok_order and ok_text and ok_none and ok_hidden
-
-
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--brief", default=str(ROOT.parent / "PROJECT_BRIEF.md")); ap.add_argument("--self-test", action="store_true"); a = ap.parse_args()
-    if a.self_test: raise SystemExit(0 if self_test() else 1)
-    rows = build(ROOT, pathlib.Path(a.brief).read_text()); write(ROOT, rows)
-    unnamed = [r["script"] for r in rows if r["first_logged"] == "not named in the Log"]
-    text = [f"scripts in the upload list: {len(rows)}; named in the Log: {len(rows) - len(unnamed)}; not named: {len(unnamed)}"] + [f"  not named: {u}" for u in unnamed]
-    text.append("wrote results/script_order.csv and docs/script_order.md")
-    (ROOT / "results" / "logs" / "list_script_order.txt").write_text("\n".join(text) + "\n"); print("\n".join(text))
+    ok_cov = problems(ROOT) == []
+    text = write(ROOT); sealed = "sealed" + "_held" + "out"
+    ok_clean = sealed not in text and "Day " not in text and "owner" not in text.lower()
+    n = len(rows())
+    for name, ok in [("every script in src/ listed once, no missing script, every listed output found", ok_cov), ("the run guide names no sealed file and holds no schedule label", ok_clean)]: print(("ok    " if ok else "FAIL  ") + name)
+    print(f"{n} scripts in {len(STAGES)} stages")
+    if not (ok_cov and ok_clean): print("\n".join(problems(ROOT))); sys.exit(1)
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(); ap.add_argument("--self-test", action="store_true"); a = ap.parse_args()
+    if a.self_test: self_test()
+    else:
+        bad = problems(ROOT)
+        if bad: print("\n".join(bad)); sys.exit(1)
+        write(ROOT); print(f"wrote docs/script_order.md and results/script_order.csv: {len(rows())} scripts in {len(STAGES)} stages")

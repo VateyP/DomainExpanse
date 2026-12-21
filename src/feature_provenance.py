@@ -45,7 +45,7 @@ PROV = {
     "contacts10": ("data/raw/structures/*.pdb via position_maps.csv (chain, pdb_resseq, pdb_icode) and mapping_summary.csv (pdb, chain)", "atom coordinates",
                    "count of other residues of the mapped chain with C-beta (C-alpha for Gly) within 10 A; first model"),
     "esm_wt_marginal": ("data/processed/esm2_cache/<DMS_filename>.npz key `logp` (from src/embed_wt.py: ESM-2 weights and the wild-type sequence `target_seq`); mutant letters from " + RES, "logp[position, mutant] - logp[position, wild type]",
-                        "ESM-2 (facebook/esm2_t12_35M_UR50D) log-probability difference at the mutated position, unmasked wild-type pass; the model never saw a stability score"),
+                        "ESM-2 35M (Lin et al. 2023) log-probability difference at the mutated position, unmasked wild-type pass; the model never saw a stability score"),
     "esm_pc1": None, "esm_pc2": None, "esm_pc3": None, "esm_pc4": None, "esm_pc5": None, "esm_pc6": None, "esm_pc7": None, "esm_pc8": None,
     "rel_pos": (RES + " (position) and data/processed/mapping_summary.csv column `seq_len`", "mutant[1:-1]; seq_len", "position / construct length"),
 }
