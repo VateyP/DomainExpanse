@@ -1,6 +1,6 @@
 """Day 6: ESM-2 wild-type features, one forward pass per wild-type domain (64 passes), cached by domain ID. Plan section 6i. Reads no score and not the sealed file.
 
-What:    downloads (once, only the files needed, safetensors weights; public model page) `facebook/esm2_t12_35M_UR50D` into data/raw/models/ at the revision resolved on the hub, records model
+What:    uses the ESM-2 35M model (Lin et al. 2023) stored in data/raw/models/esm2_t12_35M_UR50D/; with --hub-id <organisation>/<model name> it downloads (once, only the files needed, safetensors weights; public model page) the model at the revision resolved on the hub, records model
          name, revision, licence, file hashes, library versions and device in results/esm2_model_record.csv, then runs the model on the unmasked wild-type construct sequence of each of the 64
          domains (target_seq of the ProteinGym reference file, cross-checked against position_maps.csv). Per domain it caches, with start and end tokens dropped:
            logp  (L x 20) log-softmax of the output over the model's full vocabulary, restricted to the 20 standard amino acids (columns in the order of AA_ORDER)
@@ -28,13 +28,17 @@ def sha256(p):
     return h.hexdigest()
 
 
-def fetch(force=False):
-    """Download only FILES at the revision the hub reports for ESM_MODEL; return (revision, licence)."""
+def fetch(force=False, hub_id=None):
+    """Without hub_id: use the files already in MODEL_DIR and return the revision and licence of the saved record. With hub_id: download only FILES at the revision the hub reports; return (revision, licence)."""
+    if hub_id is None:
+        assert all((MODEL_DIR / f).exists() for f in FILES), "model files not found in data/raw/models/esm2_t12_35M_UR50D; pass --hub-id <organisation>/<model name> to download them"
+        rec = pd.read_csv(RESULTS / "esm2_model_record.csv").set_index("field").value if (RESULTS / "esm2_model_record.csv").exists() else {}
+        return rec.get("revision", "not recorded"), rec.get("licence", "not recorded")
     from huggingface_hub import HfApi, snapshot_download
-    info = HfApi().model_info(ESM_MODEL); rev = info.sha; lic = info.card_data.license if info.card_data else None
+    info = HfApi().model_info(hub_id); rev = info.sha; lic = info.card_data.license if info.card_data else None
     names = {s.rfilename for s in info.siblings}; missing = [f for f in FILES if f not in names]; assert not missing, f"files absent on the model page: {missing}"
     if force or not all((MODEL_DIR / f).exists() for f in FILES):
-        snapshot_download(ESM_MODEL, revision=rev, local_dir=MODEL_DIR, allow_patterns=FILES)
+        snapshot_download(hub_id, revision=rev, local_dir=MODEL_DIR, allow_patterns=FILES)
     assert all((MODEL_DIR / f).exists() for f in FILES), "a model file is missing after the download"
     return rev, lic
 
@@ -47,10 +51,10 @@ def get_device(name):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--device", choices=["cpu", "mps"], default="cpu"); ap.add_argument("--force", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--device", choices=["cpu", "mps"], default="cpu"); ap.add_argument("--force", action="store_true"); ap.add_argument("--hub-id", default=None, help="<organisation>/<model name> on the model hub; needed only to download the model"); a = ap.parse_args()
     import torch, transformers
     from transformers import AutoTokenizer, EsmForMaskedLM
-    t0 = time.time(); rev, lic = fetch(); dev = get_device(a.device); print(f"model {ESM_MODEL}; revision {rev}; licence {lic}; device {dev}; torch {torch.__version__}; transformers {transformers.__version__}", flush=True)
+    t0 = time.time(); rev, lic = fetch(a.force, a.hub_id); dev = get_device(a.device); print(f"model {ESM_MODEL}; revision {rev}; licence {lic}; device {dev}; torch {torch.__version__}; transformers {transformers.__version__}", flush=True)
     ref = pd.read_csv(RAW / "DMS_substitutions.csv", usecols=["DMS_filename", "target_seq", "seq_len"]); ref = ref[ref.DMS_filename.str.contains(ASSAY_TAG)].reset_index(drop=True)
     pm = pd.read_csv(PROCESSED / "position_maps.csv", usecols=["DMS_filename", "target_pos", "target_aa"])
     assert len(ref) == 64 and ref.DMS_filename.is_unique, f"expected 64 domains, found {len(ref)}"

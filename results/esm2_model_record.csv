@@ -1,5 +1,5 @@
 field,value
-model,facebook/esm2_t12_35M_UR50D
+model,esm2_t12_35M_UR50D
 revision,6fbf070e65b0b7291e7bbcd451118c216cff79d8
 licence,mit
 source,public model page on the Hugging Face hub

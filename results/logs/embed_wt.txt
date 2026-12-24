@@ -1,4 +1,4 @@
-model facebook/esm2_t12_35M_UR50D; revision 6fbf070e65b0b7291e7bbcd451118c216cff79d8; licence mit; device cpu; torch 2.15.0; transformers 5.27.1
+model esm2_t12_35M_UR50D; revision 6fbf070e65b0b7291e7bbcd451118c216cff79d8; licence mit; device cpu; torch 2.15.0; transformers 5.27.1
 AMFR_HUMAN_Tsuboyama_2023_4G3O.csv                      L  47  wt log-prob mean -0.408
 ARGR_ECOLI_Tsuboyama_2023_1AOY.csv                      L  69  wt log-prob mean -0.422
 BBC1_YEAST_Tsuboyama_2023_1TG0.csv                      L  64  wt log-prob mean -0.264

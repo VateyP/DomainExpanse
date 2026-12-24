@@ -130,7 +130,7 @@ M1_CENTRED_SEEDS = [20261230, 20261231, 20261232]
 
 # M2 (plan section 6i, frozen 2026-12-13 before any M2 score): M1's 17 features plus ESM-2 wild-type marginal and the wild-type per-residue embedding reduced to N_PCS principal components.
 # Head, grid, fixed settings, ensemble size and model seeds are those of M1 (M1_FIXED, M1_GRID, M1_N_MEMBERS, M1_SEEDS). Centred-canary shuffle seeds are new. The limit 0.03 is unchanged.
-ESM_MODEL = "facebook/esm2_t12_35M_UR50D"
+ESM_MODEL = "esm2_t12_35M_UR50D"                      # name of the model; the hub address to download it is given to src/embed_wt.py with --hub-id
 ESM_N_PCS = 8                                       # principal components of the 480-dimensional wild-type embedding (fitted on the 56 development domains' residues; no score used)
 ESM_FEATURES = ["esm_wt_marginal"] + [f"esm_pc{i}" for i in range(1, ESM_N_PCS + 1)]
 M2_FEATURES = M1_FEATURES + ESM_FEATURES            # 26
