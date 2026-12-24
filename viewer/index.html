@@ -612,7 +612,7 @@ function writeHash() { const p = [S.dom]; p.push("color=" + S.color, "model=" + 
 function srcLine(list) { return list.map((s) => h("span", { class: "src" }, U("source") + ": ", h("code", {}, s.file), " “" + s.quote + "”")); }
 function renderStatic() {
   const G = S.gloss; document.title = G.ui.title + " viewer: " + G.ui.subtitle;
-  $("t-title").textContent = G.ui.title; $("t-sub").textContent = G.ui.subtitle; $("t-status").textContent = G.ui.status;
+  $("t-title").textContent = G.ui.title; $("t-sub").textContent = G.ui.subtitle; $("t-status").replaceChildren(...linkify(G.ui.status));
   $("banner-text").textContent = G.ui.banner_text; $("banner-link").textContent = G.ui.banner_link;
   $("banner-link").onclick = (ev) => { ev.preventDefault(); $("limits").open = true; $("limits").scrollIntoView({ behavior: "smooth" }); };
   $("intro-more").replaceChildren(...G.intro.sentences.map((s) => h("p", {}, s))); $("h-about").textContent = G.ui.h_about;
@@ -683,7 +683,7 @@ function linkify(text) {                                  // the credit text is 
   for (const m of text.matchAll(/https?:\/\/[^\s)]+/g)) { out.push(text.slice(i, m.index), h("a", { href: m[0], target: "_blank", rel: "noopener noreferrer" }, m[0])); i = m.index + m[0].length; }
   out.push(text.slice(i)); return out;
 }
-function renderFooter() { $("attr").replaceChildren(...linkify(S.doc.metadata.attribution), " ", ...linkify(U("attribution_tail"))); }
+function renderFooter() { $("attr").replaceChildren(...linkify(S.doc.metadata.attribution), " " + U("attribution_tail")); }
 function renderModels() { for (const id of ["M1", "M2"]) { const m = S.doc.metadata.models[id]; $("ex-" + id).textContent = m.name + ". " + m.description + (m.limit ? ". " + m.limit : "") + "."; } }
 function renderDomLine() {
   const d = S.doc.metadata.domain, sealed = d.split_role === "sealed_final";

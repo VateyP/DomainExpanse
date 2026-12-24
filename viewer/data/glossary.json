@@ -13,7 +13,7 @@
  "ui": {
   "title": "DomainExpanse",
   "subtitle": "Leakage-controlled prediction of mutational stability on unseen protein domains",
-  "status": "Independent project, not peer reviewed.",
+  "status": "Independent project, not peer reviewed. Code and data: https://github.com/VateyP",
   "h_picker": "Domain",
   "h_info": "This domain",
   "h_strip": "Sequence strip",
@@ -98,7 +98,7 @@
   "banner_link": "Limitations (panel at the bottom)",
   "no_variant_assay": "no variant in the assay at this position",
   "no_variant_dev": "no shown variant: withheld for the sealed set, or not assayed; the viewer cannot tell which",
-  "attribution_tail": "Code and data: https://github.com/VateyP",
+  "attribution_tail": "",
   "model_label": "Model details",
   "info_mark": "i",
   "h_table": "Substitutions at the selected position",
