@@ -1,7 +1,7 @@
 {
  "schema_version": "1",
  "built_by": "src/export_glossary.py",
- "export_date": "2026-12-21",
+ "export_date": "2026-12-24",
  "numbers": {
   "ensemble_members_per_seed": 10,
   "model_seeds": 3,
@@ -98,7 +98,7 @@
   "banner_link": "Limitations (panel at the bottom)",
   "no_variant_assay": "no variant in the assay at this position",
   "no_variant_dev": "no shown variant: withheld for the sealed set, or not assayed; the viewer cannot tell which",
-  "attribution_tail": "",
+  "attribution_tail": "Code and data: https://github.com/VateyP",
   "model_label": "Model details",
   "info_mark": "i",
   "h_table": "Substitutions at the selected position",
